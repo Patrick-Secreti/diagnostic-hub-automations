@@ -71,7 +71,7 @@ def main():
         for r in types:
             r["creatorContentType"]=str(r.get("creatorContentType","")).upper()
         print("Content type categories:", sorted({r["creatorContentType"] for r in types}))
-    vod = [r for r in (types or []) if r["creatorContentType"]=="VIDEO_ON_DEMAND"]
+    vod = [r for r in (types or []) if r["creatorContentType"] in ("VIDEOONDEMAND","VIDEO_ON_DEMAND")]
     shorts = [r for r in (types or []) if r["creatorContentType"]=="SHORTS"]
     def total(days,key,rows):
         return sum(r[key] for r in rows if date.fromisoformat(r["day"])>=last-timedelta(days=days-1))
@@ -95,9 +95,9 @@ def main():
         field("REVENUE · USD",f"**${rev[-1]['estimatedRevenue']:,.2f}** on {rev[-1]['day']}\n${sum(r['estimatedRevenue'] for r in rev):,.2f} over available days since {start}",True)
     else:
         field("Estimated revenue","Unavailable / no reported data",True)
-    top=optional("Top videos",lambda:report(last-timedelta(days=6),last,"views,estimatedMinutesWatched",dimensions="video,creatorContentType",sort="-estimatedMinutesWatched",maxResults=50))
+    top=optional("Top videos",lambda:report(last-timedelta(days=6),last,"views,estimatedMinutesWatched",dimensions="video",filters="creatorContentType==VIDEO_ON_DEMAND",sort="-estimatedMinutesWatched",maxResults=3))
     if top is not None:
-        top=[r for r in top if str(r.get("creatorContentType","")).upper()=="VIDEO_ON_DEMAND"][:3]
+        top=top[:3]
         ids=[r["video"] for r in top]
         names=optional("Video titles",lambda:data("videos",part="snippet",id=",".join(ids)).get("items",[])) if ids else []
         titles={v["id"]:v["snippet"]["title"] for v in (names or [])}
