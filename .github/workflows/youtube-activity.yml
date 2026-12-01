@@ -28,6 +28,7 @@ jobs:
           fi
       - name: Check YouTube activity
         env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL: ${{ secrets.YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL }}
           STATE_PATH: ${{ runner.temp }}/youtube-state/state.json
