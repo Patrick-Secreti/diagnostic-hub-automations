@@ -90,14 +90,18 @@ def main():
         field("LONG-FORM WATCH TIME","Not available from content-type report; no zero estimate assumed.")
     if shorts and any(r["day"]==str(last) for r in shorts):
         field("SHORTS VIEWS",f"**{fmt(total(1,'views',shorts))}** latest day",True)
+    lifetime_start = max(date.fromisoformat(ch["snippet"]["publishedAt"][:10]), date(2005, 2, 14))
+    lifetime = optional("Lifetime content watch time",lambda:report(lifetime_start,last,"estimatedMinutesWatched",dimensions="creatorContentType"))
+    lifetime_vod = [r for r in (lifetime or []) if str(r.get("creatorContentType","")).upper() in ("VIDEOONDEMAND","VIDEO_ON_DEMAND")]
+    field("LIFETIME LONG-FORM WATCH TIME",f"**{hrs(sum(r['estimatedMinutesWatched'] for r in lifetime_vod))}**" if lifetime_vod else "Unavailable")
     rev=optional("Revenue",lambda:report(start,last,"estimatedRevenue",dimensions="day",currency="USD",sort="day"))
     if rev:
         field("REVENUE · USD",f"**${rev[-1]['estimatedRevenue']:,.2f}** on {rev[-1]['day']}\n${sum(r['estimatedRevenue'] for r in rev):,.2f} over available days since {start}",True)
     else:
         field("Estimated revenue","Unavailable / no reported data",True)
-    top=optional("Top videos",lambda:report(last-timedelta(days=6),last,"views,estimatedMinutesWatched",dimensions="video",filters="creatorContentType==VIDEO_ON_DEMAND",sort="-estimatedMinutesWatched",maxResults=3))
+    top=optional("Top videos",lambda:report(last-timedelta(days=6),last,"views,estimatedMinutesWatched",dimensions="video,creatorContentType",sort="-estimatedMinutesWatched",maxResults=200))
     if top is not None:
-        top=top[:3]
+        top=[r for r in top if str(r.get("creatorContentType","")).upper() in ("VIDEOONDEMAND","VIDEO_ON_DEMAND")][:3]
         ids=[r["video"] for r in top]
         names=optional("Video titles",lambda:data("videos",part="snippet",id=",".join(ids)).get("items",[])) if ids else []
         titles={v["id"]:v["snippet"]["title"] for v in (names or [])}
@@ -113,7 +117,7 @@ def main():
     def pick(*names):
         return [by_name[n] for n in names if n in by_name]
     overview = pick("CHANNEL SIZE", "LATEST DAY", "ENGAGEMENT", "VIEW MOMENTUM", "REVENUE · USD", "Estimated revenue")
-    content = pick("LONG-FORM WATCH TIME", "7-DAY WATCH TREND", "SHORTS VIEWS")
+    content = pick("LIFETIME LONG-FORM WATCH TIME", "LONG-FORM WATCH TIME", "7-DAY WATCH TREND", "SHORTS VIEWS")
     if vod and any(r["day"] == str(last) for r in vod):
         content.append({"name":"LONG-FORM VIEWS","value":f"**{fmt(total(1,'views',vod))}** latest day","inline":True})
     content.extend(pick("TOP LONG-FORM VIDEOS · 7D"))
