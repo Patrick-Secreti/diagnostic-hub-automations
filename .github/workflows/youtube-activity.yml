@@ -1,0 +1,56 @@
+name: YouTube Activity Monitor
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: youtube-activity
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth requests
+      - name: Load activity fingerprints
+        run: |
+          mkdir -p "$RUNNER_TEMP/youtube-state"
+          if git ls-remote --exit-code origin refs/heads/youtube-state >/dev/null; then
+            git fetch --depth=1 origin youtube-state
+            git worktree add --detach "$RUNNER_TEMP/youtube-worktree" FETCH_HEAD
+            if [[ -f "$RUNNER_TEMP/youtube-worktree/state.json" ]]; then
+              cp "$RUNNER_TEMP/youtube-worktree/state.json" "$RUNNER_TEMP/youtube-state/state.json"
+            fi
+          fi
+      - name: Check YouTube activity
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL: ${{ secrets.YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL }}
+          STATE_PATH: ${{ runner.temp }}/youtube-state/state.json
+          DISCORD_RECEIPT_ENABLED: 'true'
+        run: python youtube_activity.py
+      - name: Persist activity fingerprints
+        if: always()
+        run: |
+          [[ -f "$RUNNER_TEMP/youtube-state/state.json" ]] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [[ ! -d "$RUNNER_TEMP/youtube-worktree" ]]; then
+            empty=$(git mktree </dev/null)
+            initial=$(git commit-tree "$empty" -m 'Initialize YouTube activity fingerprints')
+            git push origin "$initial:refs/heads/youtube-state"
+            git worktree add --detach "$RUNNER_TEMP/youtube-worktree" "$initial"
+          fi
+          cp "$RUNNER_TEMP/youtube-state/state.json" "$RUNNER_TEMP/youtube-worktree/state.json"
+          git -C "$RUNNER_TEMP/youtube-worktree" add state.json
+          if ! git -C "$RUNNER_TEMP/youtube-worktree" diff --cached --quiet; then
+            git -C "$RUNNER_TEMP/youtube-worktree" commit -m "Record activity fingerprints"
+            git -C "$RUNNER_TEMP/youtube-worktree" push origin HEAD:refs/heads/youtube-state
+          fi
+      - name: Discord delivery receipt
+        if: always() && env.DISCORD_POST_CONFIRMED == 'true'
+        run: echo 'At least one Discord post confirmed during this run.'
