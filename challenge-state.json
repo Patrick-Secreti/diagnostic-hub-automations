@@ -32,7 +32,8 @@
         "resolution": "Repaired the corroded/open fan control wire, sealed the splice, and resecured the harness. Verified fan operation with a scan-tool command, then repeated the original failure test after heat soak and idle time. No overheat symptoms returned and no DTCs reset.",
         "takeaway": "Do not stop at the DTC.\nCompare the commanded signal at the controller and at the load, under load, on both sides of the suspected fault.\nA single open in a control wire can mimic a bad fan, bad relay, or bad PCM driver until the circuit is split and tested end to end."
       },
-      "case_id": "1577432978504814754"
+      "case_id": "1577432978504814754",
+      "hint_id": "1577433142653091861"
     }
   ]
 }
