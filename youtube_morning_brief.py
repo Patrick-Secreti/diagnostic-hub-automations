@@ -109,10 +109,33 @@ def main():
         labels={"YT_SEARCH":"YouTube Search","RELATED_VIDEO":"Suggested videos","EXT_URL":"External links","NO_LINK_OTHER":"Direct / unknown","YT_OTHER_PAGE":"Other YouTube pages","YT_CHANNEL":"Channel pages","SUBSCRIBER":"Browse / subscriptions","SHORTS":"Shorts"}
         denominator=sum(r["views"] for r in traffic)
         field("TRAFFIC SOURCES · 7D","\n".join(f"{labels.get(r['insightTrafficSourceType'],r['insightTrafficSourceType'].replace('_',' ').title())}  **{r['views']/denominator:.0%}**" for r in traffic[:5]) if denominator else "No views")
-    embed={"title":ch["snippet"]["title"]+" | Morning Brief","color":15022389,"fields":fields,"description":"**Daily channel intelligence** · "+last.strftime("%B %d, %Y"),"footer":{"text":"Pacific reporting dates · Regular videos exclude Shorts/live · Not eligibility watch hours"}}
+    by_name = {f["name"]: f for f in fields}
+    def pick(*names):
+        return [by_name[n] for n in names if n in by_name]
+    overview = pick("CHANNEL SIZE", "LATEST DAY", "ENGAGEMENT", "VIEW MOMENTUM", "REVENUE · USD", "Estimated revenue")
+    content = pick("LONG-FORM WATCH TIME", "7-DAY WATCH TREND", "SHORTS VIEWS")
+    if vod and any(r["day"] == str(last) for r in vod):
+        content.append({"name":"LONG-FORM VIEWS","value":f"**{fmt(total(1,'views',vod))}** latest day","inline":True})
+    content.extend(pick("TOP LONG-FORM VIDEOS · 7D"))
+    discovery = pick("TRAFFIC SOURCES · 7D")
+    if not discovery:
+        discovery = [{"name":"TRAFFIC SOURCES · 7D","value":"Unavailable","inline":False}]
+    if traffic and denominator:
+        lines = []
+        for row in traffic[:5]:
+            share = row["views"]/denominator
+            label = labels.get(row["insightTrafficSourceType"],row["insightTrafficSourceType"].replace("_"," ").title())
+            filled = min(12,max(0,round(share*12)))
+            lines.append(f"{label} · **{share:.0%}**\n`{'█'*filled}{'░'*(12-filled)}`")
+        discovery[0]["value"] = "\n".join(lines)
+    embeds = [
+        {"title":ch["snippet"]["title"]+" | Morning Brief","color":0xED4245,"description":last.strftime("%A, %B %d, %Y")+" · Latest available analytics","fields":overview},
+        {"title":"Content Performance","color":0x5795DC,"fields":content,"footer":{"text":"Regular videos exclude Shorts and live streams; not eligibility watch hours."}},
+        {"title":"Audience & Discovery","color":0x45AE80,"fields":discovery,"description":"[Open YouTube Studio](https://studio.youtube.com/)","footer":{"text":"Echo · Pacific reporting dates · Subscriber total rounded"}}
+    ]
     hook=os.environ["YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL"]
     try:
-        r=requests.post(hook,params={"wait":"true"},json={"allowed_mentions":{"parse":[]},"embeds":[embed]},timeout=30)
+        r=requests.post(hook,params={"wait":"true"},json={"allowed_mentions":{"parse":[]},"embeds":embeds},timeout=30)
         if not r.ok or not r.json().get("id"):
             raise RuntimeError("Discord report rejected")
     except Exception:
