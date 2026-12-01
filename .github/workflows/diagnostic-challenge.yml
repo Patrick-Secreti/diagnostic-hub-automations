@@ -1,12 +1,5 @@
 name: Weekly Diagnostic Challenge
 on:
-  schedule:
-    - cron: '0 12 * * 1'
-      timezone: 'America/New_York'
-    - cron: '0 12 * * 3'
-      timezone: 'America/New_York'
-    - cron: '0 18 * * 5'
-      timezone: 'America/New_York'
   workflow_dispatch:
     inputs:
       mode:
