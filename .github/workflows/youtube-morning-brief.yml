@@ -1,0 +1,27 @@
+name: YouTube Morning Brief
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: youtube-morning-brief
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth requests
+      - name: Generate and deliver morning brief
+        env:
+          YOUTUBE_ANALYTICS_TOKEN_JSON: ${{ secrets.YOUTUBE_ANALYTICS_TOKEN_JSON }}
+          YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL: ${{ secrets.YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL }}
+          DISCORD_RECEIPT_ENABLED: 'true'
+        run: python youtube_morning_brief.py
+      - name: Discord delivery receipt
+        if: always() && env.DISCORD_POST_CONFIRMED == 'true'
+        run: echo 'At least one Discord post confirmed during this run.'
