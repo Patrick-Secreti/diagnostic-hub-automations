@@ -1,10 +1,6 @@
-name: GitHub Development Notifications
+name: Automation Delivery Notifications
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    types: [opened, reopened, closed]
   workflow_run:
     workflows:
       - OEM Service Monitor
@@ -24,10 +20,9 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - name: Send GitHub event to Slack
+      - name: Send automation report to Discord
         env:
           AUTOMATION_LOGS_DISCORD_WEBHOOK_URL: ${{ secrets.AUTOMATION_LOGS_DISCORD_WEBHOOK_URL }}
-          SLACK_GITHUB_WEBHOOK_URL: ${{ secrets.SLACK_GITHUB_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
           REPOSITORY: ${{ github.repository }}
@@ -38,7 +33,6 @@ jobs:
           import os
           import urllib.request
 
-          webhook = os.getenv("SLACK_GITHUB_WEBHOOK_URL", "")
 
           with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
               event = json.load(f)
@@ -50,23 +44,7 @@ jobs:
           label = "View workflow"
           detail = ""
           discord = None
-          if name == "push":
-              heading = "Repository Update"
-              branch = (event.get("ref") or "").removeprefix("refs/heads/")
-              sha = (event.get("after") or "")[:7]
-              rows = [("branch", branch), ("commit", sha), ("status", "RECEIVED")]
-              detail = ((event.get("head_commit") or {}).get("message") or "New commit").splitlines()[0][:180]
-          elif name == "pull_request":
-              pr = event.get("pull_request") or {}
-              action = event.get("action", "updated")
-              status = "merged" if action == "closed" and pr.get("merged") else action
-              heading = "Pull Request"
-              rows = [("number", pr.get("number", "?")), ("status", status.upper())]
-              detail = (pr.get("title") or "Pull request")[:180]
-              link = pr.get("html_url") or link
-              label = "Open PR"
-              color = "#2EA043" if status == "merged" else "#22B8CF"
-          elif name == "workflow_run":
+          if name == "workflow_run":
               workflow = event.get("workflow_run") or {}
               conclusion = workflow.get("conclusion") or "unknown"
               heading =  (workflow.get("name") or "GitHub Actions")
@@ -92,26 +70,8 @@ jobs:
           else:
               heading = "Notification Test"
               rows = [("status", "TEST")]
-          def esc(value):
-              return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace(chr(96), "'")
-          values = dict(rows)
-          status = esc(str(values.pop("status", "UNKNOWN")).replace("_", " ").upper())
-          metadata = []
-          if "branch" in values:
-              metadata.append(esc(values["branch"]))
-          if values.get("commit"):
-              metadata.append(chr(96) + esc(values["commit"]) + chr(96))
-          if "number" in values:
-              metadata.append("#" + esc(values["number"]))
-          metadata.append(f"<{link}|{label}>")
-          title = "*" + esc(heading) + "*  ·  *" + status + "*"
-          if discord:
-              title += " · Discord: *" + esc(discord) + "*"
-              if discord != "POSTED" and conclusion == "success":
-                  color = "#D29922"
-          body = title + ("\n" + esc(detail) if detail else "")
-          blocks = [{"type": "context", "elements": [{"type": "mrkdwn", "text": body + "\n" + " · ".join(metadata)}]}]
-          data = json.dumps({"attachments": [{"fallback": heading + " — " + (detail or repo), "color": color, "blocks": blocks}]}).encode("utf-8")
+          if discord and discord != "POSTED" and conclusion == "success":
+              color = "#D29922"
           discord_webhook = os.getenv("AUTOMATION_LOGS_DISCORD_WEBHOOK_URL", "")
           if name in ("workflow_run", "workflow_dispatch") and discord_webhook:
               from datetime import datetime
@@ -129,21 +89,6 @@ jobs:
                   if not json.load(response).get("id"):
                       raise RuntimeError("Discord notification receipt missing")
               print("Discord automation report delivered")
-          elif name in ("workflow_run", "workflow_dispatch"):
-              print("Discord automation reports not configured")
-          if not webhook:
-              if discord_webhook:
-                  raise SystemExit(0)
-              raise SystemExit("No notification webhook configured")
-          req = urllib.request.Request(
-              webhook,
-              data=data,
-              headers={"Content-Type": "application/json; charset=utf-8"},
-              method="POST",
-          )
-          with urllib.request.urlopen(req, timeout=15) as response:
-              response_body = response.read().decode("utf-8", errors="replace")
-              if response.status != 200 or response_body.strip() != "ok":
-                  raise RuntimeError(f"Slack delivery failed: HTTP {response.status}: {response_body[:100]}")
-          print("Slack notification delivered")
+          else:
+              raise SystemExit("Missing automation logs Discord webhook")
           PY
