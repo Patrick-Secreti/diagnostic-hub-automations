@@ -14,7 +14,14 @@ def main():
     def api(resource, **params):
         response = session.get("https://www.googleapis.com/youtube/v3/" + resource, params=params, timeout=30)
         if not response.ok:
-            raise RuntimeError("YouTube " + resource + " HTTP " + str(response.status))
+            try:
+                error = response.json().get("error", {})
+                reasons = [x.get("reason", "unknown") for x in error.get("errors", [])]
+                reason = ",".join(str(x) for x in reasons) or str(error.get("status", "unknown"))
+                reason = "".join(ch for ch in reason if ch.isalnum() or ch in "_,-")[:200]
+            except (ValueError, TypeError, AttributeError):
+                reason = "unknown"
+            raise RuntimeError(f"YouTube {resource} HTTP {response.status_code}: {reason}")
         return response.json()
     def pages(resource, **params):
         for _ in range(5):
