@@ -1,5 +1,6 @@
 """Poll recent YouTube activity. Persist only keyed fingerprints, never user data."""
 import os, json, hmac, hashlib, urllib.parse, urllib.request
+import requests
 from pathlib import Path
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import AuthorizedSession
@@ -12,7 +13,10 @@ def main():
     key = token["client_secret"].encode()
     path = Path(os.environ["STATE_PATH"])
     def api(resource, **params):
-        response = session.get("https://www.googleapis.com/youtube/v3/" + resource, params=params, timeout=30)
+        if resource == "commentThreads":
+            response = requests.get("https://www.googleapis.com/youtube/v3/" + resource, params=params, headers={"X-Goog-Api-Key": os.environ["YOUTUBE_API_KEY"]}, timeout=30)
+        else:
+            response = session.get("https://www.googleapis.com/youtube/v3/" + resource, params=params, timeout=30)
         if not response.ok:
             try:
                 error = response.json().get("error", {})
