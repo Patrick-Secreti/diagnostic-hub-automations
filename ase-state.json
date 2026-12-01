@@ -47,6 +47,29 @@
       "question_id": "1575136204729483365",
       "poll_id": "1575136205371088977",
       "answer_id": "1575318494847832195"
+    },
+    {
+      "date": "2026-12-01",
+      "number": 3,
+      "category": [
+        "L1",
+        "Advanced Engine Performance"
+      ],
+      "question": {
+        "stem": "A 2019 2.0L turbocharged gasoline engine has a complaint of severe loss of power on acceleration after about 20 minutes of highway driving. The MIL is off, and there are no active misfire codes. At warm idle, fuel trims are near 0%, MAP is 10.2 psi absolute, and commanded boost is 0 psi. During a 3rd-gear wide-open-throttle road test from 2,000 to 4,500 rpm, commanded boost rises to 12 psi, but actual boost peaks at only 3 psi and then falls to 1 psi. MAF data increases smoothly with throttle, the charge-air system pressure test holds, and the wastegate actuator responds normally to a hand vacuum pump and retains vacuum. What is the BEST next diagnostic step?",
+        "topic": "L1 Advanced Engine Performance",
+        "options": [
+          "Replace the mass air flow sensor because it is underreporting airflow under load.",
+          "Check for excessive exhaust backpressure by measuring pressure ahead of the turbocharger/catalytic converter.",
+          "Replace the fuel pump because low fuel delivery is the most likely cause of the low boost reading.",
+          "Replace the wastegate actuator because it is not producing enough turbocharger boost."
+        ],
+        "answer": "B",
+        "explanation": "B is best because the data show the engine can breathe and fuel trims are normal at idle, while boost is low only under load even though the charge-air system and wastegate actuator test good. That pattern points to a restriction on the exhaust side, such as a plugged catalyst or other high backpressure condition limiting turbine drive. A is not best because the MAF signal rises smoothly and a bad MAF would usually affect fuel trims and load calculation more broadly. C is not best because a fuel delivery problem would more likely show lean trims, misfire, or low rail pressure data, not specifically low turbo boost. D is not best because the actuator already moved and held vacuum on test, so it is not the most likely cause."
+      },
+      "split_poll": true,
+      "question_id": "1577423323111887063",
+      "poll_id": "1577423325234200600"
     }
   ]
 }
