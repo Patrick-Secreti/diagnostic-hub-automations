@@ -1,9 +1,5 @@
 name: ASE Question of the Day
 on:
-  schedule:
-    - cron: '30,45 11 * * 1-5'
-    - cron: '*/15 12-15 * * 1-5'
-    - cron: '0,30 0-3 * * 2-6'
   workflow_dispatch:
     inputs:
       mode:
