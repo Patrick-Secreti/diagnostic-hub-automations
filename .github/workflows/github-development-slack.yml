@@ -26,6 +26,7 @@ jobs:
     steps:
       - name: Send GitHub event to Slack
         env:
+          AUTOMATION_LOGS_DISCORD_WEBHOOK_URL: ${{ secrets.AUTOMATION_LOGS_DISCORD_WEBHOOK_URL }}
           SLACK_GITHUB_WEBHOOK_URL: ${{ secrets.SLACK_GITHUB_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
@@ -38,8 +39,6 @@ jobs:
           import urllib.request
 
           webhook = os.getenv("SLACK_GITHUB_WEBHOOK_URL", "")
-          if not webhook:
-              raise SystemExit("Missing SLACK_GITHUB_WEBHOOK_URL repository secret")
 
           with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
               event = json.load(f)
@@ -113,6 +112,29 @@ jobs:
           body = title + ("\n" + esc(detail) if detail else "")
           blocks = [{"type": "context", "elements": [{"type": "mrkdwn", "text": body + "\n" + " · ".join(metadata)}]}]
           data = json.dumps({"attachments": [{"fallback": heading + " — " + (detail or repo), "color": color, "blocks": blocks}]}).encode("utf-8")
+          discord_webhook = os.getenv("AUTOMATION_LOGS_DISCORD_WEBHOOK_URL", "")
+          if name in ("workflow_run", "workflow_dispatch") and discord_webhook:
+              from datetime import datetime
+              from zoneinfo import ZoneInfo
+              stamp = datetime.now(ZoneInfo("America/New_York")).strftime("%b %d · %I:%M %p %Z")
+              if name == "workflow_run":
+                  lines = [f"Execution: **{conclusion.upper()}**", f"Discord delivery: **{discord}**", f"Trigger: {workflow.get('event', 'unknown')}"]
+              else:
+                  lines = ["Notification connection test"]
+              payload = {"allowed_mentions": {"parse": []}, "embeds": [{"title": heading, "url": link, "description": "\n".join(lines), "color": int(color.lstrip("#"), 16), "footer": {"text": stamp}}]}
+              # Use a response containing the created message as the delivery receipt.
+              url = discord_webhook + ("&" if "?" in discord_webhook else "?") + "wait=true"
+              req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json", "User-Agent": "DiagnosticHub/1.0"}, method="POST")
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  if not json.load(response).get("id"):
+                      raise RuntimeError("Discord notification receipt missing")
+              print("Discord automation report delivered")
+          elif name in ("workflow_run", "workflow_dispatch"):
+              print("Discord automation reports not configured")
+          if not webhook:
+              if discord_webhook:
+                  raise SystemExit(0)
+              raise SystemExit("No notification webhook configured")
           req = urllib.request.Request(
               webhook,
               data=data,
