@@ -33,7 +33,8 @@
         "takeaway": "Do not stop at the DTC.\nCompare the commanded signal at the controller and at the load, under load, on both sides of the suspected fault.\nA single open in a control wire can mimic a bad fan, bad relay, or bad PCM driver until the circuit is split and tested end to end."
       },
       "case_id": "1577432978504814754",
-      "hint_id": "1577433142653091861"
+      "hint_id": "1577433142653091861",
+      "resolution_id": "1577433258579468380"
     }
   ]
 }
