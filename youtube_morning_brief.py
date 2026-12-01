@@ -59,44 +59,57 @@ def main():
     def field(name, value, inline=False):
         fields.append({"name":name,"value":value or "Unavailable","inline":inline})
     subs = stats.get("subscriberCount") if not stats.get("hiddenSubscriberCount") else None
-    field("Subscribers (rounded)", fmt(int(subs)) if subs is not None else "Unavailable", True)
-    field("Lifetime views",fmt(int(stats["viewCount"])),True)
     change = recent["subscribersGained"]-recent["subscribersLost"]
-    field("Latest reporting day", f"Views: **{fmt(recent['views'])}** | Net subs: **{change:+,}**\nComments: **{fmt(recent['comments'])}** | All watch time: **{hrs(recent['estimatedMinutesWatched'])}**")
-    types = optional("Content breakdown",lambda:report(start,last,metrics,dimensions="day,creatorContentType",sort="day"))
-    if types is not None:
-        vod = [r for r in types if r["creatorContentType"]=="VIDEO_ON_DEMAND"]
-        def total(days, key, rows=vod):
-            return sum(r[key] for r in rows if date.fromisoformat(r["day"])>=last-timedelta(days=days-1))
-        v7=total(7,"views")
-        avg = sum(r["views"]*r["averageViewDuration"] for r in vod if date.fromisoformat(r["day"])>=last-timedelta(days=6))/v7 if v7 else None
-        shorts = [r for r in types if r["creatorContentType"]=="SHORTS"]
-        field("Long-form watch time · videos only", f"Latest day: **{hrs(total(1,'estimatedMinutesWatched'))}**\n7 days: **{hrs(total(7,'estimatedMinutesWatched'))}** | 28 days: **{hrs(total(28,'estimatedMinutesWatched'))}**\n7-day avg view duration: **{dur(avg) if avg is not None else 'N/A'}**\nLatest day views: {fmt(total(1,'views'))} videos / {fmt(total(1,'views',shorts))} Shorts")
-        vals=[sum(r["estimatedMinutesWatched"] for r in vod if r["day"]==str(last-timedelta(days=i))) for i in range(6,-1,-1)]
-        peak=max(vals) or 1
+    field("CHANNEL SIZE", f"**{fmt(int(subs)) if subs is not None else 'N/A'}** subscribers\n**{fmt(int(stats['viewCount']))}** lifetime views", True)
+    field("LATEST DAY", f"**{fmt(recent['views'])}** views\n**{change:+,}** net subscribers", True)
+    field("ENGAGEMENT", f"**{hrs(recent['estimatedMinutesWatched'])}** total watch time  ·  **{fmt(recent['comments'])}** comments")
+    if len(daily)>1 and daily[-2]["day"]==str(last-timedelta(days=1)) and daily[-2]["views"]:
+        pct=(recent["views"]/daily[-2]["views"]-1)*100
+        field("VIEW MOMENTUM",f"**{pct:+.1f}%** vs preceding day", True)
+    types = optional("Content breakdown",lambda:report(start,last,"views,estimatedMinutesWatched,averageViewDuration",dimensions="day,creatorContentType",sort="day"))
+    if types:
+        for r in types:
+            r["creatorContentType"]=str(r.get("creatorContentType","")).upper()
+        print("Content type categories:", sorted({r["creatorContentType"] for r in types}))
+    vod = [r for r in (types or []) if r["creatorContentType"]=="VIDEO_ON_DEMAND"]
+    shorts = [r for r in (types or []) if r["creatorContentType"]=="SHORTS"]
+    def total(days,key,rows):
+        return sum(r[key] for r in rows if date.fromisoformat(r["day"])>=last-timedelta(days=days-1))
+    if vod:
+        v7=total(7,"views",vod)
+        avg=total(7,"estimatedMinutesWatched",vod)*60/v7 if v7 else None
+        dates={r["day"] for r in vod}
+        def watch(days):
+            return hrs(total(days,"estimatedMinutesWatched",vod)) if any(date.fromisoformat(d)>=last-timedelta(days=days-1) for d in dates) else "N/A"
+        field("LONG-FORM WATCH TIME",f"Latest day: **{watch(1)}**\n7 days: **{watch(7)}**  ·  28 days: **{watch(28)}**\nAvg view duration (7d): **{dur(avg) if avg is not None else 'N/A'}**")
+        vals=[sum(r["estimatedMinutesWatched"] for r in vod if r["day"]==str(last-timedelta(days=i))) if str(last-timedelta(days=i)) in dates else None for i in range(6,-1,-1)]
+        peak=max([v for v in vals if v is not None]+[1])
         bars="▁▂▃▄▅▆▇█"
-        field("7-day video watch trend","".join(bars[min(7,int(v/peak*7))] for v in vals)+"  ·  "+" / ".join(f"{v/60:.1f}" for v in vals)+" h")
+        field("7-DAY WATCH TREND","".join("·" if v is None else bars[min(7,int(v/peak*7))] for v in vals)+"\n"+"  /  ".join("—" if v is None else f"{v/60:.1f}" for v in vals)+" h")
     else:
-        field("Long-form watch time","Unavailable — content-type report failed")
+        field("LONG-FORM WATCH TIME","Not available from content-type report; no zero estimate assumed.")
+    if shorts and any(r["day"]==str(last) for r in shorts):
+        field("SHORTS VIEWS",f"**{fmt(total(1,'views',shorts))}** latest day",True)
     rev=optional("Revenue",lambda:report(start,last,"estimatedRevenue",dimensions="day",currency="USD",sort="day"))
     if rev:
-        field("Estimated revenue · USD",f"${rev[-1]['estimatedRevenue']:,.2f} on {rev[-1]['day']}\n${sum(r['estimatedRevenue'] for r in rev):,.2f} over available days since {start}",True)
+        field("REVENUE · USD",f"**${rev[-1]['estimatedRevenue']:,.2f}** on {rev[-1]['day']}\n${sum(r['estimatedRevenue'] for r in rev):,.2f} over available days since {start}",True)
     else:
         field("Estimated revenue","Unavailable / no reported data",True)
     top=optional("Top videos",lambda:report(last-timedelta(days=6),last,"views,estimatedMinutesWatched",dimensions="video,creatorContentType",sort="-estimatedMinutesWatched",maxResults=50))
     if top is not None:
-        top=[r for r in top if r["creatorContentType"]=="VIDEO_ON_DEMAND"][:3]
+        top=[r for r in top if str(r.get("creatorContentType","")).upper()=="VIDEO_ON_DEMAND"][:3]
         ids=[r["video"] for r in top]
         names=optional("Video titles",lambda:data("videos",part="snippet",id=",".join(ids)).get("items",[])) if ids else []
         titles={v["id"]:v["snippet"]["title"] for v in (names or [])}
-        field("Top regular videos · 7 days, by watch time","\n".join(f"{i+1}. [{clean(titles.get(r['video'],r['video']))}](https://www.youtube.com/watch?v={r['video']}) — {hrs(r['estimatedMinutesWatched'])}, {fmt(r['views'])} views" for i,r in enumerate(top)) or "No videos in returned ranking")
+        field("TOP LONG-FORM VIDEOS · 7D","\n".join(f"{i+1}. [{clean(titles.get(r['video'],r['video']))}](https://www.youtube.com/watch?v={r['video']}) — {hrs(r['estimatedMinutesWatched'])}, {fmt(r['views'])} views" for i,r in enumerate(top)) or "No videos in returned ranking")
+    else:
+        field("TOP LONG-FORM VIDEOS · 7D","Unavailable")
     traffic=optional("Traffic sources",lambda:report(last-timedelta(days=6),last,"views",dimensions="insightTrafficSourceType",sort="-views"))
     if traffic:
-        labels={"YT_SEARCH":"YouTube Search","RELATED_VIDEO":"Suggested videos","EXT_URL":"External links","NO_LINK_OTHER":"Direct / unknown","YT_OTHER_PAGE":"Other YouTube pages","SUBSCRIBER":"Browse / subscriptions","SHORTS":"Shorts"}
+        labels={"YT_SEARCH":"YouTube Search","RELATED_VIDEO":"Suggested videos","EXT_URL":"External links","NO_LINK_OTHER":"Direct / unknown","YT_OTHER_PAGE":"Other YouTube pages","YT_CHANNEL":"Channel pages","SUBSCRIBER":"Browse / subscriptions","SHORTS":"Shorts"}
         denominator=sum(r["views"] for r in traffic)
-        field("Traffic sources · 7 days (reported views)","\n".join(f"{labels.get(r['insightTrafficSourceType'],r['insightTrafficSourceType'].replace('_',' ').title())}: {r['views']/denominator:.0%}" for r in traffic[:5]) if denominator else "No views")
-    field("Reporting notes","Analytics dates use Pacific time. Latest available day may lag. Video watch time excludes Shorts and live streams; not the monetization eligibility counter.")
-    embed={"title":ch["snippet"]["title"]+" | Morning Brief","color":15022389,"fields":fields,"footer":{"text":"Analytics through "+str(last)+" · channel totals current at check"}}
+        field("TRAFFIC SOURCES · 7D","\n".join(f"{labels.get(r['insightTrafficSourceType'],r['insightTrafficSourceType'].replace('_',' ').title())}  **{r['views']/denominator:.0%}**" for r in traffic[:5]) if denominator else "No views")
+    embed={"title":ch["snippet"]["title"]+" | Morning Brief","color":15022389,"fields":fields,"description":"**Daily channel intelligence** · "+last.strftime("%B %d, %Y"),"footer":{"text":"Pacific reporting dates · Regular videos exclude Shorts/live · Not eligibility watch hours"}}
     hook=os.environ["YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL"]
     try:
         r=requests.post(hook,params={"wait":"true"},json={"allowed_mentions":{"parse":[]},"embeds":[embed]},timeout=30)
