@@ -156,7 +156,7 @@ def main():
         {"title":ch["snippet"]["title"]+" | Morning Brief","color":0xED4245,"description":last.strftime("%A, %B %d, %Y")+" · Latest available analytics","fields":overview},
         {"title":"Long-Form Performance","color":0x5795DC,"fields":content,"footer":{"text":"Regular-video analytics; excludes Shorts/live. Not eligibility watch hours."}},
         {"title":"Shorts Performance","color":0xA78BFA,"fields":shorts_fields},
-        {"title":"Audience & Discovery · 7D","color":0x45AE80,"fields":discovery,"description":"[Open YouTube Studio](https://studio.youtube.com/)","footer":{"text":"Echo · Pacific reporting dates · Subscriber total rounded"}}
+        {"title":"Audience & Discovery · 7D","color":0x45AE80,"fields":discovery,"footer":{"text":"Echo · Pacific reporting dates · Subscriber total rounded"}}
     ]
     hook=os.environ["YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL"]
     try:
