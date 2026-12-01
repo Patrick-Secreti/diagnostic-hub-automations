@@ -94,14 +94,9 @@ def main():
     lifetime = optional("Lifetime content watch time",lambda:report(lifetime_start,last,"estimatedMinutesWatched",dimensions="creatorContentType"))
     lifetime_vod = [r for r in (lifetime or []) if str(r.get("creatorContentType","")).upper() in ("VIDEOONDEMAND","VIDEO_ON_DEMAND")]
     field("LIFETIME LONG-FORM WATCH TIME",f"**{hrs(sum(r['estimatedMinutesWatched'] for r in lifetime_vod))}**" if lifetime_vod else "Unavailable")
-    rev=optional("Revenue",lambda:report(start,last,"estimatedRevenue",dimensions="day",currency="USD",sort="day"))
-    if rev:
-        field("REVENUE · USD",f"**${rev[-1]['estimatedRevenue']:,.2f}** on {rev[-1]['day']}\n${sum(r['estimatedRevenue'] for r in rev):,.2f} over available days since {start}",True)
-    else:
-        field("Estimated revenue","Unavailable / no reported data",True)
-    top=optional("Top videos",lambda:report(last-timedelta(days=6),last,"views,estimatedMinutesWatched",dimensions="video,creatorContentType",sort="-estimatedMinutesWatched",maxResults=200))
+    top=optional("Top videos",lambda:report(last-timedelta(days=6),last,"views,estimatedMinutesWatched",dimensions="video",filters="creatorContentType==VIDEOONDEMAND",sort="-estimatedMinutesWatched",maxResults=3))
     if top is not None:
-        top=[r for r in top if str(r.get("creatorContentType","")).upper() in ("VIDEOONDEMAND","VIDEO_ON_DEMAND")][:3]
+        top=top[:3]
         ids=[r["video"] for r in top]
         names=optional("Video titles",lambda:data("videos",part="snippet",id=",".join(ids)).get("items",[])) if ids else []
         titles={v["id"]:v["snippet"]["title"] for v in (names or [])}
@@ -114,28 +109,54 @@ def main():
         denominator=sum(r["views"] for r in traffic)
         field("TRAFFIC SOURCES · 7D","\n".join(f"{labels.get(r['insightTrafficSourceType'],r['insightTrafficSourceType'].replace('_',' ').title())}  **{r['views']/denominator:.0%}**" for r in traffic[:5]) if denominator else "No views")
     by_name = {f["name"]: f for f in fields}
-    def pick(*names):
-        return [by_name[n] for n in names if n in by_name]
-    overview = pick("CHANNEL SIZE", "LATEST DAY", "ENGAGEMENT", "VIEW MOMENTUM", "REVENUE · USD", "Estimated revenue")
-    content = pick("LIFETIME LONG-FORM WATCH TIME", "LONG-FORM WATCH TIME", "7-DAY WATCH TREND", "SHORTS VIEWS")
-    if vod and any(r["day"] == str(last) for r in vod):
-        content.append({"name":"LONG-FORM VIEWS","value":f"**{fmt(total(1,'views',vod))}** latest day","inline":True})
-    content.extend(pick("TOP LONG-FORM VIDEOS · 7D"))
-    discovery = pick("TRAFFIC SOURCES · 7D")
-    if not discovery:
-        discovery = [{"name":"TRAFFIC SOURCES · 7D","value":"Unavailable","inline":False}]
+    def item(name, value, inline=False):
+        return {"name":name,"value":value,"inline":inline}
+    def growth(days):
+        rows=[r for r in daily if date.fromisoformat(r["day"])>=last-timedelta(days=days-1)]
+        if len({r["day"] for r in rows}) != days:
+            return "N/A"
+        return f"{sum(r['subscribersGained']-r['subscribersLost'] for r in rows):+,}"
+    momentum = ""
+    if len(daily)>1 and daily[-2]["day"]==str(last-timedelta(days=1)) and daily[-2]["views"]:
+        momentum = f"\n{(recent['views']/daily[-2]['views']-1)*100:+.1f}% vs prior day"
+    overview = [
+        item("Subscribers",f"**{fmt(int(subs)) if subs is not None else 'N/A'}**\n{change:+,} latest day",True),
+        item("Daily views",f"**{fmt(recent['views'])}**"+momentum,True),
+        item("Net subscriber growth",f"7 days: **{growth(7)}**  ·  28 days: **{growth(28)}**"),
+        item("Channel totals",f"**{fmt(int(stats['viewCount']))}** lifetime views\n**{hrs(recent['estimatedMinutesWatched'])}** daily watch time · **{fmt(recent['comments'])}** comments")
+    ]
+    content = [item("Lifetime watch hours",by_name["LIFETIME LONG-FORM WATCH TIME"]["value"])]
+    if vod:
+        for days,name in [(1,"Daily"),(7,"7 days"),(28,"28 days")]:
+            content.append(item(name,f"**{watch(days)}**",True))
+        content.append(item("Average view duration · 7D",f"**{dur(avg) if avg is not None else 'N/A'}**",True))
+        content.append(item("Daily long-form views",f"**{fmt(total(1,'views',vod))}**" if str(last) in dates else "N/A",True))
+        content.append(item("Daily watch hours · last 7 days","  ·  ".join("—" if v is None else f"{v/60:.1f}" for v in vals)))
+    else:
+        content.append(item("Watch time","Unavailable from content-type report"))
+    if top:
+        content.append(by_name["TOP LONG-FORM VIDEOS · 7D"])
+    else:
+        content.append(item("Top videos · 7D","Unavailable" if top is None else "No ranked videos returned"))
+    shorts_fields=[]
+    if shorts and any(r["day"]==str(last) for r in shorts):
+        sv=total(1,"views",shorts)
+        shorts_fields=[item("Daily views",f"**{fmt(sv)}**",True),item("Share of daily views",f"**{sv/recent['views']:.1%}**" if recent["views"] else "N/A",True)]
+    else:
+        shorts_fields=[item("Daily views","Unavailable")]
+    discovery=[]
     if traffic and denominator:
-        lines = []
         for row in traffic[:5]:
-            share = row["views"]/denominator
-            label = labels.get(row["insightTrafficSourceType"],row["insightTrafficSourceType"].replace("_"," ").title())
-            filled = min(12,max(0,round(share*12)))
-            lines.append(f"{label} · **{share:.0%}**\n`{'█'*filled}{'░'*(12-filled)}`")
-        discovery[0]["value"] = "\n".join(lines)
+            share=row["views"]/denominator
+            label=labels.get(row["insightTrafficSourceType"],row["insightTrafficSourceType"].replace("_"," ").title())
+            discovery.append(item(label,f"**{share:.1%}**",True))
+    else:
+        discovery=[item("Traffic sources","Unavailable")]
     embeds = [
         {"title":ch["snippet"]["title"]+" | Morning Brief","color":0xED4245,"description":last.strftime("%A, %B %d, %Y")+" · Latest available analytics","fields":overview},
-        {"title":"Content Performance","color":0x5795DC,"fields":content,"footer":{"text":"Regular videos exclude Shorts and live streams; not eligibility watch hours."}},
-        {"title":"Audience & Discovery","color":0x45AE80,"fields":discovery,"description":"[Open YouTube Studio](https://studio.youtube.com/)","footer":{"text":"Echo · Pacific reporting dates · Subscriber total rounded"}}
+        {"title":"Long-Form Performance","color":0x5795DC,"fields":content,"footer":{"text":"Regular-video analytics; excludes Shorts/live. Not eligibility watch hours."}},
+        {"title":"Shorts Performance","color":0xA78BFA,"fields":shorts_fields},
+        {"title":"Audience & Discovery · 7D","color":0x45AE80,"fields":discovery,"description":"[Open YouTube Studio](https://studio.youtube.com/)","footer":{"text":"Echo · Pacific reporting dates · Subscriber total rounded"}}
     ]
     hook=os.environ["YOUTUBE_ACTIVITY_DISCORD_WEBHOOK_URL"]
     try:
