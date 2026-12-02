@@ -1,0 +1,45 @@
+name: OEM Gmail Connection Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/312612291016/locations/global/workloadIdentityPools/github-oem-monitor/providers/github
+          service_account: oem-monitor-reader@project-7c6dfddd-6b4d-4215-b3c.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Verify private export without exposing email contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          file=$(mktemp)
+          trap 'rm -f "$file"' EXIT
+          gcloud storage cp gs://diagnostic-hub-oem-alerts/oem-emails.json "$file" --quiet
+          python - "$file" <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          with open(sys.argv[1]) as f:
+              data = json.load(f)
+          assert isinstance(data["alerts"], list)
+          assert all(isinstance(a, dict) and all(k in a for k in ("id","source","subject","date","body")) for a in data["alerts"])
+          updated = datetime.fromisoformat(data["updated"].replace("Z", "+00:00"))
+          age = (datetime.now(timezone.utc) - updated).total_seconds()
+          print("Private bucket read successful")
+          print("OEM notifications available:", len(data["alerts"]))
+          print("Export age (minutes):", round(age / 60, 1))
+          if age > 3600 or age < -300:
+              raise SystemExit("Export timestamp outside expected freshness window")
+          PY
