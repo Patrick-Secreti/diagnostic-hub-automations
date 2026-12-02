@@ -13,6 +13,32 @@
       "updated": "2026-09-16",
       "url": "https://fcawitech.statuspage.io/incidents/vfjc9kyp78gy"
     },
+    "0c00fc94838ffb83fa1ace54327b21668477d45eacda8744fa63fac7e75b4641": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "d8cfe0439a3177d4a65abc30b5ca4cb0c2af26651f89f39a85d04ec43d9705d3",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "4ab20ddaec038f43cccfc8021c40c7c6a1bc905c967713fbdd702f00fd98faa0",
+      "title": "3. Cannot retrieve Security History Data",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "0d5556e9bf45fc9309bf3ed7dd6c228fc9539cbd087d8af49ceaf7e349a5a9e6": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "b8e2c30d3f17cbb31134f3939dff6f419c470e018a1a284dabe2387b73a3d5a1",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "5db2f90d309c2110583acfb3407f054cc9dd7f2587915cc92d432024cc6ee8e1",
+      "title": "2. Cannot perform IMT test",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "0fe4ab145dffaef9c4acd5f4c4a7bfc9794ba3bfba811d781e9594021ae5d4c3": {
       "evidence": "Officially Confirmed",
       "first_seen": "2026-11-23",
@@ -52,6 +78,19 @@
       "updated": "2024-09-12",
       "url": "https://fcawitech.statuspage.io/incidents/pp7ntdh015rd"
     },
+    "160ac0db945972ab8a9735081adb426aca81660150cb67384dfa7b39d81c1311": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "d3aebb56a5a2417458d132a01987ce5c3b462706d08e5f24aca5eff11518df16",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "ad2ebf148e08a4544c853642cdbf29c500a00be4321cb0f7b10454b903e2e223",
+      "title": "Problem Description: A \u201cCannot Print\u201d error message will appear\r\n        when attempting to print snapshot, OBS, or live graphs with legacy ",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "17306f23dd3a1f27a545eee09269d566a46369837f40abcb835db8c717df9677": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -65,6 +104,19 @@
       "updated": "",
       "url": "https://gm-techlink.com/?p=21786"
     },
+    "1ab195bd42f40829a878246e4e74e452bf14bb74562ca90c76b57b7b79c5e919": {
+      "evidence": "NASTF Email Notice",
+      "first_seen": "2026-12-02",
+      "material": "8443d30c61098aab8c200a41db670332f5da4011b4fd9911dd38533dd0bbd209",
+      "oem": "Toyota",
+      "published": "2026-11-25",
+      "service": "TIS / subscription purchasing",
+      "status": "resolved",
+      "story": "6033966e6c6c04b8c497e6a73f30c33c1bfed6e28291797c6a751189414c7764",
+      "title": "Subscription purchasing restored",
+      "updated": "",
+      "url": "https://techinfo.toyota.com/"
+    },
     "1dbdb53c1154cbf99e03947e6bfabb9158a02bbe522ee61a37da773ee9fafdce": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -77,6 +129,84 @@
       "title": "NVP",
       "updated": "2022-09-15",
       "url": "https://fcawitech.statuspage.io/incidents/8fmflk2f4xd7"
+    },
+    "1e37e2b0f4b5c7f4f462fbe62e9408fe0e94a0476b59902455cf2ac9592d1916": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "73a75675099aa3a90ea9a2c762452e39fdb5c3aa5542da411fd80dd1c1becb78",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "88a8e24df650d4a476a76a6442605a06edf8b4ffe00f01a86c522272fc9d6ec2",
+      "title": "24. VIN error and\r\n          missing model information when connecting to vehicle",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "1e7dd16102d1cd550c3999244d462c0bf416824c43ad73c0a691825a859d4bac": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "ce2ed2808d5cf653ff87815c98ff7a1a71fe5d580938d04a62f43a506a736f57",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "53bdad55fc257c4c86515001db1e369019524e606b4873028cb6b7bd420da5d6",
+      "title": "Problem description: When checking the OBS file for transmission DTCs, the value for the\r\n        Battery Voltage displays incorrectly as 19",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "1fb4c5a95ab7c63f4706f966db1fdce9f813b6cd3d6ad548fc963ae495b23fb5": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "0fd32d7772c25898891b6d648b7ad6796173d1a042f9eb10867e2a611080057d",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "0ce7e897fc31a682e8758ebe159b6b47077547d3d135a1f9b5bbc17b2aba14ce",
+      "title": "Problem Description: Users are prompted with a \u201cFile transferred\r\n        failed.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "221d92835cdd64a6dc2e8aae938f171f8f7436aec1acaa6062b449892929fcd3": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "0edc7e9ea1e61ee783ae4bc4a0af6757a1ff1d9a4c21300d8573ec90a38a328b",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "df114ecc17263a4748cbc60381b942e771ed522fcc9c9c1c418d50016c617b30",
+      "title": "Problem Description: Users are not able to log into iN to unlock\r\n        the i-HDS software.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "25b09d19b598798c92946f6088d9d6cf917f5d905c0d0e823cfae70f2bbb87e6": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "e53c9b1ac87cc11b5944bca67dcf1709171bdaa53b83b3d85db53508ef0a1116",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "952d2350a831d8d0db1a479b0cff0d9518580df773c834536fc8a1179540898b",
+      "title": "Problem Description: The snapshot files of the 2017 Civic may have a lower refresh rate.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "27fc16f6d34ec252603272fa14aaa438847b4578918bce87ea12a42df3f11608": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "99b7aa1c1c090c9ac22af20dacbd5574fdeb167a17c9ac7ffcae35f3fff6975d",
+      "oem": "Honda",
+      "published": "",
+      "service": "J2534",
+      "status": "",
+      "story": "3eb9cb172e80aca82e5540b745afff66c7cffe1cf04ad7d805da8a2413f77cb1",
+      "title": "Problem Description: J2534 displays an Error 57 message when the\r\n        software is launched from the i-HDS Home Menu.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "2ee34e9803e823a54e4d414c1673921cf7ab32fa92fd18bacd145c7ca79960b9": {
       "evidence": "Community Reported",
@@ -117,6 +247,32 @@
       "updated": "",
       "url": "https://kb.fcawitech.com/news.php#mainDiv"
     },
+    "36f32c7338024b02954aca78ac31455fd9c4f599a7c3dc1eab4aa3c19d38e6d7": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "1c736243f5122ce59b25f8a7cbf560bd724135d8976a217324afabdee4002f30",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "db659893b8e8f6110874fedce8d2fd3c7912ff974f2b386707c679a9e07ff8d2",
+      "title": "Problem Description: HDS will prompt user with a failed test\r\n        message, causing engine misfires and misfire DTCs.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "448ebea3ed4b46bde2851f5454e487d4033e8a8483e4f2e6c9788587c37b1630": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "3cbd4a4f6ec28d88d30b94f95b240a961484bd248c75e032b9443ba08cfb9e09",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "68dbeb54426de2575ea8db3f1b98a9d4b5df9c552956587333c4daa5fe4f414e",
+      "title": "9. i-HDS ECU Reprograming Error SRPE2328",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "460dc0bc408fd2f9601ccc6bc0181a0811673271e28bb82e077c4d55e0953fdf": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -129,6 +285,32 @@
       "title": "wiTECH Login Failure",
       "updated": "2025-03-11",
       "url": "https://fcawitech.statuspage.io/incidents/h21nz2mk49q6"
+    },
+    "49968c546bf1544e9278efb4d5bafd623e3bfb8bbf52d1e257488a3f4e09cb66": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "f10f788e0fa62bf3ad83b2c775acec88d25bd5dbc39ef8ce04e7a9f5da2b716a",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "5463a01933f3ab0ebb6b5ea8245bd697548ce656469328c5a784ae1163160b33",
+      "title": "1. i-HDS ECU Reprogramming Error SRPE2328",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "4aa5c2955bfbb1f78773b507010553d2c38c2802414d07faaf25cd9a51305441": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "6b4a8e083401efa2dd1bf92dccf8ffef60591166aec523b4e46fc00b4b55c0f5",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "1dab62ab28b981873b7d3efb1a9d660540a4b56f7347091b94320823ece2d666",
+      "title": "Problem Description: A lockout message is displayed when\r\n        launching HDS stating that transfer files to a remote server has failed\r\n ",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "4b9ca36effc0626941135718741a67013034b6165323cd65d5abfcece413ab01": {
       "evidence": "Officially Confirmed",
@@ -200,13 +382,26 @@
       "first_seen": "",
       "material": "adf6337370e73f12f7efe8cd69a1c89a51a1ce225171ddb4d7b55b292e09e2a1",
       "oem": "GM",
-      "published": "2026-11-24",
+      "published": "2026-12-02",
       "service": "Techline Connect / SPS2",
       "status": "",
       "story": "5424f4428b8d6cdfc10de20ebdf305562b3931a545e9c5e2d033d0bfd487ef98",
       "title": "TCSC Top Issues This Week",
       "updated": "",
       "url": "https://gm-techlink.com/?p=19820"
+    },
+    "6525d1754364c3a50efedb8079136de305f78c818096fe092c33c697be5061bf": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "678d870e38eafc9a27edbf840d6bb6f9b930e55c29cb0212b8ba665a56172552",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "69ff49deb33d3a2f797e78c2d2ed04504c0f9aa9d1176bb0f56125ff9a3adbbb",
+      "title": "8. Failed Data Transfers",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "67e92e08a702fef6b187daa63752775c7cec1b9b430f5688b7bf4339b2e3b80d": {
       "evidence": "Officially Confirmed",
@@ -234,6 +429,84 @@
       "updated": "",
       "url": "https://kb.fcawitech.com/news/new-mopar-technical-service-portal-40%3baftermarket-only-41%3b-20.html"
     },
+    "6fbedaaa6ea7bd3acdbd9500bbd58925450ec33cfcd77de6cdbc971ec2ee5cb4": {
+      "evidence": "NASTF Email Notice",
+      "first_seen": "2026-12-02",
+      "material": "72c3560ec341bbfa70810ac3593a0478c7dab336d1c261ee4b221ae1e5ed149f",
+      "oem": "Honda",
+      "published": "2026-11-25",
+      "service": "HDS / subscription purchasing",
+      "status": "reported",
+      "story": "0daf3906600458d24a20682be8031909a6f24b0d161b8b4f62cf0129478d1bef",
+      "title": "Subscription purchasing issue",
+      "updated": "",
+      "url": "https://techinfo.honda.com/"
+    },
+    "70fb27b246d6f6249e7f59a8a6c5c71c69819600e4efd2e628d8e6f3d776f6cc": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "c8b19fc52cdc1688e1c78489a49f26bf8c6e7f4836d340fd4361cebcd8f7aa88",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "7262687a9d38b95252638b8d6c69fc0ee1f4bcb31d52523ea9e9f9e045c6b4f9",
+      "title": "3. Log File Error on i-HDS launch",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "7692d321f849287ef4bebd1c53a3d262b06ae817dbd21018d64f986f0846f398": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "f0d8ba2f89de32cf48646c6ef17c708acad5ca4ed28b6114a9f242d329e9179e",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "67ccad47c23714e0b7cf68aa877b0ee1c57b8fee4b9b63fc10fc513e48c75295",
+      "title": "Work Around: This error does not seem to affect the functions of\r\n        i-HDS, and the message stops appearing after about a week of i-HDS",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "777bd924d5018c9fdd9126659a79698f333202aafc84c23c24f191b729eb2647": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "c873ba67101b1ced7933b85623b0c042d3cc239e546ad9d0cc0b49346b31b922",
+      "oem": "Honda",
+      "published": "",
+      "service": "J2534",
+      "status": "",
+      "story": "cac64a4de5f54fdfea2023edad97bf2d1a43da0fdc1ee5960c895f0da5d463a7",
+      "title": "7. J2534 Rewrite displays Error 57 when starting up",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "77c50d34b02d5e4b918be57a7b9346b0a7752328dc0bb08a5ba843cf781a114a": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "8454544b5bcee7700eb97a8c356d043b29cad5b0ae601ff6ba441c33fe2bb589",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "cd0bb6d2bfd5a9cb9b89cf4fdad1c4836f75b42ef3faa57ceb249aed323d1850",
+      "title": "Problem Description: In the event an SRS airbag deployment was not initiated by a vehicle\r\n          ECU (e.g., unintentional deployment dur",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "793e3a7405a6fcc1e43230fc04614438e069260c9bd612efab04722eaa8dd30d": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "30f529601460af0e4ea0f58cbaf8c81ba44ae4f247842921446863ed072398ee",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "57134dd533ffb6824d3f6d9870008880d5d32aee5a01cbff4ed71a795295a57e",
+      "title": "Problem Description: An error message appears when i-HDS is launched.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "7983ba54f710902b6c816489d5d85f69682b0cb19829009aca96b8b2ddcb8f3a": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -246,6 +519,45 @@
       "title": "Amazon Web Services Issues",
       "updated": "2025-10-21",
       "url": "https://fcawitech.statuspage.io/incidents/sw9ly528vz2l"
+    },
+    "7afbbc5cbd92e53e38a573d3503f1380487bbbd526b0abac6eb0bbdba431894c": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "cf6d42a7ec889c7dcabd6ea3c4a46970ff0e5342af80d844f3a60f9b826c0a46",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "45ff86bb00cb4b5e7819cb9f767cbec907042f20a4895a04151a07d26b838a80",
+      "title": "Work Around: This is an ECU issue and cannot be fixed with HDS.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "7b028a76cb6081898520f59e1c3259d7764a2676f9f02e1b3b04f900ca3f7003": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "c6f6e7f1f2acbf21da4edee2c569ae3128aca560165529ac90ce3c525ffe8499",
+      "oem": "Honda",
+      "published": "",
+      "service": "Honda ECU Reprogramming",
+      "status": "",
+      "story": "3e1b22938948d3ab6238539c7d2bea5ced3b154b2d2201fdd59605044487238f",
+      "title": "8. Honda ECU Reprogramming Error Code: SRPE1022",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "7fc77d1c8d1a99b6af5a2d4e4a2e0d1cd268be9ff888aebb614ef16d76129c13": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "51458fa6ebf313d6edacc5243f28f8963ae46e82855acb8c60db934fd08468ca",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "84c3e7e578a3820b78d0ce3bcb785690b13cca87f5863a9bc92675d70ef74e8e",
+      "title": "Problem Description: When connecting to a vehicle from the i-HDS\r\n        Home Screen, a VIN Error occurs stating that the VIN is incorrect ",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "88a99af5b9a998739bf20279988e60c739dc866c950aaaa0351f7d86982515a3": {
       "evidence": "Officially Confirmed",
@@ -273,6 +585,19 @@
       "updated": "2023-03-30",
       "url": "https://fcawitech.statuspage.io/incidents/6h0vxbd463v1"
     },
+    "8db0596cecb2d4245a2694ce11d65603b7d87b46e5bfe06d770721dc25fa3fd9": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "56831f0dfd791230e037fede988bb6340bab3fcf77e82d9eea77140fb86f543a",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "21c69e9e6cc1e56fcd5fed73e6d65c83102cf03e6a1f85fd799adfb88fccf132",
+      "title": "2. Failure to unlock i-HDS",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "9201b4f1ce425ad4d373044ef7936665248d41d5dd51e0c16b9c487047cef91c": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -285,6 +610,58 @@
       "title": "Stellantis Webservice Performance",
       "updated": "2023-12-13",
       "url": "https://fcawitech.statuspage.io/incidents/hhnfyd4lz2f9"
+    },
+    "9817e044192eb89b2070870368221ffcd2261e615f406679de968d4a79941b14": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "9707e042a3f8e3572fab44af6fe808173023360acdc8635747a2bac2d301e911",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "03089f6059d597b177ab5f735b20e83ade864c5e099ad0708d0f2811686a74c0",
+      "title": "Problem Description: Users receive a failure message with details stating, \u201ci-HDS does not\r\n          support this function, or a communicat",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "9859c44c6f60ea21a2589260cb251e68dc158794e28926d8469d30bba5c16a45": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "abad74c2c460eda0a1053e1848c4d0e0b64818209c11fe3ab273856424bbf1cb",
+      "oem": "Honda",
+      "published": "",
+      "service": "J2534",
+      "status": "",
+      "story": "123bb3b5dc101dfb47f20d30ee2c10ca41f43dce54fcdcdd3895617240cd02f5",
+      "title": "1. J2534 Rewrite displays \"This vehicle does not need an update at\r\n          this time\"",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "99549f939f94cb8626147fd5bb9a33782c4bbb6312a1993dcb7aba0bd94885da": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "d33697b5586a99997f9da475a06483415be3c97a5beebee1d26285460d64039e",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "fd180ecb21482e959d2ab3b3dceb9d0edffe8c568a635ca089023f6056c77072",
+      "title": "1. SRS airbag deployed status in DataList may cause confusion",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "9a41a5db2cdcab9d2e675ffb312cc57cd18590d1d2abc4299f0b1c7ca56568ad": {
+      "evidence": "NASTF Email Notice",
+      "first_seen": "2026-12-02",
+      "material": "060e2f5ba4dda3d4a28598dd66c6599d650398f8468ddd93d555c58eab55c95a",
+      "oem": "Nissan",
+      "published": "2026-11-23",
+      "service": "CONSULT-III Plus",
+      "status": "partial restoration",
+      "story": "1a00a12944dcefd4dce624bf908fb52eda87904c5effcda6961af1ebaeb4b480",
+      "title": "CONSULT services partially restored",
+      "updated": "",
+      "url": "https://www.nissan-techinfo.com/"
     },
     "a1745e167487ebad9e32ace60d08dc3d6973f56c1ee59f0db3de42f2aa57c38f": {
       "evidence": "Officially Confirmed",
@@ -299,6 +676,19 @@
       "updated": "2024-12-17",
       "url": "https://fcawitech.statuspage.io/incidents/74rx2n59rr32"
     },
+    "ae7b61d5c1086cc67e7f1a4fab405905fdd8474751f2174aae7998f68bd05430": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "a61080ac7ca7e317920024b7ed9fff74c89e9f7d3521dc38abfaef277f8d1735",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "679d49be09c646dccf5c7cdcefc268813008593d7f1ea7d26e8b7d40b9b0e70a",
+      "title": "15. i-HDS displays\r\n          \u201cAn internal error has occurred\u201d.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "afc0bc7e374f00bac29251634aad355072446e7c15971d6bac4ce44162445c77": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -311,6 +701,45 @@
       "title": "24 MP NVP Battery SOC Issue",
       "updated": "2024-06-11",
       "url": "https://fcawitech.statuspage.io/incidents/ntqqchmh06gc"
+    },
+    "b44c4f4a411de895a4a0b5862f1722e7d4f7d98d91f766091b4c18eae2bfbb20": {
+      "evidence": "NASTF Email Notice",
+      "first_seen": "2026-12-02",
+      "material": "4d115e9041081a941b98ea5d0887cbc22611e30fc498067c4609bd6f09db6e0f",
+      "oem": "Hyundai / Genesis",
+      "published": "2026-12-01",
+      "service": "TechInfo",
+      "status": "scheduled",
+      "story": "20a64a78238ae6179d36d224dbb3cb5da0886838cb842505f51bb641f0b72d82",
+      "title": "Scheduled maintenance",
+      "updated": "",
+      "url": "https://www.hyundaitechinfo.com/"
+    },
+    "b6cf12bfe621a0407f1488d149356662d74187d63e119c0c8709f3d86c77b937": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "89add214c9e3dc0f7d89029a9fdd4919480452184421b25b4b33245f2476fab3",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "f4c9e0e6278e6f82708a6ff7ce6ba615d6ed4175e5f1ba32f2aaae4d49ef6a27",
+      "title": "22. Transmission OBS\r\n          file displaying incorrect Battery Voltage",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "b9bfa1d920d5ab331f12ce893afd4ed873ec79c1a5a9d505d8326801a8599575": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "d01cd329b2ca73f2efbc06233356cbfeb9c48916649e0e69e5d15410ee4371ac",
+      "oem": "Honda",
+      "published": "",
+      "service": "Honda ECU Reprogramming",
+      "status": "",
+      "story": "bab38ab9e913e0222a82ab95fa2a7ef452f3b591c981b63f61a7d4f46b24c99a",
+      "title": "Problem Description : After reprogramming a vehicle, error SRPE2027 appears.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "bb0fabc1fda4fd3afa18c3a6763c570a37cfeb8871496f82d0aa4100e7f6cc3f": {
       "evidence": "Officially Confirmed",
@@ -390,6 +819,19 @@
       "updated": "2024-11-04",
       "url": "https://fcawitech.statuspage.io/incidents/s7jz1kkvqyhj"
     },
+    "c8475bce072907d4d79be8b65529e5679d09a443a8581c9fa114f9b0eb35c4d1": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "3b0c65bc86547d174d4c987caabf64afb0db2079d3fb2604e77b9893d4462882",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "673ce4ceba4d8950c07c1fcc14f1372bf541f25ccaa455727b7ce89c03aee230",
+      "title": "14. Snapshot has\r\n          long Playback frame rates",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "c920020ddd018359ec19592f4a4deaf90dbf17e3180f889ab153afcd1bfe82f7": {
       "evidence": "Industry Reported",
       "first_seen": "2026-11-24",
@@ -402,6 +844,45 @@
       "title": "Nissan cyberattack disrupts repairs and replacement keys",
       "updated": "",
       "url": "https://dysruptionhub.com/nissan-cyberattack-repairs-replacement-keys/"
+    },
+    "d016af36f698d7151fb8908dc99fdd190c4ad438c4fa1f4858d5e37a15c22300": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "b6aa1b79f15691acbdcc175aac98b99f4ef62169ceab4e8a06dd30ca25142d09",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "a41f03097e0cb050790e8a5e712232bbea98a169855ad4508196e777c5651300",
+      "title": "16. HNT \u2013 Locked out\r\n          message from HDS",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "d17e44034b71c238d65e7beda41a46feeee1ef2df39f533aa563e3168fc90317": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "8eace3ba2836fb2abd322aef9bdaf3f92ac7c4bc83e730b3cad2e7d91d9d7b7a",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "4bdd66d34481ae90617bc32176809ebd17c8b251ec93573108c37d3102375c6e",
+      "title": "7. VPS Test failure",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "d3a9f3620cf15828845072793796f63f2445b33d07a4ed34f1cfd3189e247428": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "865b85e69216d99f0a7d76c6acfdffe485ca92c0d7b4023d1f469535896fd747",
+      "oem": "Honda",
+      "published": "",
+      "service": "HDS",
+      "status": "",
+      "story": "961765c36ac6140bc3e2510a3d10cf85c4df1f2ef9cc7d3f3bb6a8b0b4f1f2de",
+      "title": "2. Unable to print graphs",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "d50c51b8001ec40baf14fd943bab737c553c70d772c9a37ea4884f04dba67472": {
       "evidence": "Officially Confirmed",
@@ -429,6 +910,19 @@
       "updated": "2024-12-18",
       "url": "https://fcawitech.statuspage.io/incidents/gbnllkz3qn0b"
     },
+    "d7dc9ce4046852fbe8d62aeb80bcc71d0b3979637b029e78a31f206730f0dbc9": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "c43035e2a8daabc4713e7e754a76d15172c241216927eefe1419595b20058534",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "802a901cc125efe552cbc8c5dbd2cf4300d772b47abb55e42e329813b4bb1b83",
+      "title": "Problem Description: After clicking Connect to Vehicle, i-HDS cannot find the VIN and\r\n          enters Emergency Mode",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "d80b882a504787b9df19659068c228fa17f8014eaf8975cdb1616ffa10a2cf03": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -455,6 +949,32 @@
       "updated": "2023-09-19",
       "url": "https://fcawitech.statuspage.io/incidents/995dn14rtmtz"
     },
+    "e5439067155b5d429e9948395ee9d0eac9c1884c69a0356113a9ed7cf9492876": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "a1e7dd942c29bcc48e5c541f3c6ddda6639d4342a3bf695c77b30da51d5994c4",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "9cd09ecb6d4d23126a2039424bf416f041ba3010ac2e606b0cbbbfdae17a7c8f",
+      "title": "3. SWS Initialization fails with Seat Weight Sensor replacement parts",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "e9aadfa6081833f9e7550701b224998c376a338a78ef29e190236a44a8e2e292": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "85d0c48aff9e4bec1c932aa56308fc4dd88229b2a7397e016d5112047e4c12c2",
+      "oem": "Honda",
+      "published": "",
+      "service": "Honda ECU Reprogramming",
+      "status": "",
+      "story": "958110fc6e6b9bd1e9b91669f03a860776cf8087cea58b2b246523caf7b2c5e6",
+      "title": "6. Honda ECU Reprogramming SRPE2027 Error Code",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "eaa2c6d1c382bbed5a04800322d6aac17313106044e28d99a1cd1200ac1cb8ad": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -468,6 +988,58 @@
       "updated": "2022-03-24",
       "url": "https://fcawitech.statuspage.io/incidents/y3brd87nf9mx"
     },
+    "ec1a3c81d2eac9c2d5aef1d158b10bf2d4390a99768c1628cf0501f376e281d3": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "2e9c6cb68b08809490e3f853bdb20095a10cc966998e91e40305b491ca37c3f3",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "dcbecefaf9514e2ea3a29c6809486808c67af51699338be20591cc7b26ce4533",
+      "title": "9. i-HDS ECU Reprogramming Error SRPE2328",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "ef9a704bc79f144986186746038b168629c5dd0784a46016562276affc19b7eb": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "c289ca8cbeb9cd787a6493d2f3e624f53aa807a842c8115caef81046fd7af6b2",
+      "oem": "Honda",
+      "published": "",
+      "service": "J2534",
+      "status": "",
+      "story": "6db783835957d1e34b90fb96b789202e9b9e6fd92db6bb6ae9e0ca90c0353f43",
+      "title": "Problem description: There are some instances where J2534 rewrite is unable to start vehicle\r\n        system reprogramming.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "f06f89b6b12f1b145829e156eab6c65d3dcf3a56f3c6b496e6adf301ac1214a4": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "611c6187af0e43ddaf5786bb389ac3605f4b6f503ec6d72b684d61b76b78d2c9",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "708a0fb3bd0b9ea7c30471eef2ab6d33ea1f4851a84aea736d4e1afd17303a9b",
+      "title": "Problem Description: i-HDS will display an Error message with the description \u201cAn internal\r\n        error has occurred\u201d.",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
+    "f0ee9c1b644537606364c3fd00aa48ff0e36b03757eba6e9cdb943a589e9a27c": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "817d2555e347ecb10f393ec8b42efd9b22b130e9fd82a48bba053f7bc242d215",
+      "oem": "Honda",
+      "published": "",
+      "service": "i-HDS",
+      "status": "",
+      "story": "84aadaaa310df00d1943ebab663befd04e0335160946b0173897a0cbee4842a4",
+      "title": "Problem Description: The SWS Initialization function on i-HDS\r\n        will fail when attempting to initialize replacement seat weight senso",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
+    },
     "f460e39921c05dd491d280461b1fe856322c2f027618ba0c4c50696a4f1b8575": {
       "evidence": "Officially Confirmed",
       "first_seen": "",
@@ -480,6 +1052,19 @@
       "title": "Recall 88A - '23 MP BCM flash",
       "updated": "2023-08-31",
       "url": "https://fcawitech.statuspage.io/incidents/k1v6363bxzf5"
+    },
+    "f5160970766af5bb2d28d39ca6e4043b215182174cd76c10e52a6618eb6cd411": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "bfe2fdc55fd68ba0e50cc1b9a246cee25fc10f7c4d0c26998e11ebcab3435f58",
+      "oem": "Honda",
+      "published": "",
+      "service": "J2534",
+      "status": "",
+      "story": "cf27f8a3de46fe02bc986b05fc8d3cc0a7e67264b6a3b9772d32c3c3638596d0",
+      "title": "6. Error 50 data link communication error displays",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "f7217d33b1507ba2a0bbc702835cf2be7a819d57377555b19584bbfcd013d901": {
       "evidence": "Officially Confirmed",
@@ -506,6 +1091,19 @@
       "title": "SGW Unlock feature in wiTECH",
       "updated": "2026-06-19",
       "url": "https://fcawitech.statuspage.io/incidents/ynx0bryz3q87"
+    },
+    "fe1b0cbd949ce1b99f3ff8b31caaffd54f66e3e067caf9f182c1e99c87ce5b2c": {
+      "evidence": "Officially Confirmed",
+      "first_seen": "2026-12-02",
+      "material": "945243955490346e9b869bd9821094fe4e7c026542e3f1d5bf1ac2fc61d2c354",
+      "oem": "Honda",
+      "published": "",
+      "service": "J2534",
+      "status": "",
+      "story": "037965431f477ed30c5ef648209da979a09eccc2d1f25fc6bebc2387aa5de2a9",
+      "title": "3. Error 54 during J2534 Rewrite reprogramming",
+      "updated": "",
+      "url": "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm"
     },
     "ff5a0a8198b920c162b64a5b5905e6f069ddf82fddc21b580e84f2697b45fb30": {
       "evidence": "Officially Confirmed",
@@ -555,8 +1153,8 @@
       "evidence": "Officially Confirmed",
       "identifier": "topix:sro in topix and sap displaying 0 time with a \u201cno text\u201d description.",
       "incident_date": "",
-      "last_confirmed": "2026-11-30",
-      "observed": "2026-11-30",
+      "last_confirmed": "2026-12-02",
+      "observed": "2026-12-02",
       "oem": "JLR",
       "published": "",
       "reported_restored": "",
@@ -578,8 +1176,8 @@
       "evidence": "Officially Confirmed",
       "identifier": "topix:gcm system update",
       "incident_date": "",
-      "last_confirmed": "2026-11-30",
-      "observed": "2026-11-30",
+      "last_confirmed": "2026-12-02",
+      "observed": "2026-12-02",
       "oem": "JLR",
       "published": "",
       "reported_restored": "",
@@ -615,7 +1213,7 @@
       "url": "https://topix.landrover.jlrext.com/topix/systemstatus/index"
     }
   },
-  "last_report": "2026-11-30",
+  "last_report": "2026-12-02",
   "live_conditions": {
     "Chrysler / Stellantis": {
       "episode": 0,
@@ -640,53 +1238,101 @@
   },
   "seen": {
     "09e750d1989959a32ba39ad1f9ec90e48a201badcc8bf6477e2f3ece91a8a812": "2aea45ce60b3ed18c819bc37c338689e64845e57c4ac0fe64225ce8e8125a4cf",
+    "0c00fc94838ffb83fa1ace54327b21668477d45eacda8744fa63fac7e75b4641": "0750387dd6979b2fd46b2996b645079ebc16583d30696b6771efed74901fca36",
+    "0d5556e9bf45fc9309bf3ed7dd6c228fc9539cbd087d8af49ceaf7e349a5a9e6": "78a47a26368c68032a07697a40d0f7899e13a611ee281e81a7fd8aff48d92056",
     "0fe4ab145dffaef9c4acd5f4c4a7bfc9794ba3bfba811d781e9594021ae5d4c3": "ce636f30cac12a4fff0eab2daf8200dd32522596db32709c451492d0f4bff16b",
     "131074fb493fbddba51d3b84824a93bd362769a4fd515d611bfc3abbc7d6b726": "6b7697a986d49f61d6b34f2cf55672853e52660d88098086e15f018598e3b112",
     "14beaf4097668ad173a124500393b229076ed8424b1df8609e57ff41a2b80e36": "9a23b5fd5818f7e27ec441f4ad0182b4416acec29e4ab7b1cffd040eae9478f5",
+    "160ac0db945972ab8a9735081adb426aca81660150cb67384dfa7b39d81c1311": "b57e22e76ee5877f2945dc2c33f10a809e98f5f7a213359b9127a9687831f1a7",
     "17306f23dd3a1f27a545eee09269d566a46369837f40abcb835db8c717df9677": "5aef0e692a89bc2936a9781963d3cdc22df2d7007580e104198ef48f616403f3",
+    "1ab195bd42f40829a878246e4e74e452bf14bb74562ca90c76b57b7b79c5e919": "cb16a137e614d942bb12fd57e9ba1f85730e2ca4d8da7e3cea90eae3c619285c",
     "1dbdb53c1154cbf99e03947e6bfabb9158a02bbe522ee61a37da773ee9fafdce": "a98488a819765bbcd0e5ac070892338eebd0349aff2952328920c84056bf8f53",
+    "1e37e2b0f4b5c7f4f462fbe62e9408fe0e94a0476b59902455cf2ac9592d1916": "06f6f5761311803fdccd07c589df54084ef00741dc500ff472f53aed4a61f622",
+    "1e7dd16102d1cd550c3999244d462c0bf416824c43ad73c0a691825a859d4bac": "ffaa6174a51d063231efdc778fb7e34a4f4e14845522a65d7be7b8cdaf87905a",
+    "1fb4c5a95ab7c63f4706f966db1fdce9f813b6cd3d6ad548fc963ae495b23fb5": "4b0be9a6a5e5d057b2e31981d8bad9171274083f20c85ca73406916d0803c149",
+    "221d92835cdd64a6dc2e8aae938f171f8f7436aec1acaa6062b449892929fcd3": "e07bae558f900440ca2a4f79f3def67b15862f71674d6eac680df9d102ca7015",
+    "25b09d19b598798c92946f6088d9d6cf917f5d905c0d0e823cfae70f2bbb87e6": "06ca5024cfc695522d33af80526525c529144f4c1486b681a81f9e30441dc5b7",
+    "27fc16f6d34ec252603272fa14aaa438847b4578918bce87ea12a42df3f11608": "2f8734db8a53e04966912836c01b6b7605234acf267b681a3a9f0d30cf92f4c7",
     "2ee34e9803e823a54e4d414c1673921cf7ab32fa92fd18bacd145c7ca79960b9": "5bbe518f99baabdaa2bc7d3f4f92e9f4eb00ec9ec4dd6e2035fb92db0463f9b7",
     "2f5f4ce7bbda25d9f6937a2464fb939fcdb19d1e9fdb18ad0a85bba8389b4b62": "b95cf3578384a0214d4d32f7c0eecba6c756b44a9b50295683980d22ba07f7d9",
     "315af63865b83fc11b13a0bc1cade9d86f40d99eabd812778bce3df6e88a9654": "aa5946fd953aab2d1bb1da78075937aec485b6fc33692cf4882bc10c08c28e8b",
+    "36f32c7338024b02954aca78ac31455fd9c4f599a7c3dc1eab4aa3c19d38e6d7": "9dba8a19b62beae64a325e852e1a428f10db2261c8d03f9877bafe60e16ba4e1",
     "43db0ddf0af65164b99e1af1828ae315f0acddf79e48d4d0fa8d88f6344957fd": "22d5eb0a4fa569370d596502aae28e076fd7c08f618a97b94309f4844ee06650",
+    "448ebea3ed4b46bde2851f5454e487d4033e8a8483e4f2e6c9788587c37b1630": "57c41a331c292016d45a8c65da26ce5efc63f4a46f1f03aa615bb6993eeb72e4",
     "460dc0bc408fd2f9601ccc6bc0181a0811673271e28bb82e077c4d55e0953fdf": "19a9ede0db3207fa2f400dee0c1ff618ba2be5b128c23f8409691e916b6a805f",
     "4703a170ea7f4511253c1470839093c81f6778501c4ebbd93cab5aa8b30676f9": "56280120734c481c8de41f7c4fe0526025abb220819ea05b5618e5543b9bb155",
     "48eb0f77df83f3c8a5e3ea34222aee6bc0e985dd7b45700e12e5b5e55f0e7fcf": "88cf57e68c848dff9abf740e1d1ac146b4629018150e0d6625d8820f9a2a5816",
+    "49968c546bf1544e9278efb4d5bafd623e3bfb8bbf52d1e257488a3f4e09cb66": "f96165bb3abd3bfd1e4e9cc9dd7e48c2dc1a38cd7b1c6404c796e8b03530ece9",
+    "4aa5c2955bfbb1f78773b507010553d2c38c2802414d07faaf25cd9a51305441": "fb1539f196a8c770fdb10a4b572126867735d2c31318848b27e04cdbc959163b",
     "4b9ca36effc0626941135718741a67013034b6165323cd65d5abfcece413ab01": "077641a8c2b62025d91b7018c7998ba6a05e9e267ac33d0e7f87677c9b156e42",
     "54e967424a67f02f234f07a236b7f1d2dac6e13e9c4525ff7bc4594d1071e8cb": "57bf33e74844a8f54b9e1e50b850c2115da7aa176ef2a6ae4602a2cab5ece787",
     "58317a16cca988bf905b9b4a887a953a7ccd45f5526d7f81383346587d1d1cba": "151eb711907fecef486635c78541b5a2d14e55e271443b7578cac3db0da8f355",
     "5df355689167abeb3ca2d2a8e6d7ec1ef32539873b6aebc965affc5e54e5142a": "1ac11de12049e9fd99f9c36a8d9e9e7cf2b07dc21e6681726cffa9cf293b205e",
     "60e8207b659a36c9be830f83929b7ccd8e674fb368551b3f5643fbf6f084c653": "02de444db63c39e37cd9fb3e7057a22a4354d33aaa45ee98c3247a7252c56996",
-    "62e5c050eb7ce56f757554bc2c564eb4fa7fa4bc20388e8c16faab8bac2dbad7": "712be2ae3f9960947b7602898084cf05ae27544658016a6dde097b5c68c92650",
+    "62e5c050eb7ce56f757554bc2c564eb4fa7fa4bc20388e8c16faab8bac2dbad7": "e76ebcbbfdd042877f3313b2f5f857d9e18cc6868884867e4d5098efc51337c2",
+    "6525d1754364c3a50efedb8079136de305f78c818096fe092c33c697be5061bf": "bf9d9f186062a07a47ee62814376dfed8c13e827ec1f4c6e50d99ab42d10e663",
     "67e92e08a702fef6b187daa63752775c7cec1b9b430f5688b7bf4339b2e3b80d": "44072e670461f02985cf685e7c3c3515dcdd3534f7d0406b3c393c8513eb9eae",
     "697c508ed2eafe8b4a5a0cfe088e371ca094625da815abce34dc4e29939fbc9f": "9061419b2adeddf5c7542acce3fe96eb69fce9c624d840a1d986707f95d2379f",
+    "6fbedaaa6ea7bd3acdbd9500bbd58925450ec33cfcd77de6cdbc971ec2ee5cb4": "eb4b136c96135f3c4c5e9808c72bc5f67f980f2b2aaf0100ca0ed9a4f7fcaf82",
+    "70fb27b246d6f6249e7f59a8a6c5c71c69819600e4efd2e628d8e6f3d776f6cc": "7b6afeb39fd5121d53a6d993f2b23ed1a029029f1ba895daaa6db2e07b9f2567",
+    "7692d321f849287ef4bebd1c53a3d262b06ae817dbd21018d64f986f0846f398": "61360e3d96df8c960b76e0816cfa1d7bd3b8f314a9da29c3beba1e231503b890",
+    "777bd924d5018c9fdd9126659a79698f333202aafc84c23c24f191b729eb2647": "8b7277bae4924eb08f4e5fc6ff6b0b9b9d8b25dd28c8b1acf251c0ec1fa8c1b6",
+    "77c50d34b02d5e4b918be57a7b9346b0a7752328dc0bb08a5ba843cf781a114a": "27c4fccd265fe542a07cae6079be2fed97c9df119fabbd81f058fa33ce21093f",
+    "793e3a7405a6fcc1e43230fc04614438e069260c9bd612efab04722eaa8dd30d": "e758a4d20f90abcf5f9ca44c8432a0413256e60d1d86b606ca5cb67a5bdd7467",
     "7983ba54f710902b6c816489d5d85f69682b0cb19829009aca96b8b2ddcb8f3a": "ca33b7d8fce14c948b382db0966cd02f49e27e0f06b5977fc2ab7402994bb7d6",
+    "7afbbc5cbd92e53e38a573d3503f1380487bbbd526b0abac6eb0bbdba431894c": "1fbee6e5ef6113167c6575e70c1d57160912e26c91522915078cf28f230de51d",
+    "7b028a76cb6081898520f59e1c3259d7764a2676f9f02e1b3b04f900ca3f7003": "bcc03a4a8d396274f6cf1d66778bd6278a73d787d38489ae91b1e4d1516e250b",
+    "7fc77d1c8d1a99b6af5a2d4e4a2e0d1cd268be9ff888aebb614ef16d76129c13": "f5ae31c083d1be4f2b1f8f2851cfac7fc7af4671a3d9f07a61f9064adb1108e3",
     "88a99af5b9a998739bf20279988e60c739dc866c950aaaa0351f7d86982515a3": "f2cc74e367ddb6073d37a1e1b4a79b397a868d247e0bdb17395411aac562ab10",
     "8cc9f5df2d504feca13e3a9ee7e175bcf2173d2a8336bd637b70127deec851f1": "5f87dc0983f47452cf4d9576ac527b29fe53d25149c72426875c71d28caa4107",
+    "8db0596cecb2d4245a2694ce11d65603b7d87b46e5bfe06d770721dc25fa3fd9": "62d5749ca697d932371dbb49c76426583a88062fe3bff38cde19cfbdfeddf5f7",
     "9201b4f1ce425ad4d373044ef7936665248d41d5dd51e0c16b9c487047cef91c": "8343ebc66e1e36de9ba7ee74e333aa81d6197a17271600ce323086a706feeb0f",
+    "9817e044192eb89b2070870368221ffcd2261e615f406679de968d4a79941b14": "999a0a8655aecb9b12fd087594669053ef4665b252767d1afe9461f8ee4539bc",
+    "9859c44c6f60ea21a2589260cb251e68dc158794e28926d8469d30bba5c16a45": "467bce0122331fcac4712a8bdc3748d7a85722b1b2ebddf7e08d791187d83a19",
+    "99549f939f94cb8626147fd5bb9a33782c4bbb6312a1993dcb7aba0bd94885da": "5118042eb3aaa316fd9558077cc01ead53d63521293adfbc9a102794be99db45",
+    "9a41a5db2cdcab9d2e675ffb312cc57cd18590d1d2abc4299f0b1c7ca56568ad": "c39270f25cbda7c13ee49303e93aab09132533c435f297fbe90508a27f6f7d0b",
     "a1745e167487ebad9e32ace60d08dc3d6973f56c1ee59f0db3de42f2aa57c38f": "15607e53b29d2fff1e9868aa08bd182a71a013ec33d70161c25bbc257f89bd96",
+    "ae7b61d5c1086cc67e7f1a4fab405905fdd8474751f2174aae7998f68bd05430": "313599268df808abcb8881efdee73de944c6343d383ab0a8ff1559647c73e4ab",
     "afc0bc7e374f00bac29251634aad355072446e7c15971d6bac4ce44162445c77": "03fe3188b7fc1aa4cc4266e750e9c2ed9530e8e990fd183a8ee5710f54b62076",
+    "b44c4f4a411de895a4a0b5862f1722e7d4f7d98d91f766091b4c18eae2bfbb20": "13100bcfbf2c6ace15ac9abf7a0a40d5e0ecc86ba75ff33a26ec30d9d1200454",
+    "b6cf12bfe621a0407f1488d149356662d74187d63e119c0c8709f3d86c77b937": "1497105314aef33b191929cffad4cc3bac5e1d2f36d2f31517552a0d41cfd5fc",
+    "b9bfa1d920d5ab331f12ce893afd4ed873ec79c1a5a9d505d8326801a8599575": "ada06caa0ea70b156ad94ba048184b3277951a16bfc13a5941579d562cc8878f",
     "bb0fabc1fda4fd3afa18c3a6763c570a37cfeb8871496f82d0aa4100e7f6cc3f": "a8ed62cf6da627e813427fe6acb6cf872859f78e1a1749189fc44b8f0ec563de",
     "bc7c33bb305a8ce09379f8e9f68ab9ecd5911be1a4d619c0c66da83c4efe6281": "3c94874fedeadd8aa56dec76d59c4ed79344626bb1bfeafce558e8bcd47a0fd6",
     "c018da40cafdf56814d4431caffa2012f422d081f42e8ee323491e868650a854": "2e396b5634ebe229589ac06313e86ada898c2d74f2f0b5a3fef9628d3ad7f841",
     "c0cdcc740e4adb55d7b4a340bc705ce087ef6b82dad2dbea3cf14725687e00b7": "0aaae4a366bc4e74e7ce510524e4abec8065cd10b32ba76e192f251dcc9190c6",
     "c4c1a4d36677087a35d776ec68686daa13c3c26cb6c19efef080f9079ef93b33": "7f24174e1d94c1aeee4dff9d56540b66bddc760f0807c4f39ff2647bc4aca83c",
     "c842979ebdc96b85250a2ee65aed19376bcc8c70e6ee8f65904118592de626bd": "c7f492dda7f13ce0c081abf61bf4a51047749ed3f3af324d811eff781607d977",
+    "c8475bce072907d4d79be8b65529e5679d09a443a8581c9fa114f9b0eb35c4d1": "7a65637ce26db4b8f848147f105a6ba657f232ee291bd247b446feff390c8abd",
     "c920020ddd018359ec19592f4a4deaf90dbf17e3180f889ab153afcd1bfe82f7": "f2db8df50f85066ce088d1d273010dc57363b8a6afa7efd15ce581e964273d85",
+    "d016af36f698d7151fb8908dc99fdd190c4ad438c4fa1f4858d5e37a15c22300": "8ef5aae7570e8731e217e8d59f08d14562889ccafcbd8b8061e16115aad71007",
+    "d17e44034b71c238d65e7beda41a46feeee1ef2df39f533aa563e3168fc90317": "1937617956cfdfc5c85426a2e381092eef04900f2d3f25ff16907429530c2ffc",
+    "d3a9f3620cf15828845072793796f63f2445b33d07a4ed34f1cfd3189e247428": "7e002afb5adfb129b9aca9341f1ef44832ebdb93bbc7afb7bc54ef988919734a",
     "d50c51b8001ec40baf14fd943bab737c553c70d772c9a37ea4884f04dba67472": "c33e663a796ea92febf4beb2d7f86f51b7d5b575b2374d39e4d21ea40aacef75",
     "d7c34aedc4436a733777e39e4d78b40ed7c5f036e3d43af2a68cf7a96e26bc63": "e0252d68d5a59e4b6af7b59a5e010dbd4b66e4ca32c4ed267010d39a80a893a3",
+    "d7dc9ce4046852fbe8d62aeb80bcc71d0b3979637b029e78a31f206730f0dbc9": "6a98b40201fe38bd816539b7ecddc531ccbecfc666b060bfcac6811708dfc7ac",
     "d80b882a504787b9df19659068c228fa17f8014eaf8975cdb1616ffa10a2cf03": "cfa2ddf712cb95f88e365e3790a2fbef8829b2e5dfbdeea1d40f8adc3875e16c",
     "d9442a4ec9e6a25c1f2304ffd402ecfb4565b3bd68daac9fbb032eaae22cb3bb": "5195ac113ddf1e40e84ec92f57c6f33f0b2f66bda8e60d43d2b961927a43934e",
+    "e5439067155b5d429e9948395ee9d0eac9c1884c69a0356113a9ed7cf9492876": "1b60520a93919d41f10f9a3e4b8a4a5fa157f8568754761c783b1a875d22ff22",
+    "e9aadfa6081833f9e7550701b224998c376a338a78ef29e190236a44a8e2e292": "a46b8f5f45f27bafd2d1a05c6bf05f2516ede327b99d920b9e80d257320bf7c1",
     "eaa2c6d1c382bbed5a04800322d6aac17313106044e28d99a1cd1200ac1cb8ad": "405e35776a2fed79754f585a1752bc585c5f76fe2346b3296b5f098a01ed59ff",
+    "ec1a3c81d2eac9c2d5aef1d158b10bf2d4390a99768c1628cf0501f376e281d3": "ab8eeca66cb46c1e50d634e68112dcf90f3939927137dd8192e40dadd3a956bf",
+    "ef9a704bc79f144986186746038b168629c5dd0784a46016562276affc19b7eb": "980b725bf63c87b416a7b3253bff50ca71762074d45f75aaa37fcb9512676964",
+    "f06f89b6b12f1b145829e156eab6c65d3dcf3a56f3c6b496e6adf301ac1214a4": "80a20728d8df0cd89d9d2e3053454772d3dbb54e9510df7caf095ee81520522f",
+    "f0ee9c1b644537606364c3fd00aa48ff0e36b03757eba6e9cdb943a589e9a27c": "883712ba6f48464b053a4cfec5d5c81fbb354279444089da7ed688ce7ffdfd7d",
     "f460e39921c05dd491d280461b1fe856322c2f027618ba0c4c50696a4f1b8575": "f12be383df36522e72114bfe0420de035b85c92eafb62887cac2c10048a81111",
+    "f5160970766af5bb2d28d39ca6e4043b215182174cd76c10e52a6618eb6cd411": "08b378594729601781155655f0b9956710d5d38d609a6d2228581ab9e800bde5",
     "f7217d33b1507ba2a0bbc702835cf2be7a819d57377555b19584bbfcd013d901": "7dc5f2ec9db8db299f0534b150335fc62faf3fd16433fe5039d476adee991042",
     "f9a0eb0f85e337c2126f10ef465e2ff0ce677fdb68870396df8f1afbc16f3939": "a5fc5d844442d85f48520617752662ba0525d8cfb5cd98376971badae04f81f5",
+    "fe1b0cbd949ce1b99f3ff8b31caaffd54f66e3e067caf9f182c1e99c87ce5b2c": "2c416fdec8940cd2a78176103848f94825abf38a41f4684e6fe289c0fd0db7da",
     "ff5a0a8198b920c162b64a5b5905e6f069ddf82fddc21b580e84f2697b45fb30": "45a30486b37f2e64ac667ea2eb87da946026f62d4ced5965f4a613bb66e7987b"
   },
   "sources": {
     "https://audi-us.erwin-store.com/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:27+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -694,7 +1340,7 @@
     },
     "https://audi-us.erwin-store.com/erwin/showCheckRequirements.do": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:25+00:00",
+      "last_retrieved": "2026-12-02T21:34:47+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -702,7 +1348,7 @@
     },
     "https://audi-us.erwin-store.com/erwin/showNewsletter.do": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:24+00:00",
+      "last_retrieved": "2026-12-02T21:34:47+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -710,9 +1356,9 @@
     },
     "https://bmwtechinfo.bmwgroup.com/": {
       "errors": [
-        "insufficient public HTML content (48 visible characters)"
+        "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-11-30T15:38:24+00:00",
+      "last_retrieved": "2026-12-02T21:34:49+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "BMW",
@@ -720,7 +1366,7 @@
     },
     "https://diag.net/api/v1/messages?o=atom&to=23": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:27+00:00",
+      "last_retrieved": "2026-12-02T21:34:53+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Cross-OEM",
@@ -728,7 +1374,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/incidents.json": {
       "errors": [],
-      "last_retrieved": "2026-12-02T05:56:36+00:00",
+      "last_retrieved": "2026-12-02T21:34:42+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -736,7 +1382,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/incidents/unresolved.json": {
       "errors": [],
-      "last_retrieved": "2026-12-02T05:56:37+00:00",
+      "last_retrieved": "2026-12-02T21:34:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -744,7 +1390,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/scheduled-maintenances.json": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:23+00:00",
+      "last_retrieved": "2026-12-02T21:34:43+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -752,7 +1398,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/scheduled-maintenances/upcoming.json": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:23+00:00",
+      "last_retrieved": "2026-12-02T21:34:43+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -760,15 +1406,15 @@
     },
     "https://fcawitech.statuspage.io/api/v2/summary.json": {
       "errors": [],
-      "last_retrieved": "2026-12-02T05:56:36+00:00",
+      "last_retrieved": "2026-12-02T21:34:42+00:00",
       "last_status": "Operational",
-      "last_verified": "2026-12-02T05:56:36+00:00",
+      "last_verified": "2026-12-02T21:34:42+00:00",
       "oem": "Chrysler / Stellantis",
       "type": "statuspage"
     },
     "https://forum.forscan.org/app.php/feed": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:27+00:00",
+      "last_retrieved": "2026-12-02T21:34:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Ford",
@@ -776,7 +1422,7 @@
     },
     "https://forums.ross-tech.com/index.php?forums/-/index.rss": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:26+00:00",
+      "last_retrieved": "2026-12-02T21:34:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen / Audi",
@@ -784,7 +1430,7 @@
     },
     "https://gm-techlink.com/": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:23+00:00",
+      "last_retrieved": "2026-12-02T21:34:43+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "GM",
@@ -792,7 +1438,7 @@
     },
     "https://gm-techlink.com/?feed=rss2": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:26+00:00",
+      "last_retrieved": "2026-12-02T21:34:50+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "GM",
@@ -800,7 +1446,7 @@
     },
     "https://kb.fcawitech.com/": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:22+00:00",
+      "last_retrieved": "2026-12-02T21:34:42+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -808,7 +1454,7 @@
     },
     "https://kb.fcawitech.com/category/witech-2-0-public-articles-aftermarket/release-notes/345/": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:27+00:00",
+      "last_retrieved": "2026-12-02T21:34:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -816,15 +1462,17 @@
     },
     "https://kb.fcawitech.com/news.php": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:23+00:00",
+      "last_retrieved": "2026-12-02T21:34:42+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
       "type": "html"
     },
     "https://kiatechinfo.snapon.com/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:24+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:43+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Kia",
@@ -848,11 +1496,31 @@
       "oem": "Mitsubishi",
       "type": "html"
     },
-    "https://techinfo.honda.com/": {
+    "https://pcss-tsi.porsche.com/landing/static/US/start": {
       "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:56+00:00",
+      "last_status": null,
+      "last_verified": null,
+      "oem": "Porsche",
+      "type": "html"
+    },
+    "https://support.gitauto.com/hc/en-us/categories/360004845154-Authorized-Service-Center": {
+      "errors": [
+        "HTTP 403"
       ],
       "last_retrieved": null,
+      "last_status": null,
+      "last_verified": null,
+      "oem": "Hyundai / Kia / Genesis",
+      "type": "html"
+    },
+    "https://techinfo.honda.com/": {
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:49+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -860,9 +1528,9 @@
     },
     "https://techinfo.honda.com/rjanisis/RJAAI001_logon_content.asp": {
       "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
+        "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": null,
+      "last_retrieved": "2026-12-02T21:34:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -870,9 +1538,9 @@
     },
     "https://techinfo.honda.com/rjanisis/logon.aspx": {
       "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
+        "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": null,
+      "last_retrieved": "2026-12-02T21:34:42+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -880,35 +1548,37 @@
     },
     "https://techinfo.honda.com/rjanisis/pubs/web/RJAAI001_J2534.htm": {
       "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
+        "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": null,
+      "last_retrieved": "2026-12-02T21:34:43+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
       "type": "portal"
     },
     "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm": {
-      "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
-      ],
-      "last_retrieved": null,
+      "errors": [],
+      "last_retrieved": "2026-12-02T21:34:51+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
       "type": "portal"
     },
     "https://techinfo.subaru.com/stis/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:24+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:47+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Subaru",
       "type": "html"
     },
     "https://techinfo.toyota.com/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:24+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:44+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Toyota",
@@ -916,15 +1586,17 @@
     },
     "https://topix.landrover.jlrext.com/topix/systemstatus/index": {
       "errors": [],
-      "last_retrieved": "2026-12-02T05:56:36+00:00",
+      "last_retrieved": "2026-12-02T21:34:48+00:00",
       "last_status": "Reported Issue",
-      "last_verified": "2026-12-02T05:56:36+00:00",
+      "last_verified": "2026-12-02T21:34:48+00:00",
       "oem": "JLR",
       "type": "topix"
     },
     "https://vw-us.erwin-store.com/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:27+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:51+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -932,7 +1604,7 @@
     },
     "https://vw-us.erwin-store.com/erwin/showCheckRequirements.do": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:25+00:00",
+      "last_retrieved": "2026-12-02T21:34:47+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -940,7 +1612,7 @@
     },
     "https://vw-us.erwin-store.com/erwin/showNewsletter.do": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:24+00:00",
+      "last_retrieved": "2026-12-02T21:34:46+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -948,7 +1620,7 @@
     },
     "https://www.acdelcotds.com/": {
       "errors": [
-        "insufficient public HTML content (11 visible characters)"
+        "browser HTTP 403"
       ],
       "last_retrieved": "2026-11-30T15:38:22+00:00",
       "last_status": null,
@@ -957,16 +1629,20 @@
       "type": "html"
     },
     "https://www.hyundaitechinfo.com/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:23+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:43+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Hyundai",
       "type": "html"
     },
     "https://www.mazdaserviceinfo.com/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:25+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:47+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -974,15 +1650,17 @@
     },
     "https://www.mazdaserviceinfo.com/ids-software": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:25+00:00",
+      "last_retrieved": "2026-12-02T21:34:47+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
       "type": "html"
     },
     "https://www.mazdaserviceinfo.com/mdars-software": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:26+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:48+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -990,7 +1668,7 @@
     },
     "https://www.mazdaserviceinfo.com/pcm-reflashing": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:26+00:00",
+      "last_retrieved": "2026-12-02T21:34:49+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -998,9 +1676,9 @@
     },
     "https://www.motorcraftservice.com/": {
       "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
+        "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": null,
+      "last_retrieved": "2026-12-02T21:34:45+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Ford",
@@ -1008,9 +1686,9 @@
     },
     "https://www.motorcraftservice.com/Diagnostic/HelmSupport?categoryId=244&channelId=31&country=USA&language=EN-US": {
       "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
+        "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": null,
+      "last_retrieved": "2026-12-02T21:34:51+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Ford",
@@ -1018,7 +1696,7 @@
     },
     "https://www.motorcraftservice.com/FreeResources/Software": {
       "errors": [
-        "TLS verification failed: unable to get local issuer certificate"
+        "browser HTTP 404"
       ],
       "last_retrieved": null,
       "last_status": null,
@@ -1028,9 +1706,9 @@
     },
     "https://www.nissan-techinfo.com/": {
       "errors": [
-        "Nissan public browser rendering failed: TimeoutError"
+        "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": "2026-12-02T05:56:36+00:00",
+      "last_retrieved": "2026-12-02T21:34:46+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Nissan",
@@ -1038,7 +1716,7 @@
     },
     "https://www.repairerdrivennews.com/feed/": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:27+00:00",
+      "last_retrieved": "2026-12-02T21:34:53+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Cross-OEM",
@@ -1046,9 +1724,9 @@
     },
     "https://www.startekinfo.com/": {
       "errors": [
-        "insufficient public HTML content (12 visible characters)"
+        "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-11-30T15:38:24+00:00",
+      "last_retrieved": "2026-12-02T21:34:49+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mercedes-Benz",
@@ -1056,15 +1734,17 @@
     },
     "https://www.techauthority.com/": {
       "errors": [],
-      "last_retrieved": "2026-11-30T15:38:22+00:00",
+      "last_retrieved": "2026-12-02T21:34:42+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
       "type": "html"
     },
     "https://www.volvotechinfo.com/": {
-      "errors": [],
-      "last_retrieved": "2026-11-30T15:38:26+00:00",
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:51+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volvo",
@@ -1074,11 +1754,21 @@
       "errors": [
         "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": "2026-11-30T15:38:25+00:00",
+      "last_retrieved": "2026-12-02T21:34:47+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volvo",
       "type": "portal"
+    },
+    "https://xentry.mercedes-benz.com/": {
+      "errors": [
+        "no qualifying notice; service health unverified"
+      ],
+      "last_retrieved": "2026-12-02T21:34:58+00:00",
+      "last_status": null,
+      "last_verified": null,
+      "oem": "Mercedes-Benz",
+      "type": "html"
     }
   },
   "tracked_critical": {
