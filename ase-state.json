@@ -71,6 +71,29 @@
       "question_id": "1577423323111887063",
       "poll_id": "1577423325234200600",
       "answer_id": "1577489533887316071"
+    },
+    {
+      "date": "2026-12-02",
+      "number": 4,
+      "category": [
+        "L3",
+        "Light Duty Hybrid/Electric Vehicle Specialist"
+      ],
+      "question": {
+        "stem": "A 2020 hybrid SUV has a customer complaint of reduced electric-only operation on hot days and a warning message that hybrid battery performance is limited. The MIL is on with DTC P0A7F (Hybrid Battery Pack Deterioration) and an information code indicating battery overheating. At 25°C ambient, with the vehicle in READY and the cabin set to minimum cooling, scan data shows:\n- Hybrid battery temperature sensors: 46°C, 47°C, 48°C\n- Hybrid battery cooling fan command: 80%\n- Hybrid battery cooling fan actual speed: 0 rpm\n- Battery cooling fan supply voltage at the fan connector: 12.3 V\n- Ground circuit voltage drop: 0.05 V\n- Fan command from the battery ECU: present and varying with temperature\nThe fan does not run, and no related wiring damage is visible. Which is the BEST next diagnostic step?",
+        "topic": "L3 Light Duty Hybrid/Electric Vehicle Specialist",
+        "options": [
+          "Backprobe the fan motor control circuit under load and verify whether the fan motor itself draws current when directly powered through the normal circuit path.",
+          "Replace the hybrid battery pack because the temperature readings indicate an internal cell imbalance.",
+          "Replace the battery ECU because the scan tool shows a valid fan command, proving the ECU is not the cause.",
+          "Inspect the A/C refrigerant charge because insufficient cabin cooling is the most likely reason the battery temperatures are elevated."
+        ],
+        "answer": "A",
+        "explanation": "A is best because the fan is being commanded on, battery power and ground are present, and the fan still does not run. That makes the next logical step a loaded check of the fan motor/control circuit to determine whether the fan motor has an open/high resistance or is seized. If the fan can be powered normally but does not operate, the fan assembly is the most likely fault.\n\nB is not best because the temperature rise and limited operation can be a consequence of failed battery cooling, not proof of an internally deteriorated pack.\n\nC is not best because a valid command from the ECU only shows the control side is working; it does not prove the fan motor or its output stage is good.\n\nD is not best because cabin cooling can affect battery cooling on some hybrids, but the measured fault is that the commanded fan does not run despite proper power and ground, so the immediate problem is in the fan circuit or fan assembly."
+      },
+      "split_poll": true,
+      "question_id": "1577663243424370760",
+      "poll_id": "1577663244276080664"
     }
   ]
 }
