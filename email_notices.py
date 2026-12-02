@@ -40,7 +40,7 @@ def read_export(path, now=None):
     return data["alerts"]
 
 
-def classify(entry):
+def classify(entry, *, witech_fallback=False):
     if not isinstance(entry, dict) or entry.get("source") not in {"NASTF", "wiTECH"}:
         return None
     subject = str(entry.get("subject", ""))[:500]
@@ -49,18 +49,21 @@ def classify(entry):
         return None
     match = next((b for b in BRANDS if re.search(b[0], subject, re.I)), None)
     if entry["source"] == "wiTECH":
-        # The official status API is authoritative and already includes incident
-        # history. Do not duplicate email copies or infer affected components.
-        return None
+        # Only use email if direct status retrieval was unsuccessful.
+        if not witech_fallback or not re.search(r"fcawitech", subject, re.I):
+            return None
+        if not re.search(r"outage|incident|maintenance|disruption|resolved|degraded|investigating|identified", subject, re.I):
+            return None
+        match = next(b for b in BRANDS if b[1] == "Chrysler / Stellantis")
     if not match:
         return None
     _, oem, service, url = match
     text = subject + " " + body
     purchase = bool(re.search(r"purchas|payment|credit card|subscription sales|HDS sales", text, re.I))
     partial = bool(re.search(r"excluding|except for|partially restored|mostly operational", text, re.I))
-    restored = bool(re.search(r"restored|back online|resolved|working again|now fixed|mostly operational", subject, re.I))
+    restored = bool(re.search(r"restored|back online|resolved|working again|now fixed|mostly operational|completed", subject, re.I))
     maintenance = bool(re.search(r"maintenance", subject, re.I))
-    disruption = bool(re.search(r"outage|down\b|offline|issues?|unavailable|suspend|disruption", subject, re.I))
+    disruption = bool(re.search(r"outage|down\b|offline|issues?|unavailable|suspend|disruption|incident|degraded|investigating|identified", subject, re.I))
     if not (restored or maintenance or disruption):
         return None
     if oem == "Nissan" and restored and partial and re.search(r"\bQX30\b", text, re.I):
@@ -87,6 +90,8 @@ def classify(entry):
         category, status = "Service alert", "reported"
         if oem == "Honda" and re.search(r"HDS sales have been temporarily suspended", text, re.I):
             description = "NASTF relayed Honda's report that HDS sales were temporarily suspended."
+    if entry["source"] == "wiTECH":
+        description = description.replace("NASTF", "wiTECH status email")
     try:
         published = datetime.fromisoformat(entry["date"].replace("Z", "+00:00")).date().isoformat()
     except (ValueError, TypeError, KeyError, AttributeError):
@@ -96,15 +101,15 @@ def classify(entry):
     return dict(oem=oem, service=service, url=url, title=title, description=description,
                 category=category, status=status, published=published,
                 resolved=published if status == "resolved" else "",
-                identifier=f"nastf:{oem}:{scope}:{published}:{status}",
-                evidence="NASTF Email Notice", critical=not maintenance)
+                identifier=f"{entry['source']}:{oem}:{scope}:{published}:{status}",
+                evidence="NASTF Email Notice" if entry["source"] == "NASTF" else "wiTECH Email Notice", critical=not maintenance)
 
 
-def notices_from_export(path, notice_type):
+def notices_from_export(path, notice_type, *, witech_fallback=False):
     entries = read_export(path)
     found = {}
     for entry in entries:
-        result = classify(entry)
+        result = classify(entry, witech_fallback=witech_fallback)
         if result:
             key = (result["oem"], result["service"], result["category"], result["status"])
             previous = found.get(key)
