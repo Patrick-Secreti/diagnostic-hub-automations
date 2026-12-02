@@ -1,0 +1,40 @@
+name: Technician Status December 2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/technician-status-2026-12-02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: technician-status-2026-12-02
+  cancel-in-progress: false
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post firsthand service verification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os, urllib.request, urllib.parse
+          from zoneinfo import ZoneInfo
+          if datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat() != "2026-12-02":
+              raise SystemExit("Verification is no longer current; no message sent")
+          url = os.environ["DISCORD_WEBHOOK_URL"]
+          parsed = urllib.parse.urlsplit(url)
+          if parsed.scheme != "https" or parsed.hostname != "discord.com" or not parsed.path.startswith("/api/webhooks/"):
+              raise SystemExit("Invalid webhook configuration")
+          payload = {"allowed_mentions":{"parse":[]},"embeds":[{"title":"Technician-Verified Service Status","color": 2067276,"description":"The Diagnostic Hub · Dec 02, 2026 ET","fields":[{"name":"GM — SPS / SPS2","value":"**Operational during field use today**","inline":False},{"name":"Ford — FDRS","value":"**Operational during field use today**","inline":False}],"footer":{"text":"Firsthand technician report · Not a system-wide OEM status confirmation"}}]}
+          request = urllib.request.Request(url.split("?")[0]+"?wait=true", data=json.dumps(payload).encode(), headers={"Content-Type":"application/json","User-Agent":"DiagnosticHub/1.0"})
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  if response.status != 200:
+                      raise RuntimeError("Delivery not confirmed")
+          except Exception:
+              raise SystemExit("Discord delivery not confirmed; check channel before retrying") from None
+          print("Discord delivery confirmed")
+          PY
