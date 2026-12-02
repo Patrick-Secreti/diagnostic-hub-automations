@@ -1,10 +1,7 @@
 name: OEM Service Monitor
 
 on:
-  schedule:
-    - cron: '*/15 11-14 * * 1-5'
-    - cron: '17 */3 * * 1-5'
-      timezone: 'America/New_York'
+  # Scheduling is handled by Google Cloud Scheduler.
   workflow_dispatch:
     inputs:
       dry_run:
