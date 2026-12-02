@@ -24,6 +24,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 import bulletin
+import email_notices
 import community
 from evidence import statuspage, topix
 
@@ -876,7 +877,7 @@ COLORS = {
 
 
 def section_for(notice):
-    if notice.evidence != "Officially Confirmed":
+    if notice.evidence not in {"Officially Confirmed", "NASTF Email Notice"}:
         return "Community Reports"
     if notice.status in {"resolved", "postmortem", "completed"} or notice.category == "Resolved outage":
         return "Resolved Issues"
@@ -943,9 +944,11 @@ def notice_field(notice, change, today, limit=1024):
         metadata += f" · {escape(notice.status)}"
     service = truncate(escape(notice.service or "Factory service information"), 125)
     context = f"**Service** {service}"
-    if notice.evidence != "Officially Confirmed":
+    if notice.evidence == "NASTF Email Notice":
+        context += " · Status as reported by email"
+    elif notice.evidence != "Officially Confirmed":
         context += " · Scope unconfirmed"
-    link = linked("Original source", notice.url, limit - units(metadata + context) - 65)
+    link = linked("OEM portal" if notice.evidence == "NASTF Email Notice" else "Original source", notice.url, limit - units(metadata + context) - 65)
     details = truncate(escape(notice.description),
                        max(0, min(300, limit - units(metadata + context + link) - 3)))
     return {
@@ -1110,6 +1113,7 @@ def main():
     parser.add_argument("--once-per-day", action="store_true")
     parser.add_argument("--alerts-only", action="store_true")
     parser.add_argument("--research-file", type=Path)
+    parser.add_argument("--email-file", type=Path)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     today = datetime.now(EASTERN).date()
@@ -1132,6 +1136,13 @@ def main():
     if args.alerts_only:
         sources = [source for source in sources if source["kind"] in {"statuspage", "topix", "incidents"} or source.get("bulletin") == "nissan"]
     notices, evidence = collect(sources, state)
+    if args.email_file:
+        try:
+            email_findings = email_notices.notices_from_export(args.email_file, Notice)
+            notices.extend(email_findings)
+            LOG.info("Private OEM email feed: %d safe findings", len(email_findings))
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            LOG.warning("Private OEM email feed unavailable or invalid; continuing public source checks")
     if not args.alerts_only:
         add_research(notices, args.research_file)
     notices = mark_live_episodes(notices, evidence, state)
