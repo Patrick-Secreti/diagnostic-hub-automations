@@ -10,7 +10,8 @@
     "oem": "Ford",
     "name": "Motorcraft software",
     "url": "https://www.motorcraftservice.com/FreeResources/Software",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "GM",
@@ -91,13 +92,15 @@
     "name": "Honda J2534 information",
     "url": "https://techinfo.honda.com/rjanisis/pubs/web/RJAAI001_J2534.htm",
     "kind": "portal",
-    "bulletin": "honda"
+    "bulletin": "honda",
+    "browser": true
   },
   {
     "oem": "Toyota",
     "name": "Toyota TIS",
     "url": "https://techinfo.toyota.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Nissan",
@@ -111,25 +114,29 @@
     "oem": "Hyundai",
     "name": "Hyundai TechInfo",
     "url": "https://www.hyundaitechinfo.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Kia",
     "name": "Kia Global Information System",
     "url": "https://kiatechinfo.snapon.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "BMW",
     "name": "BMW Technical Information",
     "url": "https://bmwtechinfo.bmwgroup.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Mercedes-Benz",
     "name": "StarTekInfo",
     "url": "https://www.startekinfo.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Volkswagen",
@@ -159,13 +166,15 @@
     "oem": "Subaru",
     "name": "Subaru STIS",
     "url": "https://techinfo.subaru.com/stis/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Mazda",
     "name": "Mazda Service Info",
     "url": "https://www.mazdaserviceinfo.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Mazda",
@@ -178,14 +187,16 @@
     "oem": "Mazda",
     "name": "Mazda MDARS",
     "url": "https://www.mazdaserviceinfo.com/mdars-software",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Volvo",
     "name": "Volvo VIDA",
     "url": "https://www.volvotechinfo.com/vida",
     "kind": "portal",
-    "bulletin": "volvo"
+    "bulletin": "volvo",
+    "browser": true
   },
   {
     "oem": "JLR",
@@ -226,19 +237,22 @@
     "oem": "Volkswagen",
     "name": "Volkswagen erWin",
     "url": "https://vw-us.erwin-store.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Audi",
     "name": "Audi erWin",
     "url": "https://audi-us.erwin-store.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Volvo",
     "name": "Volvo Tech Info",
     "url": "https://www.volvotechinfo.com/",
-    "kind": "html"
+    "kind": "html",
+    "browser": true
   },
   {
     "oem": "Mitsubishi",
@@ -347,5 +361,26 @@
     "kind": "industry",
     "enabled": false,
     "disabled_reason": "Category was readable but the RSS feed and published terms returned HTTP 403."
+  },
+  {
+    "oem": "Hyundai / Kia / Genesis",
+    "name": "GIT North America support",
+    "url": "https://support.gitauto.com/hc/en-us/categories/360004845154-Authorized-Service-Center",
+    "kind": "html",
+    "browser": true
+  },
+  {
+    "oem": "Porsche",
+    "name": "Porsche PCSS / TSI",
+    "url": "https://pcss-tsi.porsche.com/landing/static/US/start",
+    "kind": "html",
+    "browser": true
+  },
+  {
+    "oem": "Mercedes-Benz",
+    "name": "XENTRY public portal",
+    "url": "https://xentry.mercedes-benz.com/",
+    "kind": "html",
+    "browser": true
   }
 ]
