@@ -326,7 +326,7 @@ def factory_news(today):
         print("Factory coverage:", source["name"], "notices:", len(notices), "errors:", errors)
         result = []
         for n in notices:
-            if n.evidence != "Officially Confirmed" or n.category != "Software or technical update":
+            if n.evidence != "Officially Confirmed" or n.category not in {"Software or technical update", "Known issue"} or monitor.server_notice(n):
                 print("Factory rejected:", n.category, n.title)
                 continue
             if not n.published:
