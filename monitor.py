@@ -1171,6 +1171,41 @@ def server_only(notices, state, now=None):
     return [n for n in notices if server_notice(n, now)]
 
 
+def email_daily_status(notices, state, today, *, daily):
+    """Keep last reported email incidents separate from live verification."""
+    history = state.setdefault("email_service_history", {})
+    for n in sorted(notices, key=lambda n: (n.published, bool(n.resolved))):
+        if n.evidence not in {"NASTF Email Notice", "wiTECH Email Notice"}:
+            continue
+        scope = n.identifier.split(":")[-3]
+        key = digest([n.oem, scope])
+        previous = history.get(key, {})
+        if n.published < previous.get("published", ""):
+            continue
+        if n.resolved:
+            history[key] = dict(published=n.published, closed=True)
+        elif n.status in {"reported", "scheduled", "partial restoration"}:
+            if n.published == previous.get("published") and previous.get("closed"):
+                continue
+            history[key] = dict(published=n.published, notice=asdict(n))
+    if not daily:
+        return []
+    result = []
+    for record in history.values():
+        if record.get("closed") or not record.get("notice"):
+            continue
+        n = Notice(**record["notice"])
+        age = (today - date.fromisoformat(n.published)).days
+        recurring = n.status == "scheduled" and "recurring" in n.description.lower()
+        # Explicitly label old email evidence; never imply live verification.
+        if age < 0 or age > (90 if recurring else 30):
+            continue
+        if n.status == "scheduled" and not recurring and age > 7:
+            continue
+        result.append((n, "Recurring schedule" if recurring else "Last reported — not live verified"))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("sources.json"))
@@ -1222,7 +1257,13 @@ def main():
     if args.alerts_only:
         notices = [notice for notice in notices if notice.critical]
     operational = {signal.oem for signal in evidence if signal.status == "Operational"}
+    email_status = email_daily_status(notices, state, today, daily=not args.alerts_only)
     pending = changes(notices, state, today, daily=not args.alerts_only, operational=operational)
+    # Daily summaries retain unresolved email notices without repeating push alerts.
+    for n, label in email_status:
+        if not any(p.oem == n.oem and p.service == n.service and p.status == n.status for p, _ in pending):
+            if not any(p.oem == n.oem and p.identifier == "nissan:consult-suspension" for p, _ in pending):
+                pending.append((n, label))
     # Recent restorations are posted once, not repeated every morning.
     pending = [(n, change) for n, change in pending if change != "Recently resolved"]
     messages = report(today, pending, quiet=not args.alerts_only)
