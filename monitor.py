@@ -877,7 +877,7 @@ COLORS = {
 
 
 def section_for(notice):
-    if notice.evidence not in {"Officially Confirmed", "NASTF Email Notice"}:
+    if notice.evidence not in {"Officially Confirmed", "NASTF Email Notice", "wiTECH Email Notice"}:
         return "Community Reports"
     if notice.status in {"resolved", "postmortem", "completed"} or notice.category == "Resolved outage":
         return "Resolved Issues"
@@ -944,11 +944,11 @@ def notice_field(notice, change, today, limit=1024):
         metadata += f" · {escape(notice.status)}"
     service = truncate(escape(notice.service or "Factory service information"), 125)
     context = f"**Service** {service}"
-    if notice.evidence == "NASTF Email Notice":
+    if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}:
         context += " · Status as reported by email"
     elif notice.evidence != "Officially Confirmed":
         context += " · Scope unconfirmed"
-    link = linked("OEM portal" if notice.evidence == "NASTF Email Notice" else "Original source", notice.url, limit - units(metadata + context) - 65)
+    link = linked("OEM portal" if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"} else "Original source", notice.url, limit - units(metadata + context) - 65)
     details = truncate(escape(notice.description),
                        max(0, min(300, limit - units(metadata + context + link) - 3)))
     return {
@@ -1138,7 +1138,10 @@ def main():
     notices, evidence = collect(sources, state)
     if args.email_file:
         try:
-            email_findings = email_notices.notices_from_export(args.email_file, Notice)
+            email_findings = email_notices.notices_from_export(
+                args.email_file, Notice,
+                witech_fallback=not any(signal.oem == "Chrysler / Stellantis" for signal in evidence),
+            )
             notices.extend(email_findings)
             LOG.info("Private OEM email feed: %d safe findings", len(email_findings))
         except (OSError, ValueError, TypeError, KeyError, AttributeError):
