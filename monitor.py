@@ -277,7 +277,7 @@ def html_notices(session, source, hosts, url, body):
     if len(candidates) > 12:
         errors.append("announcement link limit reached")
 
-    selector = source.get("inline", "[role=alert], main p, article p, .notice, .announcement")
+    selector = source.get("inline", "[role=alert], [role=dialog], main p, article p, .notice, .announcement, .alert, .banner")
     for node in page.select(selector):
         text = clean(node.get_text(" ", strip=True))
         label = category(text)
@@ -293,7 +293,8 @@ def html_notices(session, source, hosts, url, body):
         if parent_with_id and re.fullmatch(r"[\w-]+", parent_with_id["id"]):
             link += "#" + parent_with_id["id"]
         notices.append(Notice(source["oem"], label, text[:160], text, link, dated,
-                              identifier=key, service=affected_service(text, "", source)))
+                              identifier=key, service=affected_service(text, "", source),
+                              observed=datetime.now(EASTERN).date().isoformat() if label == "Service disruption" and not dated else ""))
     return notices, sorted(set(errors))
 
 
@@ -339,6 +340,42 @@ def render_nissan_portal(url):
                 browser.close()
     except Exception as exc:
         raise SourceError("Nissan public browser rendering failed: " + type(exc).__name__) from exc
+
+
+def render_public_portal(source, hosts):
+    """Bounded public browser fallback; never authenticate or solve challenges."""
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            try:
+                page = browser.new_page()
+                response = page.goto(source["url"], wait_until="domcontentloaded", timeout=20000)
+                if not response or response.status >= 400:
+                    raise SourceError(f"browser HTTP {response.status if response else 'unknown'}")
+                if not official_url(source["url"], page.url, hosts):
+                    raise SourceError("browser redirected outside configured public hosts")
+                # Allow client-rendered content and banners to appear without waiting
+                # indefinitely for analytics or other background network activity.
+                try:
+                    page.wait_for_load_state("networkidle", timeout=5000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(1500)
+                if not official_url(source["url"], page.url, hosts):
+                    raise SourceError("browser redirected outside configured public hosts")
+                body = page.content().encode("utf-8")
+                if len(body) > MAX_BYTES:
+                    raise SourceError("rendered response exceeded size limit")
+                read_html(body)
+                LOG.info("Browser retrieved %s (%d bytes)", source["name"], len(body))
+                return page.url, body
+            finally:
+                browser.close()
+    except SourceError:
+        raise
+    except Exception as exc:
+        raise SourceError("public browser rendering failed: " + type(exc).__name__) from exc
 
 
 def portal_notices(page, source, url):
@@ -587,7 +624,22 @@ def check_source(source):
             if kind == "community" and source.get("community") not in {"ross-tech", "forscan", "diagnet"}:
                 raise SourceError("no public community adapter configured")
             rules = forum_rules(session, source, hosts) if kind in {"community", "industry"} else None
-            url, body = fetch(session, source["url"], hosts, rules=rules)
+            rendered = False
+            try:
+                url, body = fetch(session, source["url"], hosts, rules=rules)
+                if source.get("browser"):
+                    read_html(body)
+            except (requests.RequestException, SourceError) as exc:
+                if not source.get("browser") or kind not in {"html", "portal"}:
+                    raise
+                # Do not retry explicit access denial or rate limiting in a browser.
+                if isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code in {401, 403, 429}:
+                    raise
+                if "challenge" in str(exc) or "redirect outside" in str(exc):
+                    raise
+                LOG.info("HTTP retrieval incomplete for %s: %s", source["name"], failure_reason(exc))
+                url, body = render_public_portal(source, hosts)
+                rendered = True
             retrieved = datetime.now(timezone.utc).isoformat(timespec="seconds")
             if kind in {"incidents", "scheduled_maintenances"}:
                 notices, errors = status_notices(source, hosts, body)
@@ -613,13 +665,25 @@ def check_source(source):
             elif kind == "portal":
                 minimum = 20 if source["bulletin"] == "nissan" else 140
                 notices = portal_notices(read_html(body, minimum=minimum), source, url)
-                if source["bulletin"] == "nissan" and not notices:
+                if not notices and source.get("browser") and not rendered:
+                    url, body = render_public_portal(source, hosts)
+                    notices = portal_notices(read_html(body, minimum=minimum), source, url)
+                elif source["bulletin"] == "nissan" and not notices and not rendered and not source.get("browser"):
                     notices = portal_notices(read_html(render_nissan_portal(url), minimum=20), source, url)
                 errors = [] if notices else ["no qualifying notice in public portal HTML"]
             elif kind == "rss":
                 notices, errors = rss_notices(session, source, hosts, url, body)
             else:
                 notices, errors = html_notices(session, source, hosts, url, body)
+                if source.get("browser") and not rendered and not notices:
+                    try:
+                        url, body = render_public_portal(source, hosts)
+                        notices, browser_errors = html_notices(session, source, hosts, url, body)
+                        errors.extend(browser_errors)
+                    except SourceError as exc:
+                        errors.append(failure_reason(exc))
+                if source.get("browser") and not notices:
+                    errors.append("no qualifying notice; service health unverified")
     except (requests.RequestException, SourceError, ValueError, KeyError, TypeError) as exc:
         notices, errors = [], [failure_reason(exc)]
     LOG.info("%s / %s [%s] %s — %d candidate(s)%s", source["oem"], source["name"],
