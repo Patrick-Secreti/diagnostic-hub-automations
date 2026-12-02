@@ -50,9 +50,9 @@ class ASETests(unittest.TestCase):
     def test_regenerates_after_review_rejection(self,api):
         q=self.record()["question"]
         api.side_effect=[q,{"valid":False,"answer":"A","reason":"Ambiguous conditions"},
-                         q,{"valid":True,"answer":"B","reason":"Clear"}]
+                         q,{"valid":True,"answer":"B","reason":"Clear"},{"valid":True,"reason":"Sound"}]
         self.assertEqual(ase.generate(ase.CATEGORIES[0],[]),q)
-        self.assertEqual(api.call_count,4)
+        self.assertEqual(api.call_count,5)
 
     @patch("ase_question.api")
     def test_never_delivers_unverified_question(self,api):
@@ -61,3 +61,23 @@ class ASETests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"after three attempts"):
             ase.generate(ase.CATEGORIES[0],[])
         self.assertEqual(api.call_count,6)
+
+    def test_weak_distractors(self):
+        q = self.record()["question"]
+        with self.assertRaisesRegex(ValueError,"Weak distractors"):
+            ase.validate(dict(q,options=["Replace sensor","Replace PCM","Test circuit","Check ground"]))
+
+    @patch("ase_question.api")
+    def test_rejects_invalid_explanation_even_if_answer_matches(self,api):
+        q=self.record()["question"]
+        api.side_effect=[q,{"valid":True,"answer":"B"},{"valid":False,"reason":"Unsupported causal claim"}]
+        with self.assertRaisesRegex(ValueError,"Independent answer review failed"):
+            ase.generate_once(ase.CATEGORIES[0],[])
+        self.assertEqual(api.call_count,3)
+
+    @patch("ase_question.api")
+    def test_accepts_only_after_both_reviews(self,api):
+        q=self.record()["question"]
+        api.side_effect=[q,{"valid":True,"answer":"B"},{"valid":True,"reason":"Sound"}]
+        self.assertEqual(ase.generate_once(ase.CATEGORIES[0],[]),q)
+        self.assertEqual(api.call_count,3)
