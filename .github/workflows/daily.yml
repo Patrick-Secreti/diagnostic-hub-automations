@@ -24,6 +24,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.dry_run
     permissions:
       contents: write
+      id-token: write
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -33,7 +34,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt playwright==1.56.0
-      - name: Install Chromium for optional Nissan browser fallback
+      - name: Install Chromium for public portal fallback
         continue-on-error: true
         run: python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s tests
@@ -48,6 +49,28 @@ jobs:
         with:
           name: oem-query-audit
           path: ${{ runner.temp }}/oem-query-audit.json
+      - name: Authenticate to private OEM email bucket
+        id: email_auth
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/312612291016/locations/global/workloadIdentityPools/github-oem-monitor/providers/github
+          service_account: oem-monitor-reader@project-7c6dfddd-6b4d-4215-b3c.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+        if: steps.email_auth.outcome == 'success'
+        continue-on-error: true
+      - name: Retrieve private OEM email export
+        if: steps.email_auth.outcome == 'success'
+        continue-on-error: true
+        run: |
+          umask 077
+          file="$RUNNER_TEMP/oem-emails.json"
+          rm -f "$file"
+          if ! gcloud storage cp gs://diagnostic-hub-oem-alerts/oem-emails.json "$file" --quiet; then
+            rm -f "$file"
+            exit 1
+          fi
       - name: Preview the report
         run: |
           mkdir -p "$RUNNER_TEMP/oem-state"
@@ -59,7 +82,11 @@ jobs:
             fi
           fi
           python monitor.py --dry-run --state "$RUNNER_TEMP/oem-state/monitor-state.json" \
-            --research-file "$RUNNER_TEMP/oem-research.json"
+            --research-file "$RUNNER_TEMP/oem-research.json" --email-file "$RUNNER_TEMP/oem-emails.json"
+
+      - name: Remove private email export
+        if: always()
+        run: rm -f "$RUNNER_TEMP/oem-emails.json"
 
   publish:
     if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
@@ -70,6 +97,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -77,7 +105,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt playwright==1.56.0
-      - name: Install Chromium for optional Nissan browser fallback
+      - name: Install Chromium for public portal fallback
         continue-on-error: true
         run: python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s tests
@@ -123,6 +151,28 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: bash .github/run-research.sh daily "$RUNNER_TEMP/oem-research.json"
+      - name: Authenticate to private OEM email bucket
+        id: email_auth
+        if: steps.mode.outputs.mode != 'skip'
+        continue-on-error: true
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/312612291016/locations/global/workloadIdentityPools/github-oem-monitor/providers/github
+          service_account: oem-monitor-reader@project-7c6dfddd-6b4d-4215-b3c.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+        if: steps.email_auth.outcome == 'success'
+        continue-on-error: true
+      - name: Retrieve private OEM email export
+        if: steps.email_auth.outcome == 'success'
+        continue-on-error: true
+        run: |
+          umask 077
+          file="$RUNNER_TEMP/oem-emails.json"
+          rm -f "$file"
+          if ! gcloud storage cp gs://diagnostic-hub-oem-alerts/oem-emails.json "$file" --quiet; then
+            rm -f "$file"
+            exit 1
+          fi
       - name: Send Discord report and persist delivery history
         if: steps.mode.outputs.mode != 'skip'
         env:
@@ -139,7 +189,7 @@ jobs:
           fi
           delivery_status=0
           python monitor.py --state "$state_dir/monitor-state.json" \
-            --research-file "$RUNNER_TEMP/oem-research.json" "${args[@]}" || delivery_status=$?
+            --research-file "$RUNNER_TEMP/oem-research.json" --email-file "$RUNNER_TEMP/oem-emails.json" "${args[@]}" || delivery_status=$?
           if [[ -f "$state_dir/monitor-state.json" ]]; then
             git -C "$state_dir" add monitor-state.json
             if ! git -C "$state_dir" diff --cached --quiet; then
@@ -154,6 +204,9 @@ jobs:
             fi
           fi
           exit "$delivery_status"
+      - name: Remove private email export
+        if: always()
+        run: rm -f "$RUNNER_TEMP/oem-emails.json"
       - name: Discord delivery receipt
         if: always() && env.DISCORD_POST_CONFIRMED == 'true'
         run: echo 'At least one Discord post confirmed during this run.'
