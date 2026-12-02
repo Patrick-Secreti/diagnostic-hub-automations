@@ -1105,6 +1105,72 @@ def add_research(notices, path):
                  notice.oem, notice.title)
 
 
+SERVER_SCOPE = re.compile(
+    r"\b(?:servers?|server-side|back[ -]?end|cloud service|cloud platform|"
+    r"authentication|login service|sign-in service|subscription purchas\w*|"
+    r"payment process\w*|payment system|service portal|website|web site|"
+    r"online service|calibration download service)\b", re.I
+)
+SERVICE_FAILURE = re.compile(
+    r"\b(?:outage|unavailable|offline|down|disruption|interruption|"
+    r"degraded|maintenance|restor\w*|suspend\w*|inoperative|"
+    r"unable|cannot|fail\w*|issues?|problems?|not working|investigat\w*)\b", re.I
+)
+
+def expired_service_window(notice, now):
+    """Exclude explicitly ended maintenance, not infer a service recovery."""
+    text = notice.title + " " + notice.description
+    if not re.search(r"maintenance|system update|scheduled window", text, re.I):
+        return False
+    iso = re.search(r"Scheduled window: \S+ to (\S+)", text, re.I)
+    if iso:
+        try:
+            end = datetime.fromisoformat(iso[1].rstrip(".").replace("Z", "+00:00"))
+            return end.tzinfo is not None and end <= now
+        except ValueError:
+            return False
+    # TOPIx publishes UK-local maintenance windows such as
+    # 11:00am - 12:00pm (UK Time) on Wednesday 2nd December 2026.
+    match = re.search(r"(\d{1,2}:\d{2}\s*[ap]m)\s*\(UK Time\)\s*on\s+(?:\w+\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})", text, re.I)
+    if match:
+        try:
+            end = datetime.strptime(f"{match[2]} {match[3]} {match[4]} {match[1].replace(' ', '')}", "%d %B %Y %I:%M%p").replace(tzinfo=ZoneInfo("Europe/London"))
+            return end <= now
+        except ValueError:
+            pass
+    return False
+
+
+def server_notice(notice, now=None):
+    now = now or datetime.now(timezone.utc)
+    if notice.status not in RESOLVED_STATES and expired_service_window(notice, now):
+        return False
+    text = notice.title + " " + notice.description
+    # An undated troubleshooting library is not evidence of a live outage.
+    if "resource_Tools_KnownIssues" in notice.url:
+        return False
+    if notice.identifier.startswith(("witech:", "component-status:", "recovery:", "nissan:consult-suspension")):
+        return True
+    if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}:
+        return notice.category in {"Service alert", "Scheduled maintenance", "Resolved outage", "Known issue"}
+    if notice.identifier.startswith("topix:"):
+        return bool(SERVER_SCOPE.search(text) and SERVICE_FAILURE.search(text) or
+                    re.search(r"\b(?:GCM|TOPIx)\b.{0,100}\b(?:unavailable|outage|maintenance)\b", text, re.I))
+    if notice.category == "Software or technical update":
+        return False
+    return bool(SERVER_SCOPE.search(text) and SERVICE_FAILURE.search(text))
+
+
+def server_only(notices, state, now=None):
+    now = now or datetime.now(timezone.utc)
+    # Remove previously tracked non-server issues and elapsed maintenance.
+    tracked = state.setdefault("incident_history", {})
+    for key, snapshot in list(tracked.items()):
+        if not server_notice(Notice(**snapshot), now):
+            del tracked[key]
+    return [n for n in notices if server_notice(n, now)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("sources.json"))
@@ -1150,10 +1216,15 @@ def main():
         add_research(notices, args.research_file)
     notices = mark_live_episodes(notices, evidence, state)
     notices.extend(recovery_notices(evidence, notices, state))
+    before = len(notices)
+    notices = server_only(notices, state)
+    LOG.info("Server-only filter: %d eligible of %d candidates", len(notices), before)
     if args.alerts_only:
         notices = [notice for notice in notices if notice.critical]
     operational = {signal.oem for signal in evidence if signal.status == "Operational"}
     pending = changes(notices, state, today, daily=not args.alerts_only, operational=operational)
+    # Recent restorations are posted once, not repeated every morning.
+    pending = [(n, change) for n, change in pending if change != "Recently resolved"]
     messages = report(today, pending, quiet=not args.alerts_only)
     if args.dry_run:
         print(json.dumps(messages, ensure_ascii=False, indent=2))
