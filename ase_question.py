@@ -54,16 +54,39 @@ def validate(q):
         raise ValueError("Invalid options")
     if len(set(map(normalize,options)))!=4:
         raise ValueError("Repeated options")
+    if sum(bool(re.match(r"\s*replace\b", x, re.I)) for x in options) >= 2:
+        raise ValueError("Weak distractors: multiple parts replacement choices")
+    if any(re.search(r"\b(?:all|none) of the above\b", x, re.I) for x in options):
+        raise ValueError("Weak distractors: all/none of the above")
     return q
 
 def generate_once(category,history,feedback=""):
     recent=[{"topic":r["question"]["topic"],"stem":r["question"]["stem"]} for r in history[-60:]]
+    formats = ("interpret measured data", "Technician A / Technician B statements",
+               "select the next discriminating test", "identify a fault from conclusive test results",
+               "interpret system operation")
+    style = formats[(len(history) // len(CATEGORIES) + len(history)) % len(formats)]
+    targets = {
+        "A6": "voltage drop, loaded circuits, wiring faults, charging, starting, network fundamentals, parasitic draw",
+        "A8": "fuel control, ignition, airflow, sensor plausibility, emissions and mechanical engine faults",
+        "L1": "integrated powertrain diagnosis, advanced fuel control, waveform interpretation, monitor logic and emissions",
+        "L3": "hybrid/EV system operation, isolation concepts, contactors, thermal management, charging and safe low-voltage diagnosis",
+        "L4": "ADAS sensor operation, calibration prerequisites, alignment geometry, environmental limitations and diagnostic verification",
+    }
     prompt=("Write ONE original ASE-style practice question for experienced independent automotive technicians. "
         "Not copied from an actual exam, study guide or question bank. Category: "+category[0]+" "+category[1]+". "
+        "Format for this question: "+style+". Category scope: "+targets[category[0]]+". "
         "Use realistic electrical measurements, scan data, symptoms or a concrete technical scenario. "
         "Prefer diagnostic reasoning over trivia. Specify operating conditions, circuit topology or OEM assumptions whenever necessary. "
-        "Four plausible distinct choices, exactly one defensible answer. Avoid ambiguous manufacturer-specific claims, unsafe live HV procedures, "
-        "and security bypass instructions. Include a concise explanation of why the correct option is best and why alternatives are not. "
+        "Use four technically plausible distinct choices of comparable length and specificity. For next-test questions, use competing legitimate diagnostic tests, not three premature replacements. "
+        "Never use obvious straw-man distractors, absolute wording as a giveaway, or an option that contradicts itself. "
+        "A/B format uses A only, B only, both, neither; each statement must be independently assessable. "
+        "Exactly one defensible answer from the stated facts alone. Specify measurement reference, loading, units, circuit configuration and operating state as needed. "
+        "Do not invent model-specific DTC definitions, specifications, PIDs, sensor architecture, or calibration requirements; use a hypothetical system with explicit specifications instead. "
+        "Do not treat a smooth signal, unloaded voltage, or actuator motion as proof of correct operation under load. "
+        "Avoid ambiguous manufacturer-specific claims, unsafe live HV procedures, "
+        "and security bypass instructions. Explain why the correct option follows from the evidence and why each alternative is less appropriate. Distinguish a confirmed fault from a hypothesis. "
+        "Use a specific topic label such as Loaded ground voltage drop, rather than the broad ASE category. "
         "Avoid repeating the concepts or wording in this history: "+json.dumps(recent)+
         '. Return JSON only with keys stem, topic, options (four strings in A-D order), answer (A/B/C/D), explanation.' + (' Previous attempt was rejected; avoid this flaw: '+feedback if feedback else ''))
     q=validate(api(prompt))
@@ -72,12 +95,19 @@ def generate_once(category,history,feedback=""):
     # Separate blind review: reviewer sees options but not the proposed answer.
     review=api("Independently solve and critically review this original automotive practice question. "
         "Check for ambiguous assumptions, electrical/diagnostic errors, unsafe procedures, multiple defensible answers, "
-        "and realistic measurements. If there is not exactly one technically defensible answer reject it. "
+        "and realistic measurements. Solve each alternative independently; reject if a different test is equally defensible. "
+        "Check numerical consistency, circuit topology, reference points, DTC definitions and physical causality; reject unsupported OEM-specific details. "
+        "Reject obviously weak distractors, contradictory choices, giveaway wording, and explanations that could only be justified by unstated facts. "
+        "If there is not exactly one technically defensible answer reject it. "
         "Return JSON only: {\"valid\":true or false,\"answer\":\"A/B/C/D\",\"reason\":\"short reasoning\"}. "
         +json.dumps({"category":category,"stem":q["stem"],"options":q["options"]}))
     if review.get("valid") is not True or review.get("answer")!=q["answer"]:
         reason = str(review.get("reason","No reason supplied"))[:500]
         raise ValueError("Independent answer review failed: "+reason)
+    # Review the actual explanation separately, after blind answer agreement.
+    explanation_review=api("Audit this proposed answer explanation against the question and established automotive principles. Reject unsupported causal claims, contradictions, numerical errors, or failure to explain why the other options are inferior. Do not assume unspecified vehicle architecture. Return JSON only with valid (boolean) and reason (string). "+json.dumps(q))
+    if explanation_review.get("valid") is not True:
+        raise ValueError("Independent answer review failed: "+str(explanation_review.get("reason","Explanation rejected"))[:500])
     return q
 
 def generate(category,history):
@@ -91,7 +121,7 @@ def generate(category,history):
         except ValueError as exc:
             # Retry only content validation failures; never retry API transport failures.
             feedback=str(exc)
-            if not feedback.startswith(("Independent answer review failed", "Duplicate question", "Invalid question", "Invalid stem", "Invalid topic", "Invalid explanation", "Invalid answer", "Invalid options", "Repeated options")):
+            if not feedback.startswith(("Independent answer review failed", "Duplicate question", "Invalid question", "Invalid stem", "Invalid topic", "Invalid explanation", "Invalid answer", "Invalid options", "Repeated options", "Weak distractors")):
                 raise
             print("Question rejected:",feedback)
     raise ValueError("No question passed technical review after three attempts")
