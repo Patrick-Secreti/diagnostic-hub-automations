@@ -1235,8 +1235,8 @@ def main():
         resume_delivery(webhook, args.state, state)
         if previous == today.isoformat() and not args.alerts_only and not previous_alerts:
             return
-    if args.alerts_only:
-        sources = [source for source in sources if source["kind"] in {"statuspage", "topix", "incidents"} or source.get("bulletin") == "nissan"]
+    # Intraday checks use the same public collectors as the daily report.
+    # The server-only filter and persisted revision history control delivery.
     notices, evidence = collect(sources, state)
     if args.email_file:
         try:
@@ -1255,8 +1255,7 @@ def main():
     before = len(notices)
     notices = server_only(notices, state)
     LOG.info("Server-only filter: %d eligible of %d candidates", len(notices), before)
-    if args.alerts_only:
-        notices = [notice for notice in notices if notice.critical]
+    # Include restorations and noncritical service changes, not only critical outages.
     operational = {signal.oem for signal in evidence if signal.status == "Operational"}
     email_status = email_daily_status(notices, state, today, daily=not args.alerts_only)
     pending = changes(notices, state, today, daily=not args.alerts_only, operational=operational)
