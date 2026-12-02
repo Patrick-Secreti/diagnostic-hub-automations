@@ -68,3 +68,30 @@ class NewsTests(unittest.TestCase):
                                        url="https://nastf.org/news/calibration")]
         self.assertEqual(len(news.select(items,{},today,limit=1)),1)
         self.assertEqual(news.select(items,{},today,limit=0),[])
+
+    def test_relevant_industry_updates(self):
+        today = date(2026,12,2)
+        for title in (
+            "ASE now offers Flex Test for remote certifications, recertifications",
+            "NHTSA pushes back new-car AEB requirement by 2 years",
+            "Hyundai warns against aftermarket, recycled parts in collision repairs",
+            "NexDrive partners with VoltScore on EV battery health reporting",
+        ):
+            item = self.item(title=title, published="2026-12-01", summary="")
+            self.assertTrue(news.eligible(item,today),title)
+        self.assertFalse(news.eligible(self.item(title="Auto finance advice",summary="",published="2026-12-01"),today))
+
+    def test_skip_non_article_search_and_session_urls(self):
+        for url in (
+            "https://kb.fcawitech.com/search.php?keywords=flash",
+            "https://launchtechusa.com/category/news-announcements/",
+            "https://techinfo.toyota.com/portal/ti%3BTISESSIONID%3Dexample",
+            "https://techinfo.toyota.com/portal?sessionid=example",
+        ):
+            self.assertFalse(news.article_lead(url),url)
+        self.assertTrue(news.article_lead("https://kb.fcawitech.com/article/flash-programming-123.html"))
+
+    def test_server_alerts_stay_out_of_news(self):
+        today = date(2026,12,2)
+        for title in ("Honda website down", "FDRS scheduled maintenance", "SPS2 services have been restored"):
+            self.assertEqual(news.rejection(self.item(title=title,published="2026-12-02"),today),"outage channel only")
