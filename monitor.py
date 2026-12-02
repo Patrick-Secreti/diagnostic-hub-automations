@@ -925,7 +925,8 @@ def notice_field(notice, change, today, limit=1024):
     publication = f"Published {notice.published}" if notice.published else "Publication date unavailable"
     discovered = notice.discovered or notice.observed
     discovery = f"Discovered {discovered}" if discovered else "First discovery date unavailable"
-    date_label = f"{publication} · {discovery}"
+    # Email publication dates are sufficient; omit internal discovery metadata.
+    date_label = publication if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"} else f"{publication} · {discovery}"
     if notice.last_confirmed and change == "Last confirmed ongoing":
         date_label += f" · Last confirmed {notice.last_confirmed}"
     if notice.resolved:
