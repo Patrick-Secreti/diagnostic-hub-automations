@@ -11,6 +11,11 @@ on:
         description: Preview the report in the run log without posting
         type: boolean
         default: false
+      delivery_mode:
+        description: Delivery mode (manual report, daily once, or change-only alerts)
+        type: choice
+        options: [manual, daily, alerts]
+        default: manual
       ai_research:
         description: Spend one bounded API reservation to include live research in a dry run
         type: boolean
@@ -127,8 +132,15 @@ jobs:
         id: mode
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          REQUESTED_MODE: ${{ inputs.delivery_mode }}
         run: |
           mode=manual
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            case "$REQUESTED_MODE" in
+              daily|alerts|manual) mode="$REQUESTED_MODE" ;;
+              *) mode=manual ;;
+            esac
+          fi
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             mode=skip
             [[ "$EVENT_SCHEDULE" != '17 */3 * * 1-5' ]] || mode=alerts
@@ -140,6 +152,12 @@ jobs:
               if python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); sys.exit(0 if p.exists() and json.loads(p.read_text()).get("last_report")==sys.argv[2] else 1)' "$RUNNER_TEMP/oem-state/monitor-state.json" "$today"; then
                 mode=skip
               fi
+            fi
+          fi
+          if [[ "$mode" == daily ]]; then
+            today=$(TZ=America/New_York date +%F)
+            if python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); sys.exit(0 if p.exists() and json.loads(p.read_text()).get("last_report")==sys.argv[2] else 1)' "$RUNNER_TEMP/oem-state/monitor-state.json" "$today"; then
+              mode=skip
             fi
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
