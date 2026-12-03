@@ -81,3 +81,37 @@ class ASETests(unittest.TestCase):
         api.side_effect=[q,{"valid":True,"answer":"B"},{"valid":True,"reason":"Sound"}]
         self.assertEqual(ase.generate_once(ase.CATEGORIES[0],[]),q)
         self.assertEqual(api.call_count,3)
+
+    def test_reserve_bank_all_categories(self):
+        for category in ase.CATEGORIES:
+            first = ase.reserve_question(category, [])
+            second = ase.reserve_question(category, [{"question": first}])
+            self.assertNotEqual(ase.fingerprint(first["stem"]), ase.fingerprint(second["stem"]))
+            with self.assertRaisesRegex(ValueError, "No unused reserve"):
+                ase.reserve_question(category, [{"question": first}, {"question": second}])
+
+    @patch("ase_question.generate", side_effect=ValueError("No question passed technical review"))
+    def test_daily_falls_back_without_reusing_questions(self, generate):
+        category = ase.CATEGORIES[0]
+        first, method = ase.daily_question(category, [])
+        self.assertEqual(method, "Original reserve question")
+        second, method = ase.daily_question(category, [{"question": first}])
+        self.assertNotEqual(first, second)
+
+    @patch("ase_question.generate")
+    def test_daily_prefers_live_reviewed_question(self, generate):
+        q = self.record()["question"]
+        generate.return_value = q
+        self.assertEqual(ase.daily_question(ase.CATEGORIES[0], []), (q, "Independent AI review"))
+
+    @patch("ase_question.generate", side_effect=ase.requests.exceptions.Timeout())
+    def test_api_timeout_fallback(self, generate):
+        q, method = ase.daily_question(ase.CATEGORIES[0], [])
+        self.assertEqual(method, "Original reserve question")
+        self.assertEqual(ase.validate(q), q)
+
+    def test_reserve_answer_footer_is_honest(self):
+        r = self.record()
+        r["review_method"] = "Original reserve question"
+        self.assertIn("Original reserve question", ase.answer_payload(r)["embeds"][0]["footer"]["text"])
+        self.assertNotIn("Independent AI review", ase.answer_payload(r)["embeds"][0]["footer"]["text"])
