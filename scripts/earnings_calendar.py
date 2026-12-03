@@ -5,6 +5,12 @@ import urllib.parse
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+# Finnhub personal-use plans do not grant business use or redistribution.
+# Enable only after written approval covers this destination and use.
+if os.environ.get("FINNHUB_REDISTRIBUTION_APPROVED") != "true":
+    print("Earnings calendar paused: written Finnhub permission required.")
+    raise SystemExit(0)
+
 now = datetime.now(ZoneInfo("America/New_York"))
 day = now.date().isoformat()
 key = os.environ["FINNHUB_API_KEY"]
