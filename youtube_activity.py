@@ -47,10 +47,10 @@ def main():
             continue
         vid = item["snippet"].get("videoId")
         link = "https://www.youtube.com/watch?" + urllib.parse.urlencode({"v":vid,"lc":c["id"]}) if vid else "https://studio.youtube.com/channel/" + cid + "/comments"
-        events.append(("comment:"+c["id"], "New comment", s.get("authorDisplayName","Viewer") + ": " + s.get("textDisplay","")[:1500], link, 3447003))
+        events.append(("comment:"+c["id"], "New comment", "A new comment is available on YouTube. Open the original to read and reply.", link, 3447003))
     for item in pages("subscriptions", part="subscriberSnippet", myRecentSubscribers="true", maxResults=50):
         s = item.get("subscriberSnippet", {})
-        events.append(("sub:"+item["id"], "New public subscriber", s.get("title","A viewer") + " subscribed.", "https://studio.youtube.com/", 3066993))
+        events.append(("sub:"+item["id"], "New public subscriber", "A new public subscription was detected. See YouTube Studio for details.", "https://studio.youtube.com/", 3066993))
     def fingerprint(value):
         return hmac.new(key, value.encode(), hashlib.sha256).hexdigest()
     def save(seen):
@@ -66,7 +66,7 @@ def main():
         fid = fingerprint(event_id)
         if fid in seen:
             continue
-        payload = {"allowed_mentions":{"parse":[]},"embeds":[{"title":title,"description":description,"url":link,"color":color}]}
+        payload = {"allowed_mentions":{"parse":[]},"embeds":[{"title":title,"description":description,"url":link,"color":color,"footer":{"text":"Source: YouTube · Channel owner notification"}}]}
         req = urllib.request.Request(hook + ("&" if "?" in hook else "?") + "wait=true", data=json.dumps(payload).encode(), headers={"Content-Type":"application/json","User-Agent":"DiagnosticHub/1.0"}, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=20) as response:
