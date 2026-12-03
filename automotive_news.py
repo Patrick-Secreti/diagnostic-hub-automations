@@ -69,7 +69,6 @@ DOMAINS.update({"autel.com", "launchtechusa.com", "snapon.com", "boschdiagnostic
                 "static.nhtsa.gov", "aapexshow.com"})
 GROUPS = [
     '(site:nastf.org OR site:autocare.org) (news OR announcement OR press release) (NASTF OR repair access OR right to repair OR vehicle security) -site:support.nastf.org -faq',
-    '(site:repairerdrivennews.com OR site:autobodynews.com OR site:autoserviceworld.com OR site:bodyshopbusiness.com) (ADAS OR diagnostics OR calibration OR programming OR repair procedures) news',
     '(site:gm-techlink.com OR site:kb.fcawitech.com OR site:motorcraftservice.com OR site:mazdaserviceinfo.com OR site:techinfo.honda.com) (release notes OR technical update OR bulletin OR diagnostic software)',
     '(site:techinfo.toyota.com OR site:nissan-techinfo.com OR site:hyundaitechinfo.com OR site:kiatechinfo.snapon.com OR site:techinfo.subaru.com OR site:mitsubishitechinfo.com) (diagnostic software OR reprogramming OR release notes OR technical update)',
     '(site:bmwtechinfo.bmwgroup.com OR site:startekinfo.com OR site:erwin-store.com OR site:volvotechinfo.com OR site:landrover.jlrext.com) (diagnostic software OR reprogramming OR release notes OR service bulletin)',
@@ -81,11 +80,13 @@ HEADERS = {"User-Agent": "Diagnostic-Hub-News/1.0 (public RSS reader)"}
 def clean(s):
     return " ".join(BeautifulSoup(str(s or ""), "html.parser").get_text(" ", strip=True).split())
 
+RESTRICTED_HOSTS = {"vehicleservicepros.com", "motor.com", "aftermarketnews.com", "bodyshopbusiness.com", "ratchetandwrench.com", "autobodynews.com", "autoserviceworld.com", "repairerdrivennews.com"}
+
 def allowed(url):
     try:
         p = urlsplit(url)
         host = p.hostname or ""
-        return p.scheme == "https" and not p.username and not p.password and any(host == d or host.endswith("." + d) for d in DOMAINS)
+        return not any(host == d or host.endswith("." + d) for d in RESTRICTED_HOSTS) and p.scheme == "https" and not p.username and not p.password and any(host == d or host.endswith("." + d) for d in DOMAINS)
     except ValueError:
         return False
 
@@ -131,8 +132,7 @@ def eligible(item, today):
 
 def rss():
     # Publisher RSS only; Google News redirect URLs are not used as original-source links.
-    feeds = ["https://www.repairerdrivennews.com/feed/", "https://gm-techlink.com/?feed=rss2",
-             "https://www.autoserviceworld.com/feed/", "https://www.bodyshopbusiness.com/feed/"]
+    feeds = ["https://gm-techlink.com/?feed=rss2"]
     for url in feeds:
         try:
             response = requests.get(url, headers=HEADERS, timeout=15)
@@ -176,7 +176,7 @@ def ai_group(today, group):
     )
     payload = {"model":"gpt-5.4-mini","store":False,"reasoning":{"effort":"low"},
                "max_output_tokens":4500,"max_tool_calls":1,"tool_choice":"required",
-               "tools":[{"type":"web_search","search_context_size":"medium","filters":{"allowed_domains":sorted(DOMAINS)}}],
+               "tools":[{"type":"web_search","search_context_size":"medium","filters":{"allowed_domains":sorted(d for d in DOMAINS if not any(d == h or d.endswith("." + h) for h in RESTRICTED_HOSTS))}}],
                "include":["web_search_call.action.sources"],"input":prompt}
     resp = requests.post("https://api.openai.com/v1/responses", headers={"Authorization":"Bearer "+key}, json=payload, timeout=(8,120), allow_redirects=False)
     if not resp.ok:
@@ -245,12 +245,12 @@ def verified_article(lead, today):
             return None
         paragraphs = [clean(n.get_text(" ",strip=True)) for n in article.select("p")]
         paragraphs = [p for p in paragraphs if len(p) >= 35]
-        relevant = [p for p in paragraphs if TOPIC.search(p)]
+        relevant_paragraphs = [p for p in paragraphs if TOPIC.search(p)]
         if not paragraphs or not relevant(title + " " + " ".join(paragraphs)):
             print("Web rejected: no technical relevance:", final)
             return None
         # Short source excerpt, explicitly identified; do not fabricate a summary.
-        excerpt = " ".join((relevant or paragraphs)[0].split()[:22])
+        excerpt = " ".join((relevant_paragraphs or paragraphs)[0].split()[:22])
         item = {"title":title,"url":final,"published":dates.pop(),"summary":"Source excerpt: "+excerpt+"…",
                 "why":"","source_type":"Original page verified", "relevance_text":" ".join(paragraphs)[:20000]}
         reason = rejection(item,today)
@@ -409,8 +409,20 @@ def select(items, seen, today, limit=MAX_DAILY, audit=None):
     return output
 
 def message(item):
+    # Publish a source link and independently selected topic, never article prose.
+    text = item["title"] + " " + item.get("relevance_text", item.get("summary", ""))
+    topics = (
+        (r"ADAS|calibration|automatic emergency braking|AEB", "ADAS / calibration"),
+        (r"immobilizer|key programming|NASTF|security gateway", "Security / service access"),
+        (r"right.to.repair|repair access|service information", "Repair information / access"),
+        (r"programming|reprogram|J2534|reflash", "Programming"),
+        (r"hybrid|EV battery|high.voltage", "Hybrid / EV"),
+        (r"ASE|certification|recertification", "Technician education"),
+        (r"diagnostic|scan tool|software update", "Diagnostics / software"),
+    )
+    topic = next((label for pattern, label in topics if re.search(pattern, text, re.I)), "Technical industry news")
     return {"embeds":[{"title":clean(item["title"])[:256],"url":item["url"],"color":0x2474A5,
-                        "description":(clean(item.get("summary"))[:500] + ("\n\n**Why it matters:** "+clean(item["why"])[:400] if item.get("why") else "")),
+                        "description":"**Topic:** " + topic + "\nRead the original source for details.",
                         "footer":{"text":f'{item.get("date_label", "Published")} {item["published"]} | {urlsplit(item["url"]).hostname} | {item["source_type"]}'}}],
             "allowed_mentions":{"parse":[]}}
 
