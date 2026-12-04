@@ -51,7 +51,7 @@ jobs:
               rows = [("branch", workflow.get("head_branch") or "unknown"), ("commit", (workflow.get("head_sha") or "")[:7]), ("status", ("WORKFLOW " + conclusion.upper()) if workflow.get("name") == "ASE Question of the Day" else conclusion.upper())]
               link = workflow.get("html_url") or link
               label = "View run"
-              discord = "UNVERIFIED"
+              discord = "DELIVERY ERROR · RECEIPT LOOKUP FAILED"
               try:
                   api = os.environ["GITHUB_API_URL"] + "/repos/" + repo + "/actions/runs/" + str(workflow["id"]) + "/attempts/" + str(workflow.get("run_attempt", 1)) + "/jobs?per_page=100"
                   req = urllib.request.Request(api, headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Accept": "application/vnd.github+json"})
@@ -75,18 +75,16 @@ jobs:
                                   missing = True
                               receipts.extend(step for step in (steps or []) if step.get("name") == "Discord delivery receipt")
                           if any(step.get("conclusion") == "success" for step in receipts):
-                              discord = "POSTED" if conclusion == "success" else "POSTED · RUN INCOMPLETE"
+                              discord = "POSTED" if conclusion == "success" else "PARTIALLY POSTED · RUN INCOMPLETE"
                               break
                           if conclusion == "success" and not missing and (receipts and all(step.get("conclusion") == "skipped" for step in receipts) or all(job.get("name") == "preview" and job.get("conclusion") == "success" for job in active)):
                               discord = "NOT POSTED"
                               break
-                          if conclusion != "success" and not missing:
-                              discord = "NOT CONFIRMED"
+                          if not missing and active and receipts and all(step.get("conclusion") == "skipped" for step in receipts):
+                              discord = "DELIVERY ERROR" if conclusion != "success" else "NOT POSTED"
                               break
                       except Exception as exc:
                           print("Delivery receipt attempt unavailable:", type(exc).__name__)
-                  if conclusion != "success" and discord == "UNVERIFIED":
-                      discord = "NOT CONFIRMED"
               except Exception as exc:
                   print("Delivery receipt lookup unavailable:", type(exc).__name__)
               color = "#2EA043" if conclusion == "success" else "#DA3633" if conclusion in ("failure", "timed_out", "action_required") else "#D29922"
