@@ -95,6 +95,30 @@
       "question_id": "1577663243424370760",
       "poll_id": "1577663244276080664",
       "answer_id": "1577851951150923938"
+    },
+    {
+      "date": "2026-12-04",
+      "number": 5,
+      "category": [
+        "L4",
+        "Advanced Driver Assistance Systems Specialist"
+      ],
+      "question": {
+        "topic": "Radar mounting geometry",
+        "stem": "A hypothetical forward radar is mounted on a rigid bracket. Its specified yaw alignment is zero relative to the vehicle thrust line. After bracket damage the radar points 2 degrees left, although wheel alignment is within specification. Which physical condition must be corrected before performing the specified calibration?",
+        "options": [
+          "Rear axle thrust angle despite its verified specification",
+          "Radar supply voltage despite no electrical evidence",
+          "Radar bracket orientation relative to the thrust line",
+          "Camera focal length"
+        ],
+        "answer": "C",
+        "explanation": "The radar mounting orientation is outside the stated requirement. Wheel alignment is already within specification, and neither supply voltage nor camera optics corrects the physical radar yaw error."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1578388192929906921",
+      "poll_id": "1578388193709920340"
     }
   ]
 }
