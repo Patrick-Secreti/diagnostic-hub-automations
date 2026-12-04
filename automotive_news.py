@@ -477,13 +477,15 @@ def main():
                 attempted += 1
                 try:
                     hook=os.environ["NEWS_DISCORD_WEBHOOK_URL"]
-                    response=requests.post(hook,json=payload,timeout=15,allow_redirects=False)
-                    if not 200 <= response.status_code < 300:
+                    response=requests.post(hook,params={"wait":"true"},json=payload,timeout=15,allow_redirects=False)
+                    if response.status_code != 200:
                         failed.append((item, f"HTTP {response.status_code}"))
                         raise SystemExit(f"Discord HTTP {response.status_code}")
                 except (requests.RequestException, KeyError) as exc:
                     failed.append((item, type(exc).__name__))
                     raise SystemExit("Discord delivery not confirmed: "+type(exc).__name__) from None
+                if not response.json().get("id"):
+                    raise RuntimeError("Discord message receipt missing")
                 from delivery_receipt import confirmed
                 confirmed()
                 posted.append(item)
