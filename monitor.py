@@ -1136,6 +1136,8 @@ def deliver(webhook, embeds):
             # An ambiguous network failure may already have delivered the message.
             raise RuntimeError("Discord delivery could not be confirmed") from None
         if response.status_code == 200:
+            if not response.json().get("id"):
+                raise RuntimeError("Discord message receipt missing")
             from delivery_receipt import confirmed
             confirmed()
             return
