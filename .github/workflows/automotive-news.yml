@@ -82,6 +82,34 @@ jobs:
         with:
           name: automotive-news-preview
           path: ${{ runner.temp }}/news-preview.log
-      - name: Discord delivery receipt
-        if: always() && env.DISCORD_POST_CONFIRMED == 'true'
-        run: echo 'At least one Discord post confirmed during this run.'
+      - name: Report Discord delivery directly
+        if: always()
+        env:
+          AUTOMATION_LOGS_DISCORD_WEBHOOK_URL: ${{ secrets.AUTOMATION_LOGS_DISCORD_WEBHOOK_URL }}
+          EXECUTION_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          status = os.environ["EXECUTION_STATUS"].upper()
+          posted = os.getenv("DISCORD_POST_CONFIRMED") == "true"
+          if posted:
+              delivery = "POSTED" if status == "SUCCESS" else "PARTIALLY POSTED · RUN INCOMPLETE"
+          else:
+              delivery = "NOT POSTED" if status == "SUCCESS" else "DELIVERY NOT CONFIRMED · RUN " + status
+          color = 0x2EA043 if status == "SUCCESS" else 0xDA3633
+          link = os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"]
+          stamp = datetime.now(ZoneInfo("America/New_York")).strftime("%b %d · %I:%M %p %Z")
+          payload = {"allowed_mentions":{"parse":[]},"embeds":[{"title":os.environ["GITHUB_WORKFLOW"],"url":link,"description":f"Execution: **{status}**\nDiscord delivery: **{delivery}**\nTrigger: {os.environ['GITHUB_EVENT_NAME']}","color":color,"footer":{"text":stamp}}]}
+          url = os.environ["AUTOMATION_LOGS_DISCORD_WEBHOOK_URL"]
+          url += ("&" if "?" in url else "?") + "wait=true"
+          req = urllib.request.Request(url,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","User-Agent":"DiagnosticHub/1.0"})
+          try:
+              with urllib.request.urlopen(req,timeout=20) as response:
+                  if not json.load(response).get("id"):
+                      raise RuntimeError("Missing notification receipt")
+          except Exception:
+              raise SystemExit("Automation log notification failed") from None
+          print("Automation log notification delivered:", delivery)
+          PY
