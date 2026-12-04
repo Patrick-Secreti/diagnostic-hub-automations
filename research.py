@@ -37,13 +37,12 @@ PREVIEW_RESERVATIONS = 8
 RESERVATION = Decimal("0.50")
 OFFICIAL_TYPES = {"html", "portal", "rss", "statuspage", "topix", "incidents", "scheduled_maintenances"}
 FORUM_HOSTS = {"forums.ross-tech.com", "forum.forscan.org"}
-INDUSTRY_HOSTS = {"www.repairerdrivennews.com", "dysruptionhub.com"}
+INDUSTRY_HOSTS = {"dysruptionhub.com"}
 REFERENCE_ARTICLES = {
     "Nissan": "https://dysruptionhub.com/nissan-cyberattack-repairs-replacement-keys/",
-    "Honda": "https://www.repairerdrivennews.com/2026/10/30/cox-automotive-vinsolutions-honda-investigate-suspicious-cyber-activity/",
 }
 OEM_NEWSROOMS = {"hondanews.com": "Honda", "usa.nissannews.com": "Nissan"}
-OFFICIAL_ALIASES = {"www.techinfo.toyota.com": "Toyota"}
+OFFICIAL_ALIASES = {}
 PRIORITY_PORTALS = {
     "https://www.nissan-techinfo.com/": "Nissan CONSULT suspension",
     "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm": "Honda iN / tool issues",
@@ -239,7 +238,7 @@ def safe_url(url):
 
 def supported_url(url, hosts):
     try:
-        return bool(monitor.official_url("", url, hosts))
+        return not monitor.source_restricted(url) and bool(monitor.official_url("", url, hosts))
     except ValueError:
         return False
 
