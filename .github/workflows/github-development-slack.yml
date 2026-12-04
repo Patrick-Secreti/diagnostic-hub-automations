@@ -32,6 +32,7 @@ jobs:
           import json
           import os
           import urllib.request
+          import re
 
 
           with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
@@ -71,9 +72,20 @@ jobs:
                                   job_req = urllib.request.Request(job_url, headers=dict(req.header_items()))
                                   with urllib.request.urlopen(job_req, timeout=15) as response:
                                       steps = json.load(response).get("steps")
-                              if not steps:
-                                  missing = True
-                              receipts.extend(step for step in (steps or []) if step.get("name") == "Discord delivery receipt")
+                              if not steps or not any(step.get("name") == "Discord delivery receipt" for step in steps):
+                                  log_url = os.environ["GITHUB_API_URL"] + "/repos/" + repo + "/actions/jobs/" + str(job["id"]) + "/logs"
+                                  log_req = urllib.request.Request(log_url, headers=dict(req.header_items()))
+                                  with urllib.request.urlopen(log_req, timeout=30) as response:
+                                      log = response.read().decode("utf-8", errors="replace")
+                                  # Match actual command output, not the echoed shell command.
+                                  if re.search(r"(?m)^\S+Z At least one Discord post confirmed during this run\.\s*$", log):
+                                      receipts.append({"conclusion": "success"})
+                                  elif job.get("conclusion") == "success" and (re.search(r"(?m)^\S+Z .*No new or changed critical alerts\s*$", log) or re.search(r"(?m)^\S+Z Discord delivery: 0 confirmed; 0 not confirmed\s*$", log) or job.get("name") == "preview"):
+                                      receipts.append({"conclusion": "skipped"})
+                                  else:
+                                      missing = True
+                              else:
+                                  receipts.extend(step for step in steps if step.get("name") == "Discord delivery receipt")
                           if any(step.get("conclusion") == "success" for step in receipts):
                               discord = "POSTED" if conclusion == "success" else "PARTIALLY POSTED · RUN INCOMPLETE"
                               break
