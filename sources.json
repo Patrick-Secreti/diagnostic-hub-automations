@@ -100,7 +100,9 @@
     "name": "Toyota TIS",
     "url": "https://techinfo.toyota.com/",
     "kind": "html",
-    "browser": true
+    "browser": true,
+    "enabled": false,
+    "disabled_reason": "Paused pending automated access and redistribution permission review."
   },
   {
     "oem": "Nissan",
@@ -334,7 +336,9 @@
     "oem": "Cross-OEM",
     "name": "Repairer Driven News public RSS",
     "url": "https://www.repairerdrivennews.com/feed/",
-    "kind": "industry"
+    "kind": "industry",
+    "enabled": false,
+    "disabled_reason": "Paused pending automated access and redistribution permission review."
   },
   {
     "oem": "Cross-OEM",
