@@ -70,7 +70,7 @@ DOMAINS.update({"autel.com", "launchtechusa.com", "snapon.com", "boschdiagnostic
 GROUPS = [
     '(site:nastf.org OR site:autocare.org) (news OR announcement OR press release) (NASTF OR repair access OR right to repair OR vehicle security) -site:support.nastf.org -faq',
     '(site:gm-techlink.com OR site:kb.fcawitech.com OR site:motorcraftservice.com OR site:mazdaserviceinfo.com OR site:techinfo.honda.com) (release notes OR technical update OR bulletin OR diagnostic software)',
-    '(site:techinfo.toyota.com OR site:nissan-techinfo.com OR site:hyundaitechinfo.com OR site:kiatechinfo.snapon.com OR site:techinfo.subaru.com OR site:mitsubishitechinfo.com) (diagnostic software OR reprogramming OR release notes OR technical update)',
+    '(site:nissan-techinfo.com OR site:hyundaitechinfo.com OR site:kiatechinfo.snapon.com OR site:techinfo.subaru.com OR site:mitsubishitechinfo.com) (diagnostic software OR reprogramming OR release notes OR technical update)',
     '(site:bmwtechinfo.bmwgroup.com OR site:startekinfo.com OR site:erwin-store.com OR site:volvotechinfo.com OR site:landrover.jlrext.com) (diagnostic software OR reprogramming OR release notes OR service bulletin)',
     '(site:nhtsa.gov OR site:ftc.gov OR site:i-car.com OR site:autocare.org) (ADAS calibration OR technical service bulletin OR repair access OR software defect) (news OR announcement)',
     '(site:autel.com OR site:launchtechusa.com OR site:snapon.com OR site:boschdiagnostics.com OR site:opusivs.com OR site:drewtech.com) (diagnostic software OR J2534 OR programming OR ADAS) (release notes OR technical update)',
@@ -80,7 +80,7 @@ HEADERS = {"User-Agent": "Diagnostic-Hub-News/1.0 (public RSS reader)"}
 def clean(s):
     return " ".join(BeautifulSoup(str(s or ""), "html.parser").get_text(" ", strip=True).split())
 
-RESTRICTED_HOSTS = {"vehicleservicepros.com", "motor.com", "aftermarketnews.com", "bodyshopbusiness.com", "ratchetandwrench.com", "autobodynews.com", "autoserviceworld.com", "repairerdrivennews.com"}
+RESTRICTED_HOSTS = monitor.RESTRICTED_SOURCE_HOSTS | {"vehicleservicepros.com", "motor.com", "aftermarketnews.com", "bodyshopbusiness.com", "ratchetandwrench.com", "autobodynews.com", "autoserviceworld.com", "repairerdrivennews.com"}
 
 def allowed(url):
     try:
