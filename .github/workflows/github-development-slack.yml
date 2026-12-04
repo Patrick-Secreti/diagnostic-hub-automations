@@ -1,15 +1,6 @@
 name: Automation Delivery Notifications
 
 on:
-  workflow_run:
-    workflows:
-      - OEM Service Monitor
-      - Automotive News
-      - ASE Question of the Day
-      - Weekly Diagnostic Challenge
-      - Manual OEM Discord update
-      - Manual OEM Service Alert
-    types: [completed]
   workflow_dispatch:
 
 permissions:
