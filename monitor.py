@@ -164,8 +164,69 @@ def public_session():
     return session
 
 
+# Pending review of automated collection and redistribution terms.
+RESTRICTED_SOURCE_HOSTS = {"techinfo.toyota.com", "repairerdrivennews.com",
+                           "vehicleservicepros.com", "motor.com", "aftermarketnews.com",
+                           "iatn.net", "bodyshopbusiness.com", "ratchetandwrench.com",
+                           "autobodynews.com", "autoserviceworld.com"}
+
+def source_restricted(url):
+    host = (urlsplit(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in RESTRICTED_SOURCE_HOSTS)
+
+def public_notice_details(notice):
+    """Describe operational facts using our own fixed language, not source prose."""
+    if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}:
+        # email_notices emits only fixed templates; never copies the email body.
+        return notice.description
+    text = notice.title + " " + notice.description
+    if notice.evidence == "Community Reported":
+        prefix = "A technician reported a service problem; independent confirmation is pending."
+    elif notice.evidence == "Industry Reported":
+        prefix = "Industry reporting describes a service issue; current status is not established."
+    elif notice.status == "partial restoration":
+        prefix = "Some service functions have resumed; limitations remain."
+    elif notice.resolved or notice.status in {"resolved", "completed", "postmortem"}:
+        prefix = "The source reports restoration of service."
+    elif re.search(r"maintenance|scheduled window", text, re.I):
+        prefix = "Maintenance is reported for this service."
+    elif notice.category == "Software or technical update":
+        prefix = "A technical update has been identified."
+    else:
+        prefix = "The source reports a problem affecting the named service."
+    facts = []
+    for pattern, label in (
+        (r"\b(?:login|log[ -]?in|sign[ -]?in|authentication)\b", "Sign-in / authentication"),
+        (r"\b(?:subscription purchas\w*|payment|purchasing|subscription sales|HDS sales)\b", "Subscription or payment"),
+        (r"\b(?:programming|reprogramming|flash(?:ing)?)\b", "Programming"),
+        (r"\b(?:calibration download|software download)\b", "Download"),
+        (r"\b(?:server|back[ -]?end|cloud|service portal|website)\b", "Online service"),
+    ):
+        if re.search(pattern, text, re.I):
+            facts.append(label)
+    if facts:
+        prefix += " Reported scope: " + ", ".join(facts) + "."
+    if notice.status == "partial restoration" and re.search(r"\bQX30\b", text, re.I):
+        prefix += " QX30 remains an exception to the reported restoration."
+    # Preserve structured timestamp values, not the surrounding source text.
+    window = re.search(r"Scheduled window:\s*(\d{4}-\d{2}-\d{2}T[\d:.+-]+Z?)\s+to\s+(\d{4}-\d{2}-\d{2}T[\d:.+-]+Z?)", text, re.I)
+    if window:
+        prefix += " Maintenance window: " + window[1] + " to " + window[2] + "."
+    else:
+        uk = re.search(r"(\d{1,2}:\d{2}\s*[ap]m)\s*[-–]\s*(\d{1,2}:\d{2}\s*[ap]m)\s*\(UK Time\)\s*on\s+(?:\w+\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})", text, re.I)
+        if uk:
+            try:
+                day = datetime.strptime(f"{uk[3]} {uk[4]} {uk[5]}", "%d %B %Y").date()
+                prefix += f" Maintenance window: {day.isoformat()}, {uk[1]}–{uk[2]} UK time."
+            except ValueError:
+                pass
+    return prefix
+
+
 def fetch(session, url, hosts, rules=None):
     for _ in range(6):
+        if source_restricted(url):
+            raise SourceError("source paused pending permission review")
         if rules is not None and not rules.can_fetch(USER_AGENT, url):
             raise SourceError("public forum path excluded by robots.txt")
         host = urlsplit(url).hostname
@@ -345,6 +406,8 @@ def render_nissan_portal(url):
 
 def render_public_portal(source, hosts):
     """Bounded public browser fallback; never authenticate or solve challenges."""
+    if source_restricted(source["url"]):
+        raise SourceError("source paused pending permission review")
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as playwright:
@@ -698,7 +761,7 @@ def collect(sources, state):
     health = state.setdefault("sources", {})
     active_sources = []
     for source in sources:
-        if source.get("enabled", True):
+        if source.get("enabled", True) and not source_restricted(source["url"]):
             active_sources.append(source)
         else:
             LOG.info("Source disabled — %s: %s", source["name"],
@@ -950,7 +1013,7 @@ def notice_field(notice, change, today, limit=1024):
     elif notice.evidence != "Officially Confirmed":
         context += " · Scope unconfirmed"
     link = linked("OEM portal" if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"} else "Original source", notice.url, limit - units(metadata + context) - 65)
-    details = truncate(escape(notice.description),
+    details = truncate(escape(public_notice_details(notice)),
                        max(0, min(300, limit - units(metadata + context + link) - 3)))
     return {
         "name": truncate(escape(f"{notice.oem} — {notice.title}"), 256),
@@ -1167,7 +1230,7 @@ def server_only(notices, state, now=None):
     # Remove previously tracked non-server issues and elapsed maintenance.
     tracked = state.setdefault("incident_history", {})
     for key, snapshot in list(tracked.items()):
-        if not server_notice(Notice(**snapshot), now):
+        if source_restricted(snapshot["url"]) or not server_notice(Notice(**snapshot), now):
             del tracked[key]
     return [n for n in notices if server_notice(n, now)]
 
@@ -1253,7 +1316,7 @@ def main():
     notices = mark_live_episodes(notices, evidence, state)
     notices.extend(recovery_notices(evidence, notices, state))
     before = len(notices)
-    notices = server_only(notices, state)
+    notices = server_only([n for n in notices if not source_restricted(n.url) or n.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}], state)
     LOG.info("Server-only filter: %d eligible of %d candidates", len(notices), before)
     # Include restorations and noncritical service changes, not only critical outages.
     operational = {signal.oem for signal in evidence if signal.status == "Operational"}
