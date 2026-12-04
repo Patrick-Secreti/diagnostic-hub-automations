@@ -38,6 +38,8 @@ jobs:
           request = urllib.request.Request(url + ("&" if "?" in url else "?") + "wait=true", data=data, headers={"Content-Type": "application/json", "User-Agent": "DiagnosticHub/1.0"})
           try:
               with urllib.request.urlopen(request, timeout=20) as response:
+                  if not json.load(response).get("id"):
+                      raise RuntimeError("Discord message receipt missing")
                   from delivery_receipt import confirmed
                   confirmed()
                   print("Discord accepted update:", response.status)
