@@ -401,6 +401,7 @@ class MonitorTests(unittest.TestCase):
     @patch("monitor.requests.post")
     def test_quiet_delivery_uses_exactly_one_plain_message(self, post):
         post.return_value.status_code = 200
+        post.return_value.json.return_value = {"id": "123456789"}
         monitor.deliver("https://discord.com/api/webhooks/123/token", monitor.report(TODAY, [])[0])
         self.assertEqual(post.call_args.kwargs["json"], {
             "content": "No new OEM service alerts or technical updates identified today.",
@@ -441,6 +442,7 @@ class MonitorTests(unittest.TestCase):
     def test_discord_payload_and_secret_safe_error(self, post):
         webhook = "https://discord.com/api/webhooks/123/secret_token"
         post.return_value.status_code = 200
+        post.return_value.json.return_value = {"id": "123456789"}
         embeds = [{"title": "OEM Service Monitor"}]
         monitor.deliver(webhook, embeds)
         kwargs = post.call_args.kwargs
