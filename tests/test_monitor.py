@@ -451,5 +451,32 @@ class MonitorTests(unittest.TestCase):
             monitor.deliver(webhook, embeds)
 
 
+    def test_public_notice_does_not_republish_source_prose(self):
+        notice = monitor.Notice("GM", "Service alert", "SPS2 programming outage",
+            "Our uniquely worded announcement describes a server outage for programming.",
+            "https://example.com/notice", "2026-11-22", service="SPS2")
+        field = monitor.notice_field(notice, "New", TODAY)
+        self.assertNotIn("uniquely worded announcement", field["value"])
+        self.assertIn("Programming", field["value"])
+        self.assertIn("Online service", field["value"])
+        self.assertIn("Original source", field["value"])
+
+    def test_restricted_source_blocked_before_request(self):
+        for url in ("https://techinfo.toyota.com/", "https://www.techinfo.toyota.com/",
+                    "https://www.repairerdrivennews.com/feed/"):
+            self.assertTrue(monitor.source_restricted(url))
+            with self.assertRaises(monitor.SourceError):
+                monitor.fetch(None, url, set())
+        self.assertFalse(monitor.source_restricted("https://fcawitech.statuspage.io/"))
+
+    def test_public_maintenance_window_preserves_timestamps(self):
+        n = monitor.Notice("Stellantis", "Scheduled maintenance", "wiTECH maintenance",
+            "Scheduled window: 2026-12-03T02:00:00Z to 2026-12-03T04:00:00Z. Proprietary prose.",
+            "https://fcawitech.statuspage.io/incidents/test")
+        result = monitor.public_notice_details(n)
+        self.assertIn("2026-12-03T02:00:00Z", result)
+        self.assertIn("2026-12-03T04:00:00Z", result)
+        self.assertNotIn("Proprietary prose", result)
+
 if __name__ == "__main__":
     unittest.main()
