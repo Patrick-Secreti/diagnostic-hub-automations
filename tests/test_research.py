@@ -194,7 +194,7 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("Community Reported", rows[0]["reason"])
 
     @patch("research.monitor.fetch")
-    def test_independent_nissan_report_can_pass_without_oem_portal(self, fetch):
+    def test_paused_industry_source_never_fetched(self, fetch):
         url = "https://www.repairerdrivennews.com/2026/11/22/nissan-consult-suspension/"
         fetch.return_value = (url, b"""
           <meta property="og:title" content="Shops report Nissan CONSULT-III Plus interruption">
@@ -206,10 +206,9 @@ class ResearchTests(unittest.TestCase):
         rules.parse(["User-agent: *", "Allow: /"])
         notice, reason = research.verify(None, {"url": url}, {url}, {}, date(2026, 11, 23),
                                          {"www.repairerdrivennews.com": rules})
-        self.assertFalse(reason)
-        self.assertEqual(notice.oem, "Nissan")
-        self.assertEqual(notice.evidence, "Industry Reported")
-        self.assertFalse(notice.active)
+        self.assertIsNone(notice)
+        self.assertIn("unsupported source", reason)
+        fetch.assert_not_called()
 
     @patch("research.verify")
     def test_direct_source_duplicate_never_spends_a_local_check(self, verify):
@@ -266,7 +265,7 @@ class ResearchTests(unittest.TestCase):
 
     @patch("research.monitor.fetch")
     def test_honda_article_documents_restoration_but_is_historical(self, fetch):
-        url = research.REFERENCE_ARTICLES["Honda"]
+        url = "https://www.repairerdrivennews.com/2026/10/30/cox-automotive-vinsolutions-honda-investigate-suspicious-cyber-activity/"
         fetch.return_value = (url, b"""
           <meta property="og:title" content="Cox and Honda investigate suspicious cyber activity">
           <meta property="article:published_time" content="2026-10-30T16:53:47+00:00">
@@ -280,13 +279,9 @@ class ResearchTests(unittest.TestCase):
         rules.parse(["User-agent: *", "Allow: /"])
         today = date(2026, 11, 23)
         notice, reason = research.verify(None, {"url": url}, {url}, {}, today, {"www.repairerdrivennews.com": rules})
-        self.assertFalse(reason)
-        self.assertEqual((notice.published, notice.reported_restored), ("2026-10-30", "2026-10-28"))
-        self.assertFalse(notice.incident_date)
-        self.assertFalse(notice.active)
-        state = {"seen": {}}
-        self.assertEqual(monitor.changes([notice], state, today, daily=True), [])
-        self.assertEqual(state["reported_incidents"][notice.key]["reported_restored"], "2026-10-28")
+        self.assertIsNone(notice)
+        self.assertIn("unsupported source", reason)
+        fetch.assert_not_called()
 
     def test_direct_collector_keeps_priority_and_missing_research_falls_back(self):
         original = monitor.Notice("Nissan", "Service alert", "CONSULT outage", "Official wording",
