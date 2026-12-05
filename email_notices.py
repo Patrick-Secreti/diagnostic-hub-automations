@@ -7,6 +7,7 @@ enter the public delivery history. Unknown messages require private review.
 import json
 import re
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 BRANDS = [
     (r"hyundai|genesis", "Hyundai / Genesis", "TechInfo", "https://www.hyundaitechinfo.com/"),
@@ -93,7 +94,10 @@ def classify(entry, *, witech_fallback=False):
     if entry["source"] == "wiTECH":
         description = description.replace("NASTF", "wiTECH status email")
     try:
-        published = datetime.fromisoformat(entry["date"].replace("Z", "+00:00")).date().isoformat()
+        stamp = datetime.fromisoformat(entry["date"].replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            raise ValueError("email timestamp requires timezone")
+        published = stamp.astimezone(ZoneInfo("America/New_York")).date().isoformat()
     except (ValueError, TypeError, KeyError, AttributeError):
         return None
     # Stable public-safe incident identifier. Do not persist Gmail message IDs.
