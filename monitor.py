@@ -1333,8 +1333,12 @@ def main():
         if not any(p.oem == n.oem and p.service == n.service and p.status == n.status for p, _ in pending):
             if not any(p.oem == n.oem and p.identifier == "nissan:consult-suspension" for p, _ in pending):
                 pending.append((n, label))
-    # Recent restorations are posted once, not repeated every morning.
-    pending = [(n, change) for n, change in pending if change != "Recently resolved"]
+    # Unchanged incidents and maintenance reminders appear only in the Monday digest.
+    # New, changed and resolved alerts retain their normal immediate delivery.
+    reminder_labels = {"Ongoing", "Last confirmed ongoing", "Recurring schedule", "Last reported — not live verified"}
+    weekly_reminders = today.weekday() == 0 and state.get("last_report") != today.isoformat()
+    pending = [(n, change) for n, change in pending
+               if change != "Recently resolved" and (change not in reminder_labels or weekly_reminders)]
     messages = report(today, pending, quiet=not args.alerts_only)
     if args.dry_run:
         print(json.dumps(messages, ensure_ascii=False, indent=2))
