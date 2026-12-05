@@ -854,7 +854,11 @@ def changes(notices, state, today, *, daily=False, operational=()):
         previous = seen.get(key)
         old = archive.get(key, {})
         matching_story = known_stories.get(story) if not previous else None
-        if matching_story and notice.evidence != "Officially Confirmed":
+        if matching_story and notice.evidence != "Officially Confirmed" and not (
+            notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}
+            and notice.resolved and within_week(notice.resolved, today)
+            and matching_story.get("first_seen", "") < matching_story.get("published", "")
+        ):
             seen[key] = notice.revision
             continue
         discovered = old.get("first_seen", "") if previous else today.isoformat()
