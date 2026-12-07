@@ -120,6 +120,30 @@
       "question_id": "1578388192929906921",
       "poll_id": "1578388193709920340",
       "answer_id": "1578576832146448488"
+    },
+    {
+      "date": "2026-12-07",
+      "number": 6,
+      "category": [
+        "A6",
+        "Electrical/Electronic Systems"
+      ],
+      "question": {
+        "topic": "Loaded ground voltage drop",
+        "stem": "A 2017 pickup with a conventional 12 V starting system has an intermittent slow-crank complaint. The battery has passed a conductance test and measures 12.6 V key off. During a no-start event, the technician measures 10.2 V at the starter B+ terminal while cranking, starter current is 185 A, and the voltage drop from the starter housing to the battery negative post is 0.9 V during cranking. The engine cranks normally when a heavy jumper lead is added from the starter case to the battery negative post. Technician A says the starter ground path should be tested under load for excessive resistance. Technician B says the starter motor can be condemned because B+ voltage at the starter remained above 10 V during cranking. Which technician is correct?",
+        "options": [
+          "A only",
+          "B only",
+          "Both A and B",
+          "Neither A nor B"
+        ],
+        "answer": "A",
+        "explanation": "A is correct. The 0.9 V drop measured from the starter housing to the battery negative post while the starter is loaded is excessive for the ground side, and the jumper lead improving crank speed confirms a high-resistance ground path. That is a confirmed fault direction, not just a hypothesis.\n\nB is incorrect because B+ at the starter being 10.2 V does not rule out a ground-side voltage drop. The starter is receiving power, but the current return path is poor. Condemning the starter from that measurement alone is not justified.\n\nWhy the other choices are less appropriate:\n- Both A and B: B is not supported by the evidence.\n- Neither A nor B: A is directly supported by the loaded voltage-drop measurement and the jumper-lead result."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1579475213786021912",
+      "poll_id": "1579475214905905154"
     }
   ]
 }
