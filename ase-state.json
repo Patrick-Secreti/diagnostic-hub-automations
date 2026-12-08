@@ -145,6 +145,30 @@
       "question_id": "1579475213786021912",
       "poll_id": "1579475214905905154",
       "answer_id": "1579663944476524596"
+    },
+    {
+      "date": "2026-12-08",
+      "number": 7,
+      "category": [
+        "A8",
+        "Engine Performance"
+      ],
+      "question": {
+        "topic": "Fuel trim operating conditions",
+        "stem": "A gasoline engine uses MAF-based fueling and closed-loop control. Both banks show +22% combined fuel correction at hot idle and +3% at 2500 rpm no load. Which hypothesis best fits this pattern, without yet proving the fault?",
+        "options": [
+          "Unmetered intake air downstream of the MAF",
+          "A proportional MAF underreporting error at both operating points",
+          "A constant proportional injector flow reduction",
+          "Excessive fuel pressure throughout the operating range"
+        ],
+        "answer": "A",
+        "explanation": "A fixed vacuum leak is a larger fraction of total airflow at idle. Proportional MAF or injector errors would tend to persist across the two points under the stated assumptions. Excessive fuel pressure tends to cause negative corrections. Confirm the leak with further testing."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1579837634304286741",
+      "poll_id": "1579837635491266663"
     }
   ]
 }
