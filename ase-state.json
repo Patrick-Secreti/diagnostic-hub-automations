@@ -170,6 +170,30 @@
       "question_id": "1579837634304286741",
       "poll_id": "1579837635491266663",
       "answer_id": "1580026266071867433"
+    },
+    {
+      "date": "2026-12-09",
+      "number": 8,
+      "category": [
+        "L1",
+        "Advanced Engine Performance"
+      ],
+      "question": {
+        "topic": "Catalyst oxygen storage",
+        "stem": "A hypothetical gasoline engine is at operating temperature with closed-loop fueling and no exhaust leaks. During a specified rich-to-lean transition, a verified upstream sensor changes immediately while the verified downstream sensor changes after a delay. What physical property of the catalyst primarily accounts for this delay under the stated conditions?",
+        "options": [
+          "Fuel injector electrical inductance",
+          "Oxygen storage capacity",
+          "Crankshaft speed variation",
+          "Intake manifold volume"
+        ],
+        "answer": "B",
+        "explanation": "The catalyst releases or stores oxygen during mixture transitions, delaying the downstream response. Injector inductance, crankshaft variation and intake volume do not explain the downstream-only delay once the upstream change has occurred."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1580200211752681491",
+      "poll_id": "1580200213207846944"
     }
   ]
 }
