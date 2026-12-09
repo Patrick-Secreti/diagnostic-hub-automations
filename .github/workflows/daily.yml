@@ -38,7 +38,12 @@ jobs:
       - run: pip install -r requirements.txt playwright==1.56.0
       - name: Install Chromium for public portal fallback
         continue-on-error: true
-        run: python -m playwright install --with-deps chromium
+        timeout-minutes: 2
+        run: |
+          if ! timeout --signal=TERM --kill-after=5s 75s python -m playwright install --with-deps chromium; then
+            echo '::warning::Chromium setup failed or timed out; continuing HTTP and OEM email checks.'
+            exit 1
+          fi
       - run: python -m unittest discover -s tests
       - name: Research with OpenAI for the requested preview
         if: inputs.ai_research
@@ -141,7 +146,12 @@ jobs:
       - run: pip install -r requirements.txt playwright==1.56.0
       - name: Install Chromium for public portal fallback
         continue-on-error: true
-        run: python -m playwright install --with-deps chromium
+        timeout-minutes: 2
+        run: |
+          if ! timeout --signal=TERM --kill-after=5s 75s python -m playwright install --with-deps chromium; then
+            echo '::warning::Chromium setup failed or timed out; continuing HTTP and OEM email checks.'
+            exit 1
+          fi
       - run: python -m unittest discover -s tests
       - name: Prepare delivery history
         run: |
