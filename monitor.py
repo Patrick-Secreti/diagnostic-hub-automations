@@ -1339,13 +1339,18 @@ def main():
     weekly_reminders = today.weekday() == 0 and state.get("last_report") != today.isoformat()
     pending = [(n, change) for n, change in pending
                if change != "Recently resolved" and (change not in reminder_labels or weekly_reminders)]
-    messages = report(today, pending, quiet=not args.alerts_only)
+    messages = report(today, pending, quiet=False)
     if args.dry_run:
-        print(json.dumps(messages, ensure_ascii=False, indent=2))
+        print(json.dumps(messages or ([QUIET_MESSAGE] if not args.alerts_only else []), ensure_ascii=False, indent=2))
         return
     if not messages:
+        if not args.alerts_only:
+            state["last_report"] = today.isoformat()
         save_state(args.state, state)
-        LOG.info("No new or changed critical alerts")
+        LOG.info(QUIET_MESSAGE)
+        if os.environ.get("GITHUB_ENV"):
+            with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                env.write("OEM_NO_UPDATES=true\n")
         return
     state["delivery"] = {
         "date": today.isoformat(), "messages": messages, "next": 0, "items": len(pending),
