@@ -25,7 +25,7 @@ The digest runs **Monday through Friday at 7:00 AM Eastern**, with daylight savi
 | Volkswagen, Audi | The [Volkswagen](https://vw-us.erwin-store.com/) and [Audi](https://audi-us.erwin-store.com/) erWin roots redirected to readable public home pages. Newsletter and diagnostics pages are tracked for public announcements. Live health remains unverified. |
 | Mitsubishi | The [public home screen](https://mitsubishitechinfo.com/epacarb/home.jsp) and [programming tools page](https://mitsubishitechinfo.com/epacarb/specialtools.jsp) were reachable from the framed [official portal](https://www.mitsubishitechinfo.com/). Member service data require authentication, and live health remains unverified. |
 
-Report scope follows the original notice. A reachability failure does not establish service health or generate an alert. When no new information qualifies, the daily digest sends one message: “No new OEM service alerts or technical updates identified today.”
+Report scope follows the original notice. A reachability failure does not establish service health or generate an alert. When no new information qualifies, the monitor records the no-update outcome in the workflow and Automation Logs channel without posting to the OEM channel.
 
 ## Public community reports
 
