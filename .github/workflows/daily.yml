@@ -109,6 +109,8 @@ jobs:
           posted = os.getenv("DISCORD_POST_CONFIRMED") == "true"
           if posted:
               delivery = "POSTED" if status == "SUCCESS" else "PARTIALLY POSTED · RUN INCOMPLETE"
+          elif status == "SUCCESS" and os.getenv("OEM_NO_UPDATES") == "true":
+              delivery = "NOT POSTED · NO NEW OEM UPDATES"
           else:
               delivery = "NOT POSTED" if status == "SUCCESS" else "DELIVERY NOT CONFIRMED · RUN " + status
           color = 0x2EA043 if status == "SUCCESS" else 0xDA3633
@@ -278,6 +280,8 @@ jobs:
           posted = os.getenv("DISCORD_POST_CONFIRMED") == "true"
           if posted:
               delivery = "POSTED" if status == "SUCCESS" else "PARTIALLY POSTED · RUN INCOMPLETE"
+          elif status == "SUCCESS" and os.getenv("OEM_NO_UPDATES") == "true":
+              delivery = "NOT POSTED · NO NEW OEM UPDATES"
           else:
               delivery = "NOT POSTED" if status == "SUCCESS" else "DELIVERY NOT CONFIRMED · RUN " + status
           color = 0x2EA043 if status == "SUCCESS" else 0xDA3633
