@@ -195,6 +195,30 @@
       "question_id": "1580200211752681491",
       "poll_id": "1580200213207846944",
       "answer_id": "1580388683742449758"
+    },
+    {
+      "date": "2026-12-10",
+      "number": 9,
+      "category": [
+        "L3",
+        "Light Duty Hybrid/Electric Vehicle Specialist"
+      ],
+      "question": {
+        "topic": "Precharge circuit operation",
+        "stem": "In a hypothetical EV, a precharge resistor connects the traction battery to an initially discharged inverter DC-link capacitor before the main contactor closes. What is the resistor's primary function?",
+        "options": [
+          "Limit initial capacitor charging current",
+          "Increase steady-state traction motor torque",
+          "Balance individual battery cell voltages",
+          "Provide galvanic isolation between battery and inverter"
+        ],
+        "answer": "A",
+        "explanation": "The series resistor limits capacitor inrush during precharge. It does not increase torque, balance individual cells or provide galvanic isolation because it is a conductive connection."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1580562517761986642",
+      "poll_id": "1580562519141908584"
     }
   ]
 }
