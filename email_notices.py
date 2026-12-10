@@ -59,6 +59,7 @@ def classify(entry, *, witech_fallback=False):
     if not match:
         return None
     _, oem, service, url = match
+    body = re.split(r"Please note, you are receiving|\[Unsubscribe\]", body, maxsplit=1, flags=re.I)[0]
     text = subject + " " + body
     purchase = bool(re.search(r"purchas|payment|credit card|subscription sales|HDS sales", text, re.I))
     partial = bool(re.search(r"excluding|except for|partially restored|mostly operational", text, re.I))
@@ -67,7 +68,45 @@ def classify(entry, *, witech_fallback=False):
     disruption = bool(re.search(r"outage|down\b|offline|issues?|unavailable|suspend|disruption|incident|degraded|investigating|identified", subject, re.I))
     if not (restored or maintenance or disruption):
         return None
-    if oem == "Nissan" and restored and partial and re.search(r"\bQX30\b", text, re.I):
+    # A manufacturer identifies the portal, not the affected function.
+    service = "Service scope not confirmed"
+    if entry["source"] == "wiTECH":
+        service = "wiTECH"
+    elif oem == "Toyota" and re.search(r"\bista\b", text, re.I):
+        service = "ISTA"
+    elif oem == "Hyundai / Genesis" and re.search(r"\bkey\b", text, re.I) and re.search(r"\bpin\b", text, re.I):
+        service = "Key / PIN code system"
+    elif purchase:
+        service = {"Toyota": "TIS / subscription purchasing", "Honda": "HDS / subscription purchasing"}.get(oem, "Subscription purchasing")
+    elif oem == "Nissan" and re.search(r"consult", text, re.I):
+        service = "CONSULT-III Plus"
+    else:
+        for token in ("FDRS", "Motorcraft", "SPS2", "Techline Connect", "ISTA", "XENTRY", "ODIS", "KDS", "SSM4", "SSM5", "MDARS", "VIDA", "TOPIx", "PCSS", "Techstream", "TIS", "HDS", "TechInfo"):
+            if re.search(r"\b" + re.escape(token) + r"\b", subject, re.I):
+                service = token
+                break
+    if oem == "Toyota" and service == "ISTA" and re.search(r"reprogram", text, re.I) and re.search(r"\bsupra\b", text, re.I) and maintenance and not restored:
+        service = "Supra ISTA reprogramming"
+        title = "Supra reprogramming unavailable"
+        description = "NASTF relayed Toyota's report that Supra ISTA reprogramming is unavailable during server maintenance."
+        years = re.search(r"\b(20\d{2})\s*[-–—]\s*(20\d{2})\b", text)
+        if years:
+            description += f" Affected model years: {years[1]}–{years[2]}."
+        if re.search(r"should remain operational for other diagnostic activities", text, re.I):
+            description += " Other ISTA diagnostic functions are expected to remain available."
+        eta = re.search(r"expected to be completed[^.]{0,150}?\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})\b", text, re.I)
+        if eta and 1 <= int(eta[2]) <= 31:
+            description += f" Expected restoration: {eta[1].title()} {int(eta[2])}."
+        category, status = "Scheduled maintenance", "scheduled"
+    elif oem == "Hyundai / Genesis" and service == "Key / PIN code system" and disruption and not restored:
+        title = "Key / PIN code system outage"
+        description = "NASTF reported that Hyundai's key and PIN code system is unavailable."
+        if re.search(r"working on a resolution", text, re.I):
+            description += " Hyundai is working to restore access."
+        if not re.search(r"\b(?:ETA|estimated|expected|by|until)\b", body, re.I):
+            description += " No restoration ETA was provided."
+        category, status = "Service alert", "reported"
+    elif oem == "Nissan" and restored and partial and re.search(r"\bQX30\b", text, re.I):
         title = "CONSULT services partially restored"
         description = "NASTF relayed Nissan's report that CONSULT III was mostly operational, excluding QX30."
         category, status = "Known issue", "partial restoration"
@@ -83,6 +122,7 @@ def classify(entry, *, witech_fallback=False):
         title = "Scheduled maintenance"
         description = "NASTF reported scheduled maintenance; service availability may be affected."
         if oem == "Hyundai / Genesis" and re.search(r"every Tuesday", text, re.I) and re.search(r"8\s*PM.{0,25}10\s*PM\s*PT", text, re.I):
+            service = "TechInfo"
             description = "NASTF reported recurring Tuesday maintenance from 8–10 PM Pacific (11 PM–1 AM Eastern). TechInfo usability may be intermittent."
         category, status = "Scheduled maintenance", "scheduled"
     else:
@@ -91,6 +131,8 @@ def classify(entry, *, witech_fallback=False):
         category, status = "Service alert", "reported"
         if oem == "Honda" and re.search(r"HDS sales have been temporarily suspended", text, re.I):
             description = "NASTF relayed Honda's report that HDS sales were temporarily suspended."
+    if service == "Service scope not confirmed":
+        description += " Specific affected functionality was not confirmed."
     if entry["source"] == "wiTECH":
         description = description.replace("NASTF", "wiTECH status email")
     try:
@@ -101,7 +143,7 @@ def classify(entry, *, witech_fallback=False):
     except (ValueError, TypeError, KeyError, AttributeError):
         return None
     # Stable public-safe incident identifier. Do not persist Gmail message IDs.
-    scope = "purchase" if purchase else "maintenance" if maintenance else "service"
+    scope = "purchase" if purchase else service.lower().replace(" ", "-")
     return dict(oem=oem, service=service, url=url, title=title, description=description,
                 category=category, status=status, published=published,
                 resolved=published if status == "resolved" else "",
