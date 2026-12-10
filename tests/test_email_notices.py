@@ -49,3 +49,25 @@ class EmailNoticeTests(unittest.TestCase):
             path.write_text(json.dumps(data))
             with self.assertRaises(ValueError):
                 email_notices.read_export(path,now)
+
+    def test_toyota_supra_scope(self):
+        result = email_notices.classify(entry("Toyota Ista Server Maintenance",
+            "Reprogramming activities on model year 2020-2026 Toyota Supra are unavailable. "
+            "Toyota ISTA should remain operational for other diagnostic activities. "
+            "The server maintenance is expected to be completed to support normal operation on Monday, December 14."))
+        self.assertEqual(result["service"], "Supra ISTA reprogramming")
+        for fact in ("2020–2026", "December 14", "other", "diagnostic"):
+            self.assertIn(fact.lower(), result["description"].lower())
+        self.assertNotIn("purchasing", result["service"])
+
+    def test_hyundai_key_pin_scope(self):
+        result = email_notices.classify(entry("Hyundai Key and PIN code System Outage",
+            "The Hyundai IT team is actively working on a resolution. "
+            "Please note, you are receiving this message because you selected Toyota as an interest."))
+        self.assertEqual(result["service"], "Key / PIN code system")
+        self.assertIn("No restoration ETA", result["description"])
+        self.assertEqual(result["status"], "reported")
+
+    def test_unknown_service_does_not_invent_scope(self):
+        result = email_notices.classify(entry("Toyota Server Outage"))
+        self.assertEqual(result["service"], "Service scope not confirmed")
