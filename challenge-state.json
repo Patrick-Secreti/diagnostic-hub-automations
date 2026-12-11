@@ -51,7 +51,8 @@
         "takeaway": "Use loaded voltage-drop testing on both sides of the circuit before condemning a part. An open or corroded splice can mimic a bad relay, bad motor, or PCM fault. Wiggle testing under command is often the fastest way to turn an intermittent into a repeatable diagnosis."
       },
       "case_id": "1579543501971005461",
-      "hint_id": "1580267849426141227"
+      "hint_id": "1580267849426141227",
+      "resolution_id": "1581083209146433538"
     }
   ]
 }
