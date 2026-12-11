@@ -220,6 +220,30 @@
       "question_id": "1580562517761986642",
       "poll_id": "1580562519141908584",
       "answer_id": "1580751053996167189"
+    },
+    {
+      "date": "2026-12-11",
+      "number": 10,
+      "category": [
+        "L4",
+        "Advanced Driver Assistance Systems Specialist"
+      ],
+      "question": {
+        "topic": "Thrust angle before ADAS camera calibration",
+        "stem": "A hypothetical front-facing lane camera system requires these calibration prerequisites: vehicle on a level rack, tire pressures equal, fuel between 1/4 and 3/4 tank, ride-height difference left-to-right under 5 mm, and rear-axle thrust angle within ±0.2°. After a front suspension repair, the technician verifies the following measured data with the vehicle straight ahead and steering wheel centered:\n- Tire pressures: LF 35 psi, RF 35 psi, LR 35 psi, RR 35 psi\n- Ride height: LF/RF difference 1 mm, LR/RR difference 2 mm\n- Steering angle sensor: 0.1°\n- Four-wheel alignment: front toe within spec, rear toe within spec, but thrust angle is +0.6° right\n- Static camera calibration aborts immediately with a message: \"Target geometry out of range\"\nWhat is the BEST next diagnostic step?",
+        "options": [
+          "Correct the rear wheel alignment to reduce thrust angle to within ±0.2°, then repeat the camera calibration.",
+          "Replace the front camera module because the calibration aborted before a valid target was recognized.",
+          "Perform a steering angle sensor calibration first, because the 0.1° reading proves the steering sensor is the limiting fault.",
+          "Check the windshield for optical distortion only after the alignment is corrected, because glass condition is the most likely cause of the abort."
+        ],
+        "answer": "A",
+        "explanation": "A is correct because the measured data shows the vehicle does not meet the stated calibration prerequisite for thrust angle: +0.6° is outside the required ±0.2° range. That means the alignment geometry itself can prevent a valid camera calibration, so the next step is to correct the rear wheel alignment and then rerun calibration.\n\nB is less appropriate because the calibration abort is already explained by a prerequisite failure; there is no evidence the camera module itself is defective.\n\nC is less appropriate because the steering angle sensor reading is already essentially centered and within a trivial offset. More importantly, the stated problem is rear-thrust geometry, not a sensor zeroing issue.\n\nD is less appropriate because windshield condition could affect camera calibration in some systems, but the facts already identify a specific out-of-range chassis geometry condition that must be corrected first. That is the confirmed fault condition here, not an unproven hypothesis."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1580924798396145758",
+      "poll_id": "1580924807485198377"
     }
   ]
 }
