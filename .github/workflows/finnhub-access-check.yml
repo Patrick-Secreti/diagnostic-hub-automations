@@ -1,0 +1,35 @@
+name: Finnhub Access Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check calendar endpoint access (no posting)
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime, os, json, urllib.request, urllib.parse, urllib.error
+          key = os.environ.get("FINNHUB_API_KEY")
+          if not key:
+              raise SystemExit("Finnhub secret not configured")
+          start = datetime.date.today()
+          end = start + datetime.timedelta(days=7)
+          for endpoint, field in [("economic","economicCalendar"),("earnings","earningsCalendar")]:
+              url = "https://finnhub.io/api/v1/calendar/" + endpoint + "?" + urllib.parse.urlencode({"from":start.isoformat(),"to":end.isoformat()})
+              req = urllib.request.Request(url, headers={"X-Finnhub-Token":key,"Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      data = json.load(response)
+                      rows = data.get(field)
+                      count = len(rows) if isinstance(rows,list) else None
+                      print(f"{endpoint}: HTTP {response.status}; expected_array={isinstance(rows,list)}; rows={count}")
+              except urllib.error.HTTPError as exc:
+                  print(f"{endpoint}: HTTP {exc.code}; access not confirmed")
+              except Exception as exc:
+                  print(f"{endpoint}: request failed ({type(exc).__name__})")
+          PY
