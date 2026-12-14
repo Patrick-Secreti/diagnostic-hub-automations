@@ -245,6 +245,30 @@
       "question_id": "1580924798396145758",
       "poll_id": "1580924807485198377",
       "answer_id": "1581113694681702432"
+    },
+    {
+      "date": "2026-12-14",
+      "number": 11,
+      "category": [
+        "A6",
+        "Electrical/Electronic Systems"
+      ],
+      "question": {
+        "topic": "Loaded circuit resistance",
+        "stem": "A 12 V lamp circuit draws 4 A. With the lamp operating, voltage drop across its supply wire is 2.0 V and across its ground wire is 0.1 V. What is the effective resistance of the supply wire at this operating point?",
+        "options": [
+          "0.025 Ω",
+          "0.50 Ω",
+          "2.0 Ω",
+          "3.0 Ω"
+        ],
+        "answer": "B",
+        "explanation": "R = V/I = 2.0/4 = 0.50 Ω. 0.025 Ω is the ground wire resistance; 2.0 is the supply voltage drop, not resistance; 3.0 Ω would correspond to 12 V at 4 A."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1582012068880457739",
+      "poll_id": "1582012076287725611"
     }
   ]
 }
