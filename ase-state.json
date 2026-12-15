@@ -270,6 +270,30 @@
       "question_id": "1582012068880457739",
       "poll_id": "1582012076287725611",
       "answer_id": "1582200819221004442"
+    },
+    {
+      "date": "2026-12-15",
+      "number": 12,
+      "category": [
+        "A8",
+        "Engine Performance"
+      ],
+      "question": {
+        "topic": "Restricted fuel filter under load",
+        "stem": "A hypothetical 3.6L gasoline engine with an in-tank electric fuel pump uses a returnless system with an in-line filter installed between the tank outlet and the rail. Specified pressure at the rail with the key on, engine running, and the vacuum hose disconnected from the regulator is 58 to 62 psi. The engine starts, idles normally, but falls flat on acceleration above 2,500 rpm. At hot idle, a mechanical gauge tee'd into the rail shows 59 psi and the scan tool fuel rail pressure PID agrees within 1 psi. During a snap-throttle test in Park, the gauge at the rail drops to 31 psi and the engine misfires under load. At the same moment, pressure measured at the pump outlet before the filter stays at 60 psi. Fuel trim goes to +24% and the fuel pump command remains at 78%. Which fault is BEST supported by these test results?",
+        "options": [
+          "The in-line fuel filter between the pump outlet and the rail is restricted under high flow demand.",
+          "The in-tank fuel pump is unable to develop sufficient pressure under all operating conditions.",
+          "The fuel rail pressure sensor is reading low and causing the PCM to command excessive fuel delivery.",
+          "One or more injectors are leaking enough fuel at idle to cause a loss of pressure during acceleration."
+        ],
+        "answer": "A",
+        "explanation": "The key clue is that pressure is normal at idle and at the pump outlet before the filter, but rail pressure collapses only when fuel demand increases. That localizes the restriction to the component between those two test points: the in-line filter. The scan PID matching the mechanical gauge also makes a sensor error unlikely. A weak pump is not supported because pump outlet pressure remains at 60 psi during the event. Leaking injectors would tend to cause a richer mixture and unstable idle rather than a pressure drop only under higher flow demand."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1582374408067219670",
+      "poll_id": "1582374410252456089"
     }
   ]
 }
