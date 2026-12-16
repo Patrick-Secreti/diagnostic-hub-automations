@@ -295,6 +295,30 @@
       "question_id": "1582374408067219670",
       "poll_id": "1582374410252456089",
       "answer_id": "1582563021815943220"
+    },
+    {
+      "date": "2026-12-16",
+      "number": 13,
+      "category": [
+        "L1",
+        "Advanced Engine Performance"
+      ],
+      "question": {
+        "topic": "Relative contribution evidence",
+        "stem": "A gasoline engine has a steady cylinder 3 misfire. A verified compression test shows 70 psi on cylinder 3 and 180 psi on each other cylinder. With cylinder 3 at compression TDC and both valves commanded closed, a leak-down test produces substantial airflow at the tailpipe. Which leakage path is indicated?",
+        "options": [
+          "Intake valve sealing surface",
+          "Piston ring sealing surface",
+          "Cylinder-to-coolant passage",
+          "Exhaust valve sealing surface"
+        ],
+        "answer": "D",
+        "explanation": "Air escaping through the tailpipe indicates leakage into the exhaust path, consistent with exhaust valve sealing loss. Intake valve leakage exits the intake, ring leakage enters the crankcase, and a coolant passage leak enters the cooling system."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1582736812986597560",
+      "poll_id": "1582736815209717971"
     }
   ]
 }
