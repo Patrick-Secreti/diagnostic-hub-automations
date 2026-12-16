@@ -68,7 +68,8 @@
         "resolution": "Repaired the EVAP purge control wire by removing the damaged section and splicing in a sealed repair using the same gauge wire, then rewrapped and restrained the harness to prevent repeat flexing. Cleared codes, verified purge function with scan tool command, and repeated the original failing voltage-drop test at the solenoid connector with a normal result.",
         "takeaway": "A DTC on a low-side controlled solenoid circuit does not prove the solenoid is bad. Load testing both ends of the circuit, then repeating the test under harness flex, isolated the real fault: a hidden high-resistance break in the control wire."
       },
-      "case_id": "1582080202744402024"
+      "case_id": "1582080202744402024",
+      "hint_id": "1582804606470328381"
     }
   ]
 }
