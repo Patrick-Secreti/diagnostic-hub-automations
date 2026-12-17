@@ -320,6 +320,30 @@
       "question_id": "1582736812986597560",
       "poll_id": "1582736815209717971",
       "answer_id": "1582925361396580596"
+    },
+    {
+      "date": "2026-12-17",
+      "number": 14,
+      "category": [
+        "L3",
+        "Light Duty Hybrid/Electric Vehicle Specialist"
+      ],
+      "question": {
+        "topic": "Battery cell voltage under load",
+        "stem": "A hypothetical series-connected traction battery has identical cells at the same temperature and state of charge. At rest all cell voltages match; under a verified identical discharge current, one cell shows a substantially larger immediate voltage drop than the others. Sense wiring is verified and polarization effects are excluded for this comparison. Which property is indicated?",
+        "options": [
+          "Lower cell internal resistance",
+          "Higher cell internal resistance",
+          "Higher pack current through only that cell",
+          "Higher resting open-circuit voltage"
+        ],
+        "answer": "B",
+        "explanation": "The immediate voltage drop at the same current is proportional to effective internal resistance. Series cells carry the same current; lower resistance would give a smaller drop, and resting voltage was equal."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1583099248726122577",
+      "poll_id": "1583099250789584927"
     }
   ]
 }
