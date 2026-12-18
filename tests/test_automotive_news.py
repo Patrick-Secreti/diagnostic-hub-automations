@@ -95,3 +95,31 @@ class NewsTests(unittest.TestCase):
         today = date(2026,12,2)
         for title in ("Honda website down", "FDRS scheduled maintenance", "SPS2 services have been restored"):
             self.assertEqual(news.rejection(self.item(title=title,published="2026-12-02"),today),"outage channel only")
+
+    def test_expanded_source_queries_and_restrictions(self):
+        all_hosts = {host for query in news.GROUPS for host in news.search_domains(query)}
+        for host in ("newsroom.mahle.com", "energy.gov", "ntsb.gov", "dol.gov", "ase.com", "autel.com", "snapon.com"):
+            self.assertIn(host, all_hosts)
+        self.assertTrue(news.article_lead("https://newsroom.mahle.com/press/en/press-releases/battery-tester"))
+        self.assertFalse(news.allowed("https://newsroom.mahle.com/press/en/media-images/"))
+        self.assertFalse(news.allowed("https://www.repairerdrivennews.com/news/article"))
+        self.assertFalse(news.allowed("https://picoauto.com/library/product-news/article"))
+        self.assertEqual(news.search_domains("(site:ase.com OR site:techinfo.toyota.com) -site:support.nastf.org"), ["ase.com"])
+
+    def test_expanded_technical_topics(self):
+        today = date(2026, 12, 17)
+        for title in (
+            "New automotive oscilloscope with waveform analysis",
+            "DoIP and CAN FD tool coverage expanded",
+            "New insulation resistance tester for hybrid technicians",
+            "Electric vehicle technician training program announced",
+            "Traction battery testing course now available",
+            "New automotive technician apprenticeship program",
+            "MAHLE introduces new A/C service equipment",
+        ):
+            self.assertTrue(news.eligible(self.item(title=title, published="2026-12-16", summary=""), today), title)
+        self.assertFalse(news.eligible(self.item(title="Electric vehicle sales rise", published="2026-12-16", summary=""), today))
+        self.assertFalse(news.eligible(self.item(title="Battery production plant to expand", published="2026-12-16", summary="battery testing"), today))
+        self.assertFalse(news.eligible(self.item(title="New insulation tester", published="2026-11-20", summary=""), today))
+        self.assertEqual(news.select([self.item(title="EV battery testing", published="2026-12-16", summary="")],
+                                     {news.canonical(self.item()["url"]): "2026-12-16"}, today), [])
