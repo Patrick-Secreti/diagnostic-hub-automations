@@ -73,9 +73,14 @@ def generate_once(category,history,feedback=""):
         "L3": "hybrid/EV system operation, isolation concepts, contactors, thermal management, charging and safe low-voltage diagnosis",
         "L4": "ADAS sensor operation, calibration prerequisites, alignment geometry, environmental limitations and diagnostic verification",
     }
+    # Rotate lengths independently of the five-category cycle: 6 short, 3 medium, 1 advanced per ten.
+    length_plan = [(20,50),(50,80),(20,50),(20,50),(80,150),(20,50),(50,80),(20,50),(50,80),(20,50)]
+    low, high = length_plan[(len(history) % 10 + len(history)//10) % len(length_plan)]
     prompt=("Write ONE original ASE-style practice question for experienced independent automotive technicians. "
         "Not copied from an actual exam, study guide or question bank. Category: "+category[0]+" "+category[1]+". "
         "Format for this question: "+style+". Category scope: "+targets[category[0]]+". "
+        f"Target {low}-{high} words in the complete question stem, including Technician A/B statements and the question itself, excluding answer choices. Never exceed {high} words. "
+        "Match the concise style of public ASE sample questions without copying them. Test technical reasoning, not reading endurance. Include only facts necessary to distinguish the answer; omit redundant normal readings, background, and repeated qualifications. Use short direct sentences and compact A/B statements. Do not add filler to reach the target minimum. Preserve any essential specifications or assumptions. "
         "Use realistic electrical measurements, scan data, symptoms or a concrete technical scenario. "
         "Prefer diagnostic reasoning over trivia. Specify operating conditions, circuit topology or OEM assumptions whenever necessary. "
         "Use four technically plausible distinct choices of comparable length and specificity. For next-test questions, use competing legitimate diagnostic tests, not three premature replacements. "
@@ -90,12 +95,14 @@ def generate_once(category,history,feedback=""):
         "Avoid repeating the concepts or wording in this history: "+json.dumps(recent)+
         '. Return JSON only with keys stem, topic, options (four strings in A-D order), answer (A/B/C/D), explanation.' + (' Previous attempt was rejected; avoid this flaw: '+feedback if feedback else ''))
     q=validate(api(prompt))
+    if len(q["stem"].split()) > high:
+        raise ValueError(f"Invalid stem: exceeds {high}-word limit; remove nonessential details")
     if any(fingerprint(q["stem"])==fingerprint(r["question"]["stem"]) for r in history):
         raise ValueError("Duplicate question")
     # Separate blind review: reviewer sees options but not the proposed answer.
     review=api("Independently solve and critically review this original automotive practice question. "
         "Check for ambiguous assumptions, electrical/diagnostic errors, unsafe procedures, multiple defensible answers, "
-        "and realistic measurements. Solve each alternative independently; reject if a different test is equally defensible. "
+        "and realistic measurements. Reject unnecessary scenario details, redundant readings or wordy phrasing that do not contribute to solving the question. Do not reject essential diagnostic facts. Solve each alternative independently; reject if a different test is equally defensible. "
         "Check numerical consistency, circuit topology, reference points, DTC definitions and physical causality; reject unsupported OEM-specific details. "
         "Reject obviously weak distractors, contradictory choices, giveaway wording, and explanations that could only be justified by unstated facts. "
         "If there is not exactly one technically defensible answer reject it. "
