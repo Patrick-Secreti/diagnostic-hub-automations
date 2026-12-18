@@ -69,7 +69,8 @@
         "takeaway": "A DTC on a low-side controlled solenoid circuit does not prove the solenoid is bad. Load testing both ends of the circuit, then repeating the test under harness flex, isolated the real fault: a hidden high-resistance break in the control wire."
       },
       "case_id": "1582080202744402024",
-      "hint_id": "1582804606470328381"
+      "hint_id": "1582804606470328381",
+      "resolution_id": "1583620012906909797"
     }
   ]
 }
