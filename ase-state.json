@@ -345,6 +345,30 @@
       "question_id": "1583099248726122577",
       "poll_id": "1583099250789584927",
       "answer_id": "1583287837946810479"
+    },
+    {
+      "date": "2026-12-18",
+      "number": 15,
+      "category": [
+        "L4",
+        "Advanced Driver Assistance Systems Specialist"
+      ],
+      "question": {
+        "topic": "Thrust angle prerequisite for front camera calibration",
+        "stem": "A hypothetical lane-keeping camera system requires a level calibration rack, tire pressures within 1 psi side-to-side on the same axle, and rear thrust angle within ±0.2°. After a front suspension repair, the technician confirms the following with the vehicle centered and steering wheel locked straight ahead: LF 36 psi, RF 36 psi, LR 35 psi, RR 35 psi; ride-height cross-difference is 2 mm; steering angle sensor reads 0.0°; front toe is within specification; rear toe is within specification; and the rear thrust angle is +0.5° right. A static camera calibration is attempted and aborts with \"vehicle geometry out of range.\" Technician A says the rear thrust angle must be corrected before repeating the calibration. Technician B says the calibration can be repeated now because rear toe is within specification and the steering angle sensor is centered. Which technician is correct?",
+        "options": [
+          "Technician A only",
+          "Technician B only",
+          "Both Technicians A and B",
+          "Neither Technician A nor Technician B"
+        ],
+        "answer": "A",
+        "explanation": "Technician A is correct. The system specification explicitly requires rear thrust angle within ±0.2° for calibration, and the measured +0.5° right is outside that prerequisite. That makes the geometric condition for calibration invalid, so the thrust angle must be corrected before repeating the procedure. Technician B is not correct because rear toe being within specification does not override the stated thrust-angle requirement, and a centered steering angle sensor does not prove the vehicle is aligned to the thrust line. The abort message also supports a geometry prerequisite issue rather than a camera hardware fault. Option B is wrong because it ignores the out-of-range thrust angle. Option C is wrong because only one statement is supported. Option D is wrong because Technician A is supported directly by the given specifications."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1583461573484347523",
+      "poll_id": "1583461579603836959"
     }
   ]
 }
