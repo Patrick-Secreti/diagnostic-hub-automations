@@ -85,7 +85,20 @@ def classify(entry, *, witech_fallback=False):
             if re.search(r"\b" + re.escape(token) + r"\b", subject, re.I):
                 service = token
                 break
-    if oem == "Toyota" and service == "ISTA" and re.search(r"reprogram", text, re.I) and re.search(r"\bsupra\b", text, re.I) and maintenance and not restored:
+    if oem == "Honda" and re.search(r"Honda Download Manager|\bHDM\b", text, re.I) and disruption and not restored:
+        service = "Honda Download Manager / subscriptions"
+        title = "Honda i-HDS download service disruption"
+        description = "NASTF reported a disruption affecting Honda Download Manager."
+        if re.search(r"cannot download or install", text, re.I):
+            description += " New i-HDS downloads and installations are unavailable."
+        if re.search(r"previously installed.{0,150}continue to work normally", text, re.I):
+            description += " Existing i-HDS diagnostic and programming installations remain operational."
+        if purchase and re.search(r"suspend", text, re.I):
+            description += " Subscription sales are temporarily suspended."
+            if re.search(r"\bVSP\b", text, re.I) and re.search(r"key code", text, re.I):
+                description += " This includes i-HDS, VSP and key-code subscriptions."
+        category, status = "Service alert", "reported"
+    elif oem == "Toyota" and service == "ISTA" and re.search(r"reprogram", text, re.I) and re.search(r"\bsupra\b", text, re.I) and maintenance and not restored:
         service = "Supra ISTA reprogramming"
         title = "Supra reprogramming unavailable"
         description = "NASTF relayed Toyota's report that Supra ISTA reprogramming is unavailable during server maintenance."
@@ -143,7 +156,7 @@ def classify(entry, *, witech_fallback=False):
     except (ValueError, TypeError, KeyError, AttributeError):
         return None
     # Stable public-safe incident identifier. Do not persist Gmail message IDs.
-    scope = "purchase" if purchase else service.lower().replace(" ", "-")
+    scope = "purchase" if purchase else ("honda-download-manager" if service == "Honda Download Manager / subscriptions" else service.lower().replace(" ", "-"))
     return dict(oem=oem, service=service, url=url, title=title, description=description,
                 category=category, status=status, published=published,
                 resolved=published if status == "resolved" else "",
