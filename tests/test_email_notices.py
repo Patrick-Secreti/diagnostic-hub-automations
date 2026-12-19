@@ -1,10 +1,10 @@
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 import email_notices
-from monitor import Notice, section_for, notice_field
+from monitor import Notice, changes, section_for, notice_field
 
 def entry(subject, body="", source="NASTF", date="2026-12-02T15:00:00Z"):
     return {"id":"PRIVATE_GMAIL_ID", "subject":subject, "body":body, "source":source, "date":date}
@@ -71,3 +71,45 @@ class EmailNoticeTests(unittest.TestCase):
     def test_unknown_service_does_not_invent_scope(self):
         result = email_notices.classify(entry("Toyota Server Outage"))
         self.assertEqual(result["service"], "Service scope not confirmed")
+
+
+    def test_honda_download_manager_incident(self):
+        result = email_notices.classify(entry("Honda i-HDS Issue",
+            "Honda Download Manager (HDM) is unavailable. Users cannot download or install i-HDS software. "
+            "Previously installed i-HDS diagnostic and reprogramming applications will continue to work normally. "
+            "Honda suspended i-HDS, VSP and Key Code subscription sales.",
+            date="2026-12-19T01:27:00Z"))
+        self.assertEqual(result["published"], "2026-12-18")
+        self.assertEqual(result["service"], "Honda Download Manager / subscriptions")
+        self.assertEqual(result["category"], "Service alert")
+        self.assertIn("Existing i-HDS", result["description"])
+        self.assertIn("VSP and key-code", result["description"])
+        self.assertIn(":purchase:2026-12-18:", result["identifier"])
+
+    def test_reopened_dated_email_is_new_after_restoration(self):
+        state = {"seen": {}}
+        old = Notice(**email_notices.classify(entry("Honda Website Purchasing Down",
+            "HDS sales have been temporarily suspended.", date="2026-11-25T15:00:00Z")))
+        restored = Notice(**email_notices.classify(entry("Honda TechInfo Back Online",
+            "Subscriptions can be purchased.", date="2026-12-04T15:00:00Z")))
+        new = Notice(**email_notices.classify(entry("Honda Website Purchasing Down",
+            "HDS sales have been temporarily suspended.", date="2026-12-18T15:00:00Z")))
+        self.assertEqual(len(changes([old], state, date(2026, 11, 25))), 1)
+        self.assertEqual(len(changes([restored], state, date(2026, 12, 4))), 1)
+        self.assertEqual(changes([new], state, date(2026, 12, 18))[0][1], "New")
+        self.assertEqual(changes([new], state, date(2026, 12, 19)), [])
+
+    def test_recover_previously_suppressed_email_once(self):
+        new = Notice(**email_notices.classify(entry("Honda Website Purchasing Down",
+            "HDS sales have been temporarily suspended.", date="2026-12-18T15:00:00Z")))
+        state = {"seen": {new.key: new.revision}, "archive": {
+            new.key: {"first_seen": "", "material": new.material_revision}
+        }}
+        self.assertEqual(changes([new], state, date(2026, 12, 19))[0][1], "New")
+        self.assertEqual(changes([new], state, date(2026, 12, 19)), [])
+
+    def test_old_suppressed_email_not_backfilled(self):
+        old = Notice(**email_notices.classify(entry("Honda Website Purchasing Down",
+            "HDS sales have been temporarily suspended.", date="2026-11-25T15:00:00Z")))
+        state = {"seen": {old.key: old.revision}}
+        self.assertEqual(changes([old], state, date(2026, 12, 19)), [])
