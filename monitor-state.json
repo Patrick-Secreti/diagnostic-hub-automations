@@ -886,14 +886,14 @@
     },
     "c08b9a9fd2501fe6ec11acef3cf8e21eb1b6fb7c4859d82bdb7ca09a8745b4ae": {
       "evidence": "NASTF Email Notice",
-      "first_seen": "",
-      "material": "2f40473363193131c60501c2beb9db5f0371deb7ddf92cf24d3a7f7f66208ece",
+      "first_seen": "2026-12-19",
+      "material": "f0574d448a0e2351fccaf797463bb5b3f8b9657ea06bce9de528520908a86868",
       "oem": "Honda",
       "published": "2026-12-18",
-      "service": "HDS / subscription purchasing",
+      "service": "Honda Download Manager / subscriptions",
       "status": "reported",
-      "story": "0daf3906600458d24a20682be8031909a6f24b0d161b8b4f62cf0129478d1bef",
-      "title": "Subscription purchasing issue",
+      "story": "c3bd91c1bb17e4bfd2845a4a9015e900ae4497655e16e6e50de4db5729a58350",
+      "title": "Honda i-HDS download service disruption",
       "updated": "",
       "url": "https://techinfo.honda.com/"
     },
@@ -970,7 +970,7 @@
       "published": "2026-12-10",
       "service": "Supra ISTA reprogramming",
       "status": "scheduled",
-      "story": "59c4a74657ac0853caf9b240a479f4f8135c1373503d529193e896cde4b3ba05",
+      "story": "13b927686ad6098f431b7d8d3372c55bbc61e2f40cfbb94a61f89f1f150cd17e",
       "title": "Supra reprogramming unavailable",
       "updated": "",
       "url": "https://techinfo.toyota.com/"
@@ -1217,7 +1217,7 @@
       "published": "2026-12-10",
       "service": "Key / PIN code system",
       "status": "reported",
-      "story": "3ec831b9f0ac29cd731b7da24cce4d6abad940467a43da3d3aac40f68e388a4c",
+      "story": "0823aaedbe941721f0a4d8dfb1cd61c9d0c7f80e94d00227d8058c1ff092230f",
       "title": "Key / PIN code system outage",
       "updated": "",
       "url": "https://www.hyundaitechinfo.com/"
@@ -1294,7 +1294,7 @@
         "active": false,
         "category": "Service alert",
         "critical": true,
-        "description": "NASTF reported a problem purchasing subscriptions.",
+        "description": "NASTF reported a disruption affecting Honda Download Manager. New i-HDS downloads and installations are unavailable. Existing i-HDS diagnostic and programming installations remain operational. Subscription sales are temporarily suspended. This includes i-HDS, VSP and key-code subscriptions.",
         "discovered": "",
         "episode": 0,
         "evidence": "NASTF Email Notice",
@@ -1307,9 +1307,9 @@
         "reported_restored": "",
         "resolution_observed": false,
         "resolved": "",
-        "service": "HDS / subscription purchasing",
+        "service": "Honda Download Manager / subscriptions",
         "status": "reported",
-        "title": "Subscription purchasing issue",
+        "title": "Honda i-HDS download service disruption",
         "updated": "",
         "url": "https://techinfo.honda.com/"
       },
@@ -1642,7 +1642,7 @@
     "bb0fabc1fda4fd3afa18c3a6763c570a37cfeb8871496f82d0aa4100e7f6cc3f": "a8ed62cf6da627e813427fe6acb6cf872859f78e1a1749189fc44b8f0ec563de",
     "bc7c33bb305a8ce09379f8e9f68ab9ecd5911be1a4d619c0c66da83c4efe6281": "3c94874fedeadd8aa56dec76d59c4ed79344626bb1bfeafce558e8bcd47a0fd6",
     "c018da40cafdf56814d4431caffa2012f422d081f42e8ee323491e868650a854": "91b459bf9568efb8027d7069b1655e0bc20511cc4478da720ca9d7869fd380c8",
-    "c08b9a9fd2501fe6ec11acef3cf8e21eb1b6fb7c4859d82bdb7ca09a8745b4ae": "e718699386c1557567d92e43113e6911826ef35ff6e41040aef04188b82327df",
+    "c08b9a9fd2501fe6ec11acef3cf8e21eb1b6fb7c4859d82bdb7ca09a8745b4ae": "6909611024454e824590a2db9bda9f9901041dd893662ed28321d36bd6ae6b34",
     "c0cdcc740e4adb55d7b4a340bc705ce087ef6b82dad2dbea3cf14725687e00b7": "0aaae4a366bc4e74e7ce510524e4abec8065cd10b32ba76e192f251dcc9190c6",
     "c4c1a4d36677087a35d776ec68686daa13c3c26cb6c19efef080f9079ef93b33": "7f24174e1d94c1aeee4dff9d56540b66bddc760f0807c4f39ff2647bc4aca83c",
     "c842979ebdc96b85250a2ee65aed19376bcc8c70e6ee8f65904118592de626bd": "c7f492dda7f13ce0c081abf61bf4a51047749ed3f3af324d811eff781607d977",
@@ -1677,7 +1677,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:22+00:00",
+      "last_retrieved": "2026-12-19T21:30:44+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -1685,7 +1685,7 @@
     },
     "https://audi-us.erwin-store.com/erwin/showCheckRequirements.do": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:40+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -1693,7 +1693,7 @@
     },
     "https://audi-us.erwin-store.com/erwin/showNewsletter.do": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:39+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -1703,7 +1703,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:20+00:00",
+      "last_retrieved": "2026-12-19T21:30:41+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "BMW",
@@ -1711,7 +1711,7 @@
     },
     "https://diag.net/api/v1/messages?o=atom&to=23": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:24+00:00",
+      "last_retrieved": "2026-12-19T21:30:45+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Cross-OEM",
@@ -1719,7 +1719,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/incidents.json": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:13+00:00",
+      "last_retrieved": "2026-12-19T21:30:35+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1727,7 +1727,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/incidents/unresolved.json": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:23+00:00",
+      "last_retrieved": "2026-12-19T21:30:45+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1735,7 +1735,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/scheduled-maintenances.json": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:14+00:00",
+      "last_retrieved": "2026-12-19T21:30:36+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1743,7 +1743,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/scheduled-maintenances/upcoming.json": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:14+00:00",
+      "last_retrieved": "2026-12-19T21:30:36+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1751,45 +1751,39 @@
     },
     "https://fcawitech.statuspage.io/api/v2/summary.json": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:13+00:00",
+      "last_retrieved": "2026-12-19T21:30:35+00:00",
       "last_status": "Operational",
-      "last_verified": "2026-12-19T21:16:13+00:00",
+      "last_verified": "2026-12-19T21:30:35+00:00",
       "oem": "Chrysler / Stellantis",
       "type": "statuspage"
     },
     "https://forum.forscan.org/app.php/feed": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:24+00:00",
+      "last_retrieved": "2026-12-19T21:30:45+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Ford",
       "type": "community"
     },
     "https://forums.ross-tech.com/index.php?forums/-/index.rss": {
-      "errors": [
-        "ValueError"
-      ],
-      "last_retrieved": "2026-12-19T21:16:22+00:00",
+      "errors": [],
+      "last_retrieved": "2026-12-19T21:30:44+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen / Audi",
       "type": "community"
     },
     "https://gm-techlink.com/": {
-      "errors": [
-        "insufficient public HTML content (73 visible characters)"
-      ],
-      "last_retrieved": "2026-12-19T21:16:13+00:00",
+      "errors": [],
+      "last_retrieved": "2026-12-19T21:30:36+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "GM",
       "type": "html"
     },
     "https://gm-techlink.com/?feed=rss2": {
-      "errors": [
-        "invalid public RSS feed"
-      ],
-      "last_retrieved": "2026-12-19T21:16:20+00:00",
+      "errors": [],
+      "last_retrieved": "2026-12-19T21:30:42+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "GM",
@@ -1797,7 +1791,7 @@
     },
     "https://kb.fcawitech.com/": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:13+00:00",
+      "last_retrieved": "2026-12-19T21:30:35+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1805,7 +1799,7 @@
     },
     "https://kb.fcawitech.com/category/witech-2-0-public-articles-aftermarket/release-notes/345/": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:23+00:00",
+      "last_retrieved": "2026-12-19T21:30:45+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1813,7 +1807,7 @@
     },
     "https://kb.fcawitech.com/news.php": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:13+00:00",
+      "last_retrieved": "2026-12-19T21:30:35+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1823,7 +1817,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:15+00:00",
+      "last_retrieved": "2026-12-19T21:30:36+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Kia",
@@ -1851,7 +1845,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:27+00:00",
+      "last_retrieved": "2026-12-19T21:30:49+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Porsche",
@@ -1859,9 +1853,10 @@
     },
     "https://support.gitauto.com/hc/en-us/categories/360004845154-Authorized-Service-Center": {
       "errors": [
-        "HTTP 403"
+        "browser HTTP 403",
+        "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T20:46:04+00:00",
+      "last_retrieved": "2026-12-19T21:30:46+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Hyundai / Kia / Genesis",
@@ -1871,7 +1866,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:20+00:00",
+      "last_retrieved": "2026-12-19T21:30:41+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -1881,7 +1876,7 @@
       "errors": [
         "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": "2026-12-19T21:16:23+00:00",
+      "last_retrieved": "2026-12-19T21:30:45+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -1891,7 +1886,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:14+00:00",
+      "last_retrieved": "2026-12-19T21:30:36+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -1901,7 +1896,7 @@
       "errors": [
         "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": "2026-12-19T21:16:14+00:00",
+      "last_retrieved": "2026-12-19T21:30:36+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -1909,7 +1904,7 @@
     },
     "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:23+00:00",
+      "last_retrieved": "2026-12-19T21:30:44+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Honda",
@@ -1919,7 +1914,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:18+00:00",
+      "last_retrieved": "2026-12-19T21:30:39+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Subaru",
@@ -1937,9 +1932,9 @@
     },
     "https://topix.landrover.jlrext.com/topix/systemstatus/index": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:20+00:00",
+      "last_retrieved": "2026-12-19T21:30:41+00:00",
       "last_status": "Reported Issue",
-      "last_verified": "2026-12-19T21:16:20+00:00",
+      "last_verified": "2026-12-19T21:30:41+00:00",
       "oem": "JLR",
       "type": "topix"
     },
@@ -1947,7 +1942,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:22+00:00",
+      "last_retrieved": "2026-12-19T21:30:43+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -1955,7 +1950,7 @@
     },
     "https://vw-us.erwin-store.com/erwin/showCheckRequirements.do": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:39+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -1963,7 +1958,7 @@
     },
     "https://vw-us.erwin-store.com/erwin/showNewsletter.do": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:18+00:00",
+      "last_retrieved": "2026-12-19T21:30:39+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -1983,7 +1978,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:14+00:00",
+      "last_retrieved": "2026-12-19T21:30:36+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Hyundai",
@@ -1993,7 +1988,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:39+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2001,7 +1996,7 @@
     },
     "https://www.mazdaserviceinfo.com/ids-software": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:40+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2011,7 +2006,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:20+00:00",
+      "last_retrieved": "2026-12-19T21:30:40+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2019,7 +2014,7 @@
     },
     "https://www.mazdaserviceinfo.com/pcm-reflashing": {
       "errors": [],
-      "last_retrieved": "2026-12-19T21:16:20+00:00",
+      "last_retrieved": "2026-12-19T21:30:42+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2029,7 +2024,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:18+00:00",
+      "last_retrieved": "2026-12-19T21:30:38+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Ford",
@@ -2039,7 +2034,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:22+00:00",
+      "last_retrieved": "2026-12-19T21:30:44+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Ford",
@@ -2059,7 +2054,7 @@
       "errors": [
         "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:40+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Nissan",
@@ -2077,15 +2072,17 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:41+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mercedes-Benz",
       "type": "html"
     },
     "https://www.techauthority.com/": {
-      "errors": [],
-      "last_retrieved": "2026-12-19T21:16:15+00:00",
+      "errors": [
+        "insufficient public HTML content (0 visible characters)"
+      ],
+      "last_retrieved": "2026-12-19T21:30:35+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -2095,7 +2092,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:22+00:00",
+      "last_retrieved": "2026-12-19T21:30:44+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volvo",
@@ -2105,7 +2102,7 @@
       "errors": [
         "no qualifying notice in public portal HTML"
       ],
-      "last_retrieved": "2026-12-19T21:16:19+00:00",
+      "last_retrieved": "2026-12-19T21:30:40+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volvo",
@@ -2115,7 +2112,7 @@
       "errors": [
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2026-12-19T21:16:29+00:00",
+      "last_retrieved": "2026-12-19T21:30:51+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mercedes-Benz",
