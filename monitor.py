@@ -837,6 +837,11 @@ def changes(notices, state, today, *, daily=False, operational=()):
     # Syndicated or repeated headlines for the same named service share an incident.
     # Prefer official evidence when both copies are available.
     def story_id(notice):
+        # Dated email notices are distinct incident reports, not permanently
+        # interchangeable headlines. The stable, sanitized identifier already
+        # includes source, OEM, scope, publication date and status.
+        if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"} and notice.identifier:
+            return digest(["dated-email", notice.identifier])
         return digest([notice.oem, notice.service.casefold(), re.findall(r"\w+", notice.title.casefold())])
 
     same_story = {}
@@ -853,6 +858,11 @@ def changes(notices, state, today, *, daily=False, operational=()):
             continue
         previous = seen.get(key)
         old = archive.get(key, {})
+        # Older versions could mark a suppressed email seen without ever
+        # recording its discovery. Recover such recent notices exactly once.
+        if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"} and not old.get("first_seen"):
+            previous = None
+            old = {}
         matching_story = known_stories.get(story) if not previous else None
         if matching_story and notice.evidence != "Officially Confirmed" and not (
             notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}
