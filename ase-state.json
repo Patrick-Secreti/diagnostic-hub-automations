@@ -370,6 +370,30 @@
       "question_id": "1583461573484347523",
       "poll_id": "1583461579603836959",
       "answer_id": "1583650214277943449"
+    },
+    {
+      "date": "2026-12-21",
+      "number": 16,
+      "category": [
+        "A6",
+        "Electrical/Electronic Systems"
+      ],
+      "question": {
+        "stem": "Loaded charging circuit. A truck has a 12 V charging system. With headlights and rear defogger on, battery voltage is 13.6 V at 2,000 rpm. Voltage at the alternator B+ stud is 14.2 V. Voltage drop from alternator case to battery negative is 0.62 V under load. Technician A says the alternator output cable has excessive resistance. Technician B says the alternator is overcharging. Which technician is correct?",
+        "topic": "Loaded charging circuit voltage drop",
+        "options": [
+          "Technician A only",
+          "Technician B only",
+          "Both technicians",
+          "Neither technician"
+        ],
+        "answer": "A",
+        "explanation": "The 0.6 V difference between alternator B+ and battery positive indicates excessive resistance in the charging positive path, so Technician A is correct. Technician B is not: 14.2 V at the alternator under load is not, by itself, proof of overcharging. The 0.62 V ground-side drop is also high, but the stated evidence most directly confirms a positive-cable voltage-drop fault rather than an overcharge condition."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1584548700519137352",
+      "poll_id": "1584548702851440682"
     }
   ]
 }
