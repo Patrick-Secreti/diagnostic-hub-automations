@@ -395,6 +395,30 @@
       "question_id": "1584548700519137352",
       "poll_id": "1584548702851440682",
       "answer_id": "1584737502239920249"
+    },
+    {
+      "date": "2026-12-22",
+      "number": 17,
+      "category": [
+        "A8",
+        "Engine Performance"
+      ],
+      "question": {
+        "stem": "Loaded fuel trim diagnosis. Hot idle, closed loop: STFT +24%, LTFT +19%. At 2,500 rpm no load, STFT is +2% and LTFT +4%. Fuel pressure is in spec. Technician A says an unmetered air leak is likely. Technician B says a restricted exhaust is likely. Which technician is correct?",
+        "topic": "Fuel trim operating conditions",
+        "options": [
+          "Technician A only",
+          "Technician B only",
+          "Both technicians",
+          "Neither technician"
+        ],
+        "answer": "A",
+        "explanation": "A is correct. A vacuum leak or other unmetered air entry has the greatest effect at idle and tends to diminish as airflow increases, matching the large idle trims and near-normal trims at 2,500 rpm. B is less appropriate because an exhaust restriction typically becomes more noticeable as engine speed and load rise, not mainly at idle. Both is wrong because the two faults do not fit the pattern equally. Neither is wrong because the data strongly support an intake-side air leak hypothesis."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1584911098698666105",
+      "poll_id": "1584911101047480493"
     }
   ]
 }
