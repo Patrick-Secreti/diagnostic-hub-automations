@@ -179,6 +179,8 @@ def public_notice_details(notice):
     if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}:
         # email_notices emits only fixed templates; never copies the email body.
         return notice.description
+    if notice.identifier.startswith("honda:service-hours:"):
+        return notice.description  # Fixed template with parsed dates and hours only.
     text = notice.title + " " + notice.description
     if notice.evidence == "Community Reported":
         prefix = "A technician reported a service problem; independent confirmation is pending."
@@ -442,12 +444,57 @@ def render_public_portal(source, hosts):
         raise SourceError("public browser rendering failed: " + type(exc).__name__) from exc
 
 
+# Honda publishes recurring access restrictions as several adjacent headings,
+# without using the words "outage" or "maintenance".
+HONDA_HOURS = re.compile(
+    r"\bService\s*Express\s+will\s+only\s+be\s+available\s+daily\s+from\s+"
+    r"(\d{1,2}:\d{2}\s*[AP]M)\s*[-–—]\s*(\d{1,2}:\d{2}\s*[AP]M)"
+    r"\s*\(Eastern Time\)(?:\s+\d{1,2}:\d{2}\s*[AP]M\s*[-–—]\s*"
+    r"\d{1,2}:\d{2}\s*[AP]M\s*\(Pacific Time\))?"
+    r"\s+from\s+([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?"
+    r"\s+(?:until|through|to)\s+([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b",
+    re.I,
+)
+
+
+def honda_service_hours(text, url):
+    match = HONDA_HOURS.search(clean(text))
+    if not match:
+        return None
+    opens, closes, sm, sd, sy, em, ed, ey = match.groups()
+    try:
+        # The official banner contained a misspelling of January.
+        em = re.sub(r"^Januaray$", "January", em, flags=re.I)
+        start = datetime.strptime(f"{sm} {sd} {sy or ey}", "%B %d %Y").date()
+        end = datetime.strptime(f"{em} {ed} {ey}", "%B %d %Y").date()
+        if not sy and start > end:
+            start = start.replace(year=start.year - 1)
+        opening = datetime.strptime(re.sub(r"\s+", "", opens), "%I:%M%p").time()
+        closing = datetime.strptime(re.sub(r"\s+", "", closes), "%I:%M%p").time()
+        if start > end or opening == closing:
+            return None
+    except ValueError:
+        return None
+    # Invert the published available hours to express the actual restricted hours.
+    # The date range describes the recurring daily interruption, not a continuous outage.
+    detail = (f"Daily service interruption: {closing:%H:%M}–{opening:%H:%M} ET, "
+              f"{start.isoformat()} through {end.isoformat()}.")
+    return Notice("Honda", "Scheduled maintenance", "Service Express restricted daily access",
+                  detail, url, status="scheduled", identifier=f"honda:service-hours:{start.isoformat()}",
+                  active=True, service="Service Express",
+                  observed=datetime.now(EASTERN).date().isoformat())
+
+
 def portal_notices(page, source, url):
     if source["bulletin"] == "nissan":
         restoration = nissan_restoration(page, url)
         if restoration:
             return [restoration]
     found = {}
+    if source["bulletin"] == "honda" and urlsplit(url).path.casefold().endswith("/rjaai001_logon_content.htm"):
+        hours = honda_service_hours(page.get_text(" ", strip=True), url)
+        if hours:
+            found[hours.identifier] = hours
     for block, headline, text in bulletin.texts(page):
         result = bulletin.classify(source["bulletin"], headline, text)
         if not result:
@@ -1199,6 +1246,18 @@ SERVICE_FAILURE = re.compile(
 
 def expired_service_window(notice, now):
     """Exclude explicitly ended maintenance, not infer a service recovery."""
+    if notice.identifier.startswith("honda:service-hours:"):
+        match = re.search(r"Daily service interruption: (\d{2}:\d{2})–(\d{2}:\d{2}) ET, "
+                          r"\d{4}-\d{2}-\d{2} through (\d{4}-\d{2}-\d{2})\.", notice.description)
+        if match:
+            try:
+                end = datetime.fromisoformat(f"{match[3]}T{match[2]}").replace(tzinfo=EASTERN)
+                # A restricted period crossing midnight ends the following morning.
+                if match[1] > match[2]:
+                    end += timedelta(days=1)
+                return end <= now
+            except ValueError:
+                return False
     text = notice.title + " " + notice.description
     if not re.search(r"maintenance|system update|scheduled window", text, re.I):
         return False
@@ -1229,7 +1288,7 @@ def server_notice(notice, now=None):
     # An undated troubleshooting library is not evidence of a live outage.
     if "resource_Tools_KnownIssues" in notice.url:
         return False
-    if notice.identifier.startswith(("witech:", "component-status:", "recovery:", "nissan:consult-suspension")):
+    if notice.identifier.startswith(("witech:", "component-status:", "recovery:", "nissan:consult-suspension", "honda:service-hours:")):
         return True
     if notice.evidence in {"NASTF Email Notice", "wiTECH Email Notice"}:
         return notice.category in {"Service alert", "Scheduled maintenance", "Resolved outage", "Known issue"}

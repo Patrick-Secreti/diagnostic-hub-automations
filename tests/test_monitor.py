@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -243,6 +243,39 @@ class MonitorTests(unittest.TestCase):
                                        "https://example.com/")
         self.assertEqual({notice.service for notice in found}, {"i-HDS", "J2534"})
         self.assertIn("Known Issues", {monitor.section_for(notice) for notice in found})
+
+    def test_honda_service_express_recurring_banner(self):
+        config = json.loads(Path(monitor.__file__).with_name("sources.json").read_text())
+        source = next(s for s in config if s["name"] == "Honda / Acura public service notices")
+        self.assertTrue(source["url"].endswith("/pubs/Web/RJAAI001_LOGON_CONTENT.htm"))
+        markup = b"""<main><h1>Attention!</h1>
+        <h4>Service Express will only be available daily from</h4>
+        <h4>6:00 AM - 1:00 AM (Eastern Time)</h4>
+        <h4>3:00 AM - 10:00 PM (Pacific Time)</h4>
+        <h4>from December 22nd until Januaray 3rd, 2027</h4>
+        <h1>Attention!</h1><p>General subscription information.</p></main>"""
+        notices = monitor.portal_notices(monitor.read_html(markup), source, source["url"])
+        notice, = notices
+        self.assertEqual(notice.category, "Scheduled maintenance")
+        self.assertEqual(notice.status, "scheduled")
+        self.assertFalse(notice.published)
+        self.assertFalse(notice.critical)
+        self.assertEqual(notice.description,
+                         "Daily service interruption: 01:00–06:00 ET, 2026-12-22 through 2027-01-03.")
+        today = date(2026, 12, 23)
+        state = {"seen": {}}
+        now = datetime(2026, 12, 23, 7, tzinfo=monitor.EASTERN)
+        self.assertEqual(monitor.server_only(notices, state, now), notices)
+        self.assertIn("01:00", monitor.notice_field(notice, "New", today)["value"])
+        self.assertEqual(len(monitor.changes(notices, state, today, daily=True)), 1)
+        self.assertEqual(monitor.changes(notices, state, today), [])
+        expired = datetime(2027, 1, 3, 6, tzinfo=monitor.EASTERN)
+        self.assertEqual(monitor.server_only(notices, state, expired), [])
+        self.assertFalse(state["incident_history"])
+
+    def test_honda_service_hours_ignores_ordinary_availability_copy(self):
+        self.assertIsNone(monitor.honda_service_hours(
+            "Service Express is available daily. Buy an annual subscription.", "https://example.com"))
 
     def test_diagnostic_network_atom_uses_anonymous_feed_without_post_fetch(self):
         feed = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
