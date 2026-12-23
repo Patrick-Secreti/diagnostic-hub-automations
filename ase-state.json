@@ -420,6 +420,30 @@
       "question_id": "1584911098698666105",
       "poll_id": "1584911101047480493",
       "answer_id": "1585099828894113934"
+    },
+    {
+      "date": "2026-12-23",
+      "number": 18,
+      "category": [
+        "L1",
+        "Advanced Engine Performance"
+      ],
+      "question": {
+        "topic": "Fuel trim operating conditions",
+        "stem": "A 3.5L V6 is warm, in closed loop, with no DTCs. At idle, bank 1 STFT is +23% and LTFT is +18%; bank 2 trims are within +3%. At 2,500 rpm no load, both banks are within ±4%. Technician A says an unmetered air leak on bank 1 is likely. Technician B says a restricted fuel filter is likely. Which technician is correct?",
+        "options": [
+          "A only",
+          "B only",
+          "Both A and B",
+          "Neither A nor B"
+        ],
+        "answer": "A",
+        "explanation": "A is correct. A fuel trim pattern that is worst at idle and largely normal at 2,500 rpm points to extra air entering the engine at idle, such as a bank 1 intake leak, gasket leak, or a leak near that bank’s runner. B is less appropriate because a fuel delivery restriction usually affects both banks more similarly and tends to worsen under higher load, not improve at 2,500 rpm no load. The data do not support B."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1585273621788491868",
+      "poll_id": "1585273633612238849"
     }
   ]
 }
