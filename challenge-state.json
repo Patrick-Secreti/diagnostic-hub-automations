@@ -86,7 +86,8 @@
         "resolution": "Replace the corroded 5V reference splice/terminal in the intake harness branch. Rewrap and seal the repaired section, clear DTCs, and verify stable 5V reference and normal sensor signals at KOEO and after a road test.",
         "takeaway": "When multiple low-input codes share one reference circuit, prove the fault with loaded voltage-drop testing on both sides of the circuit. A normal PCM output does not clear the harness, splice, or terminal from suspicion."
       },
-      "case_id": "1584616703718072452"
+      "case_id": "1584616703718072452",
+      "hint_id": "1585341306262126726"
     }
   ]
 }
