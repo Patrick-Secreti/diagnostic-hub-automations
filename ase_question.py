@@ -41,6 +41,66 @@ def normalize(text):
 def fingerprint(text):
     return hashlib.sha256(normalize(text).encode()).hexdigest()
 
+NOVELTY_WINDOW = 30
+
+def history_context(history):
+    """Compare across ASE categories, including the actual correct answer."""
+    return [
+        {"topic": q["topic"], "stem": q["stem"],
+         "correct_choice": q["options"]["ABCD".index(q["answer"])]}
+        for r in history[-NOVELTY_WINDOW:] for q in [r["question"]]
+    ]
+
+
+def concept_family(q):
+    """Conservative deterministic guard for recurring high-overlap concepts.
+
+    The independent semantic review handles other paraphrases for live items.
+    """
+    topic = normalize(q["topic"])
+    text = normalize(q["stem"])
+    trim_topic = "fuel trim" in topic or "fuel correction" in topic
+    trim_pattern = re.search(
+        r"\b(?:fuel trims?|stft|ltft|fuel correction)\b.{0,80}\b"
+        r"(?:normaliz\w*|drops? to|falls? to|returns? (?:to |near )?|near zero)\b", text)
+    if (trim_topic or trim_pattern) and "idle" in text and (
+            re.search(r"\brpm\b", text) or "no load" in text):
+        return "fuel-trim-idle-versus-speed"
+    if ("camera" in topic or "camera" in text) and (
+            "thrust angle" in text or "thrust line" in text):
+        return "camera-calibration-thrust-geometry"
+    if ("voltage drop" in topic or "voltage drop" in text) and (
+            "load" in text or "cranking" in text or "operating" in text):
+        return "loaded-voltage-drop"
+    return ""
+
+
+def stem_tokens(text):
+    # Ignore substituted numeric values and common question boilerplate.
+    return {w for w in normalize(text).split() if not w.isdigit() and len(w) > 2
+            and w not in {"the", "and", "with", "for", "which", "what", "from", "that",
+                          "this", "technician", "says", "correct" }}
+
+
+def novelty_conflict(q, history):
+    for r in history:
+        if fingerprint(q["stem"]) == fingerprint(r["question"]["stem"]):
+            return "identical stem"
+    topic = normalize(q["topic"])
+    family = concept_family(q)
+    tokens = stem_tokens(q["stem"])
+    for r in reversed(history[-NOVELTY_WINDOW:]):
+        old = r["question"]
+        if topic == normalize(old["topic"]):
+            return "recent topic: " + old["topic"]
+        if family and family == concept_family(old):
+            return "recent diagnostic concept: " + old["topic"]
+        prior = stem_tokens(old["stem"])
+        if len(tokens & prior) >= 8 and len(tokens & prior) / len(tokens | prior) >= 0.70:
+            return "near-identical recent scenario: " + old["topic"]
+    return ""
+
+
 def validate(q):
     if not isinstance(q,dict):
         raise ValueError("Invalid question")
@@ -61,7 +121,7 @@ def validate(q):
     return q
 
 def generate_once(category,history,feedback=""):
-    recent=[{"topic":r["question"]["topic"],"stem":r["question"]["stem"]} for r in history[-60:]]
+    recent=history_context(history)
     formats = ("interpret measured data", "Technician A / Technician B statements",
                "select the next discriminating test", "identify a fault from conclusive test results",
                "interpret system operation")
@@ -92,13 +152,14 @@ def generate_once(category,history,feedback=""):
         "Avoid ambiguous manufacturer-specific claims, unsafe live HV procedures, "
         "and security bypass instructions. Explain why the correct option follows from the evidence and why each alternative is less appropriate. Distinguish a confirmed fault from a hypothesis. "
         "Use a specific topic label such as Loaded ground voltage drop, rather than the broad ASE category. "
-        "Avoid repeating the concepts or wording in this history: "+json.dumps(recent)+
+        "Select a genuinely different diagnostic principle from ALL recent entries, even across ASE categories. Do not reuse the same fault inference, test result pattern, or measurement-to-conclusion reasoning with changed numbers, vehicle, wording, or answer format. Intentionally select a different subsystem or materially different skill; broad category overlap is fine. Recent question history including correct answers: "+json.dumps(recent)+
         '. Return JSON only with keys stem, topic, options (four strings in A-D order), answer (A/B/C/D), explanation.' + (' Previous attempt was rejected; avoid this flaw: '+feedback if feedback else ''))
     q=validate(api(prompt))
     if len(q["stem"].split()) > high:
         raise ValueError(f"Invalid stem: exceeds {high}-word limit; remove nonessential details")
-    if any(fingerprint(q["stem"])==fingerprint(r["question"]["stem"]) for r in history):
-        raise ValueError("Duplicate question")
+    conflict = novelty_conflict(q, history)
+    if conflict:
+        raise ValueError("Duplicate question: " + conflict)
     # Separate blind review: reviewer sees options but not the proposed answer.
     review=api("Independently solve and critically review this original automotive practice question. "
         "Check for ambiguous assumptions, electrical/diagnostic errors, unsafe procedures, multiple defensible answers, "
@@ -112,9 +173,11 @@ def generate_once(category,history,feedback=""):
         reason = str(review.get("reason","No reason supplied"))[:500]
         raise ValueError("Independent answer review failed: "+reason)
     # Review the actual explanation separately, after blind answer agreement.
-    explanation_review=api("Audit this proposed answer explanation against the question and established automotive principles. Reject unsupported causal claims, contradictions, numerical errors, or failure to explain why the other options are inferior. Do not assume unspecified vehicle architecture. Return JSON only with valid (boolean) and reason (string). "+json.dumps(q))
+    explanation_review=api("Audit this proposed answer explanation against the question and established automotive principles. Reject unsupported causal claims, contradictions, numerical errors, or failure to explain why the other options are inferior. Do not assume unspecified vehicle architecture. Independently compare the underlying diagnostic skill, evidence pattern and conclusion against ALL recent questions, regardless of ASE category. Reject paraphrases and changes only to numbers, vehicle, answer order or Technician A/B format. Broad subject overlap is acceptable only if the diagnostic reasoning tested is materially different. For example, positive idle fuel trims that normalize at higher RPM and imply an intake leak are the same concept even for different engines or banks. Return JSON only with valid (boolean), novel (boolean, true only if materially distinct from history), and reason (string). "+json.dumps({"candidate":q,"recent_history":recent}))
     if explanation_review.get("valid") is not True:
         raise ValueError("Independent answer review failed: "+str(explanation_review.get("reason","Explanation rejected"))[:500])
+    if recent and explanation_review.get("novel") is not True:
+        raise ValueError("Duplicate question: independent novelty review rejected: "+str(explanation_review.get("reason","Same underlying concept"))[:500])
     return q
 
 def generate(category,history):
@@ -138,14 +201,17 @@ def generate(category,history):
 # These are not represented as having passed the separate live AI review calls.
 RESERVE = json.loads("{\"A6\":[{\"topic\":\"Loaded circuit resistance\",\"stem\":\"A 12 V lamp circuit draws 4 A. With the lamp operating, voltage drop across its supply wire is 2.0 V and across its ground wire is 0.1 V. What is the effective resistance of the supply wire at this operating point?\",\"options\":[\"0.025 Ω\",\"0.50 Ω\",\"2.0 Ω\",\"3.0 Ω\"],\"answer\":\"B\",\"explanation\":\"R = V/I = 2.0/4 = 0.50 Ω. 0.025 Ω is the ground wire resistance; 2.0 is the supply voltage drop, not resistance; 3.0 Ω would correspond to 12 V at 4 A.\"},{\"topic\":\"CAN termination\",\"stem\":\"An isolated, de-energized CAN bus has exactly two specified 120 Ω terminating resistors in parallel. With all other paths assumed negligible, what resistance should be measured across CAN-H and CAN-L if one terminator is open?\",\"options\":[\"30 Ω\",\"60 Ω\",\"120 Ω\",\"240 Ω\"],\"answer\":\"C\",\"explanation\":\"Only one 120 Ω path remains. Two intact parallel resistors yield 60 Ω; 30 Ω would require more parallel conductance, and 240 Ω represents two resistors in series.\"}],\"A8\":[{\"topic\":\"Fuel trim operating conditions\",\"stem\":\"A gasoline engine uses MAF-based fueling and closed-loop control. Both banks show +22% combined fuel correction at hot idle and +3% at 2500 rpm no load. Which hypothesis best fits this pattern, without yet proving the fault?\",\"options\":[\"Unmetered intake air downstream of the MAF\",\"A proportional MAF underreporting error at both operating points\",\"A constant proportional injector flow reduction\",\"Excessive fuel pressure throughout the operating range\"],\"answer\":\"A\",\"explanation\":\"A fixed vacuum leak is a larger fraction of total airflow at idle. Proportional MAF or injector errors would tend to persist across the two points under the stated assumptions. Excessive fuel pressure tends to cause negative corrections. Confirm the leak with further testing.\"},{\"topic\":\"Injector command versus current\",\"stem\":\"On a conventional saturated port injector circuit, the injector has battery voltage at its supply terminal and the PCM pulls its control terminal near ground for the expected pulse duration. A verified current clamp shows zero current through that injector during the pulse. Which condition is consistent with all observations?\",\"options\":[\"Excessive injector fuel flow\",\"A shorted injector winding with low resistance\",\"An open injector winding\",\"A mechanically stuck injector with an electrically intact winding\"],\"answer\":\"C\",\"explanation\":\"An open winding can have voltage across its terminals without current. Excessive flow and a mechanically stuck injector do not by themselves interrupt winding current; a low-resistance short would tend to increase current while voltage is applied.\"}],\"L1\":[{\"topic\":\"Catalyst oxygen storage\",\"stem\":\"A hypothetical gasoline engine is at operating temperature with closed-loop fueling and no exhaust leaks. During a specified rich-to-lean transition, a verified upstream sensor changes immediately while the verified downstream sensor changes after a delay. What physical property of the catalyst primarily accounts for this delay under the stated conditions?\",\"options\":[\"Fuel injector electrical inductance\",\"Oxygen storage capacity\",\"Crankshaft speed variation\",\"Intake manifold volume\"],\"answer\":\"B\",\"explanation\":\"The catalyst releases or stores oxygen during mixture transitions, delaying the downstream response. Injector inductance, crankshaft variation and intake volume do not explain the downstream-only delay once the upstream change has occurred.\"},{\"topic\":\"Relative contribution evidence\",\"stem\":\"A gasoline engine has a steady cylinder 3 misfire. A verified compression test shows 70 psi on cylinder 3 and 180 psi on each other cylinder. With cylinder 3 at compression TDC and both valves commanded closed, a leak-down test produces substantial airflow at the tailpipe. Which leakage path is indicated?\",\"options\":[\"Intake valve sealing surface\",\"Piston ring sealing surface\",\"Cylinder-to-coolant passage\",\"Exhaust valve sealing surface\"],\"answer\":\"D\",\"explanation\":\"Air escaping through the tailpipe indicates leakage into the exhaust path, consistent with exhaust valve sealing loss. Intake valve leakage exits the intake, ring leakage enters the crankcase, and a coolant passage leak enters the cooling system.\"}],\"L3\":[{\"topic\":\"Precharge circuit operation\",\"stem\":\"In a hypothetical EV, a precharge resistor connects the traction battery to an initially discharged inverter DC-link capacitor before the main contactor closes. What is the resistor's primary function?\",\"options\":[\"Limit initial capacitor charging current\",\"Increase steady-state traction motor torque\",\"Balance individual battery cell voltages\",\"Provide galvanic isolation between battery and inverter\"],\"answer\":\"A\",\"explanation\":\"The series resistor limits capacitor inrush during precharge. It does not increase torque, balance individual cells or provide galvanic isolation because it is a conductive connection.\"},{\"topic\":\"Battery cell voltage under load\",\"stem\":\"A hypothetical series-connected traction battery has identical cells at the same temperature and state of charge. At rest all cell voltages match; under a verified identical discharge current, one cell shows a substantially larger immediate voltage drop than the others. Sense wiring is verified and polarization effects are excluded for this comparison. Which property is indicated?\",\"options\":[\"Lower cell internal resistance\",\"Higher cell internal resistance\",\"Higher pack current through only that cell\",\"Higher resting open-circuit voltage\"],\"answer\":\"B\",\"explanation\":\"The immediate voltage drop at the same current is proportional to effective internal resistance. Series cells carry the same current; lower resistance would give a smaller drop, and resting voltage was equal.\"}],\"L4\":[{\"topic\":\"Radar mounting geometry\",\"stem\":\"A hypothetical forward radar is mounted on a rigid bracket. Its specified yaw alignment is zero relative to the vehicle thrust line. After bracket damage the radar points 2 degrees left, although wheel alignment is within specification. Which physical condition must be corrected before performing the specified calibration?\",\"options\":[\"Rear axle thrust angle despite its verified specification\",\"Radar supply voltage despite no electrical evidence\",\"Radar bracket orientation relative to the thrust line\",\"Camera focal length\"],\"answer\":\"C\",\"explanation\":\"The radar mounting orientation is outside the stated requirement. Wheel alignment is already within specification, and neither supply voltage nor camera optics corrects the physical radar yaw error.\"},{\"topic\":\"Camera calibration prerequisites\",\"stem\":\"A hypothetical forward camera static calibration requires a level vehicle and a target centered on the vehicle thrust line at a specified distance. A technician discovers the target is centered on the body but offset from the measured thrust line. Which action satisfies the stated calibration requirement?\",\"options\":[\"Use the body centerline because the target distance is correct\",\"Adjust the target distance to compensate for lateral offset\",\"Accept the offset if no DTC is present\",\"Reposition the target on the measured thrust line at the specified distance\"],\"answer\":\"D\",\"explanation\":\"The stated procedure requires both thrust-line centering and distance. Body centering may differ, changing distance does not correct lateral offset, and absence of a DTC does not establish correct setup.\"}]}")
 
+# Additional distinct reserve concepts for periods when live review is unavailable.
+for _category, _item in json.loads("{\"A6\":{\"topic\":\"Series resistance and open circuit\",\"stem\":\"Two 6 Ω resistors are connected in series across an ideal 12 V supply. One resistor opens. What current flows through the remaining resistor?\",\"options\":[\"0 A\",\"1 A\",\"2 A\",\"4 A\"],\"answer\":\"A\",\"explanation\":\"An open in a series path stops current through both components. The other values require a complete conductive path; the intact resistor alone cannot complete the circuit.\"},\"A8\":{\"topic\":\"Crankshaft position sensor waveform\",\"stem\":\"A hypothetical engine uses a two-wire variable-reluctance crankshaft sensor. During cranking, its sinusoidal signal frequency doubles while the number of reluctor teeth remains unchanged. What changed?\",\"options\":[\"The reluctor air gap doubled\",\"The crankshaft speed doubled\",\"The sensor winding resistance doubled\",\"The ignition coil current doubled\"],\"answer\":\"B\",\"explanation\":\"Each tooth produces a repeating signal as it passes the sensor. With tooth count fixed, frequency is proportional to crankshaft speed. Air gap and winding resistance may affect amplitude, and coil current does not set this frequency.\"},\"L1\":{\"topic\":\"EGR flow verification\",\"stem\":\"On a hypothetical gasoline engine at constant throttle and speed, a verified MAP sensor shows no manifold pressure change when a commanded EGR valve opens. The valve-position sensor confirms travel. Which test best distinguishes a blocked EGR flow path from a correctly flowing system?\",\"options\":[\"Measure the oxygen sensor heater resistance\",\"Measure ignition coil primary resistance\",\"Measure actual EGR differential pressure or flow using the specified procedure\",\"Measure fuel tank pressure with the purge valve closed\"],\"answer\":\"C\",\"explanation\":\"A flow-sensitive measurement tests whether exhaust gas actually reaches the intake; valve travel alone does not prove flow. The ignition, oxygen sensor heater and fuel tank checks do not directly evaluate EGR flow.\"},\"L3\":{\"topic\":\"Regenerative braking limitation\",\"stem\":\"A hypothetical EV limits regenerative braking when the traction battery reaches its upper state-of-charge limit. The friction brakes operate normally. Why does the controller reduce regeneration?\",\"options\":[\"To eliminate all inverter switching losses\",\"To increase the battery's internal resistance\",\"To prevent the brake pedal from moving\",\"To avoid charging the battery beyond its permitted limit\"],\"answer\":\"D\",\"explanation\":\"Regeneration returns energy to the battery, so the controller limits it when the battery cannot safely accept more charge. The other options do not explain this charge-acceptance constraint.\"},\"L4\":{\"topic\":\"Ultrasonic sensor acoustic interference\",\"stem\":\"A hypothetical ultrasonic parking sensor reports an obstacle on a dry, empty test surface. A nearby ultrasonic source is switched off and the false detection stops repeatedly. Which explanation is best supported?\",\"options\":[\"Acoustic interference at the sensor receiver\",\"A permanently open sensor supply circuit\",\"Incorrect vehicle thrust angle\",\"A mechanical fault in the steering rack\"],\"answer\":\"A\",\"explanation\":\"The repeatable response to the nearby sound source supports acoustic interference with the transmitted or reflected ranging signals. The other conditions would not be expected to follow switching the external sound source on and off.\"}}").items():
+    RESERVE[_category].append(_item)
+
 def reserve_question(category, history):
-    used = {fingerprint(r["question"]["stem"]) for r in history}
     for item in RESERVE.get(category[0], []):
-        if fingerprint(item["stem"]) not in used:
+        if not novelty_conflict(item, history):
             q = validate(dict(item, options=list(item["options"])))
             print("Using unused reserve question for", category[0])
             return q
-    raise ValueError("No unused reserve question for " + category[0])
+    raise ValueError("No unused reserve question with a distinct concept for " + category[0])
 
 def daily_question(category, history):
     try:

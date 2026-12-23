@@ -84,11 +84,13 @@ class ASETests(unittest.TestCase):
 
     def test_reserve_bank_all_categories(self):
         for category in ase.CATEGORIES:
-            first = ase.reserve_question(category, [])
-            second = ase.reserve_question(category, [{"question": first}])
-            self.assertNotEqual(ase.fingerprint(first["stem"]), ase.fingerprint(second["stem"]))
+            history = []
+            for _ in range(len(ase.RESERVE[category[0]])):
+                item = ase.reserve_question(category, history)
+                self.assertFalse(ase.novelty_conflict(item, history))
+                history.append({"question":item})
             with self.assertRaisesRegex(ValueError, "No unused reserve"):
-                ase.reserve_question(category, [{"question": first}, {"question": second}])
+                ase.reserve_question(category, history)
 
     @patch("ase_question.generate", side_effect=ValueError("No question passed technical review"))
     def test_daily_falls_back_without_reusing_questions(self, generate):
@@ -115,3 +117,42 @@ class ASETests(unittest.TestCase):
         r["review_method"] = "Original reserve question"
         self.assertIn("Original reserve question", ase.answer_payload(r)["embeds"][0]["footer"]["text"])
         self.assertNotIn("Independent AI review", ase.answer_payload(r)["embeds"][0]["footer"]["text"])
+
+    def test_rejects_reworded_fuel_trim_concept_across_categories(self):
+        old = dict(self.record()["question"], topic="Fuel trim operating conditions",
+                   stem="At hot idle, STFT and LTFT are positive. At 2500 rpm no load, both normalize. What fault fits?")
+        newer = dict(old, topic="Bank-specific mixture correction",
+                     stem="At warm idle bank 1 fuel trims are high; at 3000 rpm they return near zero. Which cause is most likely?")
+        history = [{"category":ase.CATEGORIES[1], "question":old}]
+        self.assertIn("diagnostic concept", ase.novelty_conflict(newer, history))
+        self.assertIn("recent topic", ase.novelty_conflict(dict(newer, topic=old["topic"]), history))
+        different = dict(newer, topic="Oxygen sensor heater circuit",
+                         stem="A warmed oxygen sensor responds slowly and heater current is zero. Which circuit test is appropriate?")
+        self.assertFalse(ase.novelty_conflict(different, history))
+
+    @patch("ase_question.api")
+    def test_semantic_review_rejects_same_reasoning_despite_different_words(self, api):
+        q = self.record()["question"]
+        old = dict(q, topic="Sensor supply rail fault",
+                   stem="Several transducers lose their common supply. Isolating one branch restores normal operation.")
+        history = [{"question":old, "category":ase.CATEGORIES[0]}]
+        self.assertFalse(ase.novelty_conflict(q, history))
+        api.side_effect = [q, {"valid":True,"answer":"B"},
+                           {"valid":True,"novel":False,"reason":"Same shared reference short isolation"}]
+        with self.assertRaisesRegex(ValueError,"independent novelty review rejected"):
+            ase.generate_once(ase.CATEGORIES[1], history)
+        self.assertIn(old["stem"], api.call_args_list[-1].args[0])
+
+    @patch("ase_question.api")
+    def test_semantic_review_accepts_distinct_concept(self, api):
+        q = self.record()["question"]
+        old = ase.RESERVE["A8"][0]
+        api.side_effect = [q, {"valid":True,"answer":"B"},
+                           {"valid":True,"novel":True,"reason":"Distinct diagnostic task"}]
+        self.assertEqual(ase.generate_once(ase.CATEGORIES[0], [{"question":old}]),q)
+
+    def test_reserve_skips_concept_even_when_stem_differs(self):
+        old = dict(ase.RESERVE["A8"][0], stem="At idle fuel trims are +25%; at 2500 rpm no load they fall to +2%.")
+        reserve = ase.reserve_question(ase.CATEGORIES[1], [{"question":old}])
+        self.assertNotEqual(reserve["topic"], old["topic"])
+        self.assertFalse(ase.novelty_conflict(reserve, [{"question":old}]))
