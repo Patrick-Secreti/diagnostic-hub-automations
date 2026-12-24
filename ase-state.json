@@ -445,6 +445,30 @@
       "question_id": "1585273621788491868",
       "poll_id": "1585273633612238849",
       "answer_id": "1585462139059966014"
+    },
+    {
+      "date": "2026-12-24",
+      "number": 19,
+      "category": [
+        "L3",
+        "Light Duty Hybrid/Electric Vehicle Specialist"
+      ],
+      "question": {
+        "topic": "Regenerative braking limitation",
+        "stem": "A hypothetical EV limits regenerative braking when the traction battery reaches its upper state-of-charge limit. The friction brakes operate normally. Why does the controller reduce regeneration?",
+        "options": [
+          "To eliminate all inverter switching losses",
+          "To increase the battery's internal resistance",
+          "To prevent the brake pedal from moving",
+          "To avoid charging the battery beyond its permitted limit"
+        ],
+        "answer": "D",
+        "explanation": "Regeneration returns energy to the battery, so the controller limits it when the battery cannot safely accept more charge. The other options do not explain this charge-acceptance constraint."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1585635900791201933",
+      "poll_id": "1585635905035571261"
     }
   ]
 }
