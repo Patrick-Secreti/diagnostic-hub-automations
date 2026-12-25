@@ -87,7 +87,8 @@
         "takeaway": "When multiple low-input codes share one reference circuit, prove the fault with loaded voltage-drop testing on both sides of the circuit. A normal PCM output does not clear the harness, splice, or terminal from suspicion."
       },
       "case_id": "1584616703718072452",
-      "hint_id": "1585341306262126726"
+      "hint_id": "1585341306262126726",
+      "resolution_id": "1586156896371351744"
     }
   ]
 }
