@@ -470,6 +470,30 @@
       "question_id": "1585635900791201933",
       "poll_id": "1585635905035571261",
       "answer_id": "1585824586480746550"
+    },
+    {
+      "date": "2026-12-25",
+      "number": 20,
+      "category": [
+        "L4",
+        "Advanced Driver Assistance Systems Specialist"
+      ],
+      "question": {
+        "topic": "Ultrasonic sensor acoustic interference",
+        "stem": "A hypothetical ultrasonic parking sensor reports an obstacle on a dry, empty test surface. A nearby ultrasonic source is switched off and the false detection stops repeatedly. Which explanation is best supported?",
+        "options": [
+          "Acoustic interference at the sensor receiver",
+          "A permanently open sensor supply circuit",
+          "Incorrect vehicle thrust angle",
+          "A mechanical fault in the steering rack"
+        ],
+        "answer": "A",
+        "explanation": "The repeatable response to the nearby sound source supports acoustic interference with the transmitted or reflected ranging signals. The other conditions would not be expected to follow switching the external sound source on and off."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1585998257610563595",
+      "poll_id": "1585998259816632372"
     }
   ]
 }
