@@ -495,6 +495,30 @@
       "question_id": "1585998257610563595",
       "poll_id": "1585998259816632372",
       "answer_id": "1586186904116662444"
+    },
+    {
+      "date": "2026-12-28",
+      "number": 21,
+      "category": [
+        "A6",
+        "Electrical/Electronic Systems"
+      ],
+      "question": {
+        "topic": "CAN termination",
+        "stem": "An isolated, de-energized CAN bus has exactly two specified 120 Ω terminating resistors in parallel. With all other paths assumed negligible, what resistance should be measured across CAN-H and CAN-L if one terminator is open?",
+        "options": [
+          "30 Ω",
+          "60 Ω",
+          "120 Ω",
+          "240 Ω"
+        ],
+        "answer": "C",
+        "explanation": "Only one 120 Ω path remains. Two intact parallel resistors yield 60 Ω; 30 Ω would require more parallel conductance, and 240 Ω represents two resistors in series."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1587085404048203787",
+      "poll_id": "1587085406472769700"
     }
   ]
 }
