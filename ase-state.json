@@ -520,6 +520,30 @@
       "question_id": "1587085404048203787",
       "poll_id": "1587085406472769700",
       "answer_id": "1587274161007497371"
+    },
+    {
+      "date": "2026-12-29",
+      "number": 22,
+      "category": [
+        "A8",
+        "Engine Performance"
+      ],
+      "question": {
+        "stem": "A warm 2.0L engine idles rough in closed loop. MAP is 28 kPa at idle, MAF is 1.8 g/s, TPS is 18% closed, and baro key on is 101 kPa. Technician A says the throttle position signal is implausible. Technician B says the MAP sensor is implausible. Which is correct?",
+        "topic": "Sensor plausibility at idle",
+        "options": [
+          "Technician A only",
+          "Technician B only",
+          "Both technicians",
+          "Neither technician"
+        ],
+        "answer": "A",
+        "explanation": "A is correct. At a closed throttle, 18% TPS is not plausible and can falsely affect fuel and idle control. A MAP of 28 kPa at a rough warm idle can still be believable, so it does not prove a MAP fault by itself. B is less appropriate because the MAP reading is not clearly inconsistent with the operating condition."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1587447848369389589",
+      "poll_id": "1587447850424340493"
     }
   ]
 }
