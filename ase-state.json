@@ -545,6 +545,30 @@
       "question_id": "1587447848369389589",
       "poll_id": "1587447850424340493",
       "answer_id": "1587636460146659494"
+    },
+    {
+      "date": "2026-12-30",
+      "number": 23,
+      "category": [
+        "L1",
+        "Advanced Engine Performance"
+      ],
+      "question": {
+        "topic": "EGR flow monitor interpretation",
+        "stem": "A 2.5L gasoline engine is warm, in closed loop, and idling smoothly at 750 rpm. A scan tool commanded EGR test is run at 2,000 rpm steady-state. EGR command steps from 0% to 35%. Mass air flow drops from 7.1 g/s to 5.0 g/s, manifold pressure rises 4 kPa, and short-term fuel trim remains within \u0010%. The differential pressure EGR sensor output rises from 0.4 V to 2.1 V and returns to baseline when command returns to 0%. Technician A says the EGR passages are flowing and the feedback circuit is responding. Technician B says the test proves the valve is leaking at idle. Which technician is correct?",
+        "options": [
+          "Technician A only",
+          "Technician B only",
+          "Both technicians",
+          "Neither technician"
+        ],
+        "answer": "A",
+        "explanation": "A is correct because the commanded EGR event produces the expected MAF drop, MAP rise, and differential-pressure sensor response, which supports actual EGR flow and a working feedback circuit. B is not correct because the stated data do not show an idle leak; the engine idles smoothly and the evidence comes from a commanded flow test, not an idle quality fault."
+      },
+      "split_poll": true,
+      "review_method": "Independent AI review",
+      "question_id": "1587810163195252809",
+      "poll_id": "1587810166726725734"
     }
   ]
 }
