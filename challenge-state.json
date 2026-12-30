@@ -104,7 +104,8 @@
         "resolution": "Repair:\n- Repaired the fractured ECT signal conductor with a soldered splice and heat-shrink protection.\n- Re-secured the harness to remove tension at the failure point and restored the loom wrap.\n- Cleared DTCs and repeated the failing test.\nVerification:\n- Key-on, engine-off ECT now tracks ambient at 20 C.\n- Flex test at the repaired section no longer changes scan data.\n- After a full warm-up and several key cycles, no DTCs returned.",
         "takeaway": "A high-input sensor DTC does not prove the sensor failed. On thermistor circuits, always compare the PCM-side pull-up, the sensor-side signal, and the ground/reference paths under load. Flex testing and a temporary bypass can quickly separate an internal sensor fault from an open conductor hidden inside the harness."
       },
-      "case_id": "1587153340284805332"
+      "case_id": "1587153340284805332",
+      "hint_id": "1587878015822602332"
     }
   ]
 }
