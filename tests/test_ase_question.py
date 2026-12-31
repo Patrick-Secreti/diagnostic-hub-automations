@@ -172,3 +172,41 @@ class ASETests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No unused reserve"):
             ase.reserve_question(category, history)
 
+
+    def test_refilled_reserve_banks_are_short_and_distinct(self):
+        for code, added in ase.ADDITIONAL_RESERVES.items():
+            self.assertGreaterEqual(len(added), 6)
+            category = next(c for c in ase.CATEGORIES if c[0] == code)
+            history = [{"question": q} for q in ase.RESERVE[code] if q not in added]
+            for expected in added:
+                self.assertEqual(ase.reserve_question(category, history), expected)
+                self.assertLessEqual(len(expected["stem"].split()), 50)
+                self.assertEqual(ase.validate(expected), expected)
+                history.append({"question": expected})
+            self.assertEqual(ase.eligible_reserve_counts(history)[code], 0)
+            with self.assertRaisesRegex(ValueError, "No unused reserve"):
+                ase.reserve_question(category, history)
+
+    def test_reserve_answer_order_not_a_repeating_cycle(self):
+        for items in [ase.L3_ADDITIONAL_RESERVE, *ase.ADDITIONAL_RESERVES.values()]:
+            keys = [q["answer"] for q in items]
+            self.assertNotEqual(keys, ["ABCD"[i % 4] for i in range(len(keys))])
+            self.assertFalse(all((ord(b)-ord(a)) % 4 == 1 for a, b in zip(keys, keys[1:])))
+        self.assertEqual(sorted(q["answer"] for q in ase.L3_ADDITIONAL_RESERVE), list("AAAABBBBCCCCDDDD"))
+
+    def test_l4_reserve_survives_legacy_exhaustion(self):
+        category = ase.CATEGORIES[4]
+        radar, camera, ultrasonic = ase.RESERVE["L4"][:3]
+        reworded = dict(camera, topic="Camera thrust angle prerequisite",
+                         stem="Camera learning is refused with rear thrust angle outside the stated specification.")
+        history = [{"question": q} for q in (radar, reworded, ultrasonic)]
+        self.assertEqual(ase.eligible_reserve_counts(history)["L4"], len(ase.ADDITIONAL_RESERVES["L4"]))
+        with patch("ase_question.generate", side_effect=ValueError("No approved question")):
+            q, method = ase.daily_question(category, history)
+        self.assertIn(q, ase.ADDITIONAL_RESERVES["L4"])
+        self.assertEqual(method, "Original reserve question")
+
+    def test_rejects_repeated_commanded_egr_flow_concept(self):
+        old = dict(ase.RESERVE["L1"][2], topic="EGR flow monitor interpretation",
+                   stem="An active test commands the EGR valve to open and the MAP response indicates flow.")
+        self.assertIn("diagnostic concept", ase.novelty_conflict(ase.RESERVE["L1"][2], [{"question": old}]))

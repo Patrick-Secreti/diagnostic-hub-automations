@@ -72,6 +72,8 @@ def concept_family(q):
     if ("voltage drop" in topic or "voltage drop" in text) and (
             "load" in text or "cranking" in text or "operating" in text):
         return "loaded-voltage-drop"
+    if "egr flow" in topic and ("command" in text or "commanded" in text):
+        return "egr-commanded-flow-verification"
     return ""
 
 
@@ -206,201 +208,544 @@ for _category, _item in json.loads("{\"A6\":{\"topic\":\"Series resistance and o
     RESERVE[_category].append(_item)
 
 # Additional original L3 reserve items; keep stems within the short-question limit.
-L3_ADDITIONAL_RESERVE = [
-    {
-        "topic": "High-voltage interlock monitoring",
-        "stem": "An EV reports an open high-voltage interlock loop before READY is requested. In this design, the low-voltage loop monitors the seating of HV connectors and service covers. Why does the controller inhibit contactor closure?",
-        "options": [
-            "A monitored connector or cover may not be secured",
-            "The DC-link voltage may be rising too slowly",
-            "A main contactor may have excessive contact resistance",
-            "The battery current sensor may be offset"
-        ],
-        "answer": "A",
-        "explanation": "An open interlock indicates loss of continuity in the connector/cover monitoring loop, which may reflect an unsecured component or a loop circuit fault. It does not establish a precharge, contact resistance, or current sensor fault."
-    },
-    {
-        "topic": "Isolation monitor interpretation",
-        "stem": "An EV uses a floating traction battery circuit. Its isolation monitor reports resistance from the high-voltage circuit to chassis below specification. What does this result indicate?",
-        "options": [
-            "An unintended short between both HV rails",
-            "An unintended conductive path may exist to chassis",
-            "Excessive series resistance in a traction cable",
-            "A mismatch between commanded and actual pack current"
-        ],
-        "answer": "B",
-        "explanation": "Reduced isolation resistance suggests an unwanted conductive path to chassis. It does not establish an HV rail-to-rail short, cable series resistance, or current control discrepancy."
-    },
-    {
-        "topic": "AC charge pilot current limit",
-        "stem": "An EV connected to an AC charging station receives a control pilot indicating 16 A is available. The onboard charger can accept 32 A and other limits are inactive. What is the maximum AC current the vehicle should draw?",
-        "options": [
-            "8 A",
-            "12 A",
-            "16 A",
-            "32 A"
-        ],
-        "answer": "C",
-        "explanation": "The vehicle must respect the advertised 16 A supply limit, even though its charger can accept 32 A. The lower ratings are not required by the stated limits, and 32 A exceeds the advertised availability."
-    },
-    {
-        "topic": "DC fast charging architecture",
-        "stem": "An EV uses an onboard AC charger and a separate DC fast-charge path. AC charging fails but DC fast charging works normally. Which component converts external AC to battery-compatible DC during AC charging?",
-        "options": [
-            "Traction motor inverter",
-            "Low-voltage DC/DC converter",
-            "Battery isolation monitor",
-            "Onboard AC charger"
-        ],
-        "answer": "D",
-        "explanation": "The onboard AC charger converts incoming AC to DC. DC fast charging supplies DC through the separate charging path without that conversion. The traction inverter, low-voltage converter, and isolation monitor perform other functions."
-    },
-    {
-        "topic": "Motor rotor position feedback",
-        "stem": "An EV uses a permanent-magnet synchronous traction motor with a resolver. Technician A says resolver feedback helps the inverter synchronize stator current with rotor position. Technician B says the resolver measures traction battery state of charge. Who is correct?",
-        "options": [
-            "A only",
-            "B only",
-            "Both A and B",
-            "Neither A nor B"
-        ],
-        "answer": "A",
-        "explanation": "Rotor angle feedback permits appropriate timing of stator currents relative to the permanent-magnet rotor. The resolver does not measure battery state of charge; therefore B and both are incorrect, as is neither."
-    },
-    {
-        "topic": "Low-voltage energy conversion",
-        "stem": "In READY, an EV's traction battery is supplying power but its 12 V system remains at 11.8 V with electrical loads operating. The design requires 13.8–14.5 V in READY. Which subsystem should be investigated for insufficient low-voltage charging?",
-        "options": [
-            "Onboard AC charger conversion stage",
-            "High-voltage to low-voltage DC/DC converter",
-            "Traction inverter motor output stage",
-            "Battery cell balancing circuit"
-        ],
-        "answer": "B",
-        "explanation": "The DC/DC converter supplies the regulated low-voltage bus from the traction battery in READY. The AC charger converts external AC, the traction inverter controls the motor, and cell balancing manages relative cell charge."
-    },
-    {
-        "topic": "Passive cell balancing",
-        "stem": "A battery management system uses passive balancing resistors. Near the end of charging, one series cell reaches a higher state of charge than its neighbors. What does activating that cell's balancing resistor accomplish?",
-        "options": [
-            "Transfers charge directly into the lowest cell",
-            "Raises that cell's charging current",
-            "Diverts some current through a bypass path",
-            "Increases total pack capacity immediately"
-        ],
-        "answer": "C",
-        "explanation": "A passive balancing resistor shunts current around the selected cell and dissipates energy as heat, allowing lower cells to catch up. It does not directly transfer energy to another cell, increase selected-cell charging current, or instantly increase capacity."
-    },
-    {
-        "topic": "Battery energy calculation",
-        "stem": "A hypothetical EV battery supplies a constant 400 V and 25 A during a 30-minute test. Ignoring losses and voltage variation, how much electrical energy is delivered?",
-        "options": [
-            "0.5 kWh",
-            "10 kWh",
-            "20 kWh",
-            "5 kWh"
-        ],
-        "answer": "D",
-        "explanation": "Power is 400 × 25 = 10,000 W or 10 kW. Over 0.5 hour, energy is 5 kWh. 10 kWh would require an hour at this power, 20 kWh two hours, and 0.5 kWh only three minutes."
-    },
-    {
-        "topic": "Hybrid power-split operation",
-        "stem": "A power-split hybrid uses a planetary gearset linking the engine, generator and drive output. Why can engine speed vary while vehicle speed remains constant?",
-        "options": [
-            "The generator can change speed through the gearset",
-            "The final-drive ratio changes continuously by itself",
-            "The drive wheels disconnect from the axle shafts",
-            "The battery voltage directly changes the engine's gear ratio"
-        ],
-        "answer": "A",
-        "explanation": "The linked planetary members have related speeds; controlling generator speed permits engine speed to vary at a fixed output speed. The fixed final drive, axle shafts, and battery voltage do not directly change the planetary tooth ratios."
-    },
-    {
-        "topic": "Electric transmission lubrication pump",
-        "stem": "A hybrid transmission has an auxiliary electric oil pump specified to maintain hydraulic pressure while the engine is stopped. Which function can this pump provide during an automatic engine stop?",
-        "options": [
-            "Maintain torque converter lockup at all speeds",
-            "Maintain transmission lubrication or hydraulic pressure",
-            "Increase the transmission's final-drive ratio",
-            "Supply transmission oil pressure to the engine lubrication circuit"
-        ],
-        "answer": "B",
-        "explanation": "The specified auxiliary pump maintains transmission lubrication or pressure without engine rotation. It does not guarantee converter lockup, change final-drive gearing, or supply the separate engine lubrication circuit."
-    },
-    {
-        "topic": "Charge connector temperature derating",
-        "stem": "During DC fast charging, a verified connector temperature sensor rises above its specified threshold. The battery temperature is normal and the station is otherwise operating correctly. Why would the vehicle request less charging current?",
-        "options": [
-            "To increase the connector's terminal voltage",
-            "To reduce the station's output voltage to zero",
-            "To reduce resistive heating at the connector",
-            "To balance individual cells at the same rate"
-        ],
-        "answer": "C",
-        "explanation": "Resistive heating at the connector is proportional to current squared times resistance. Current reduction reduces heating without necessarily changing pack voltage, shutting charging off completely, or equalizing cell charge."
-    },
-    {
-        "topic": "Three-phase inverter conversion",
-        "stem": "An EV traction battery supplies DC power. During motoring, which device controls the frequency and magnitude of three-phase current supplied to the AC traction motor?",
-        "options": [
-            "Battery pack contactors",
-            "Onboard AC charger",
-            "Low-voltage DC/DC converter",
-            "Traction inverter"
-        ],
-        "answer": "D",
-        "explanation": "The traction inverter switches DC into controlled three-phase AC to regulate motor operation. Contactors connect and disconnect circuits; the AC charger and low-voltage converter supply other conversion functions."
-    },
-    {
-        "topic": "EV heat pump reversing valve",
-        "stem": "An EV has a reversible heat-pump system that cools and heats the cabin without a separate resistance heater. Which component changes the refrigerant flow path between heating and cooling modes?",
-        "options": [
-            "Reversing valve",
-            "Cabin temperature sensor",
-            "Compressor speed sensor",
-            "Refrigerant pressure transducer"
-        ],
-        "answer": "A",
-        "explanation": "The reversing valve changes refrigerant routing so the heat exchangers exchange roles. The other devices provide measurements rather than redirecting refrigerant flow."
-    },
-    {
-        "topic": "Traction motor torque power relationship",
-        "stem": "An EV traction motor produces 100 N·m at 3,000 rpm. At 6,000 rpm, it produces 50 N·m. Ignoring losses, how does the mechanical power at the second operating point compare with the first?",
-        "options": [
-            "Half as much",
-            "Approximately equal",
-            "Twice as much",
-            "Four times as much"
-        ],
-        "answer": "B",
-        "explanation": "Mechanical power is torque multiplied by angular speed. Halving torque while doubling speed leaves their product unchanged. The other ratios do not follow from the stated measurements."
-    },
-    {
-        "topic": "Battery capacity estimation",
-        "stem": "A battery capacity test discharges an EV battery from full charge to the specified lower cutoff. A verified energy meter records 48 kWh; new usable capacity under the same conditions was 60 kWh. What percentage of new usable capacity remains?",
-        "options": [
-            "60%",
-            "75%",
-            "80%",
-            "125%"
-        ],
-        "answer": "C",
-        "explanation": "48 divided by 60 equals 0.80, or 80%. 60% and 75% underestimate the ratio; 125% reverses the division. This is usable energy capacity under the stated test conditions, not an overall health assessment."
-    },
-    {
-        "topic": "Contactor auxiliary feedback",
-        "stem": "An EV contactor has a mechanically linked auxiliary switch that reports its contact position. A scan tool shows an OPEN command but the verified feedback remains CLOSED. What does this discrepancy support?",
-        "options": [
-            "The precharge resistor may be open",
-            "The battery current sensor may be biased",
-            "The contactor coil may have an open circuit",
-            "The contactor mechanism may be stuck closed"
-        ],
-        "answer": "D",
-        "explanation": "With verified mechanically linked position feedback, a closed indication despite an open command supports a contactor that failed to open or its control failing to release it. It does not establish a precharge resistor, current sensor, or open coil fault."
-    }
-]
+L3_ADDITIONAL_RESERVE = [{'topic': 'Low-voltage energy conversion',
+  'stem': "In READY, an EV's traction battery is supplying power but its 12 V system remains at "
+          '11.8 V with electrical loads operating. The design requires 13.8–14.5 V in READY. Which '
+          'subsystem should be investigated for insufficient low-voltage charging?',
+  'options': ['Onboard AC charger conversion stage',
+              'High-voltage to low-voltage DC/DC converter',
+              'Traction inverter motor output stage',
+              'Battery cell balancing circuit'],
+  'answer': 'B',
+  'explanation': 'The DC/DC converter supplies the regulated low-voltage bus from the traction '
+                 'battery in READY. The AC charger converts external AC, the traction inverter '
+                 'controls the motor, and cell balancing manages relative cell charge.'},
+ {'topic': 'High-voltage interlock monitoring',
+  'stem': 'An EV reports an open high-voltage interlock loop before READY is requested. In this '
+          'design, the low-voltage loop monitors the seating of HV connectors and service covers. '
+          'Why does the controller inhibit contactor closure?',
+  'options': ['A monitored connector or cover may not be secured',
+              'The DC-link voltage may be rising too slowly',
+              'A main contactor may have excessive contact resistance',
+              'The battery current sensor may be offset'],
+  'answer': 'A',
+  'explanation': 'An open interlock indicates loss of continuity in the connector/cover monitoring '
+                 'loop, which may reflect an unsecured component or a loop circuit fault. It does '
+                 'not establish a precharge, contact resistance, or current sensor fault.'},
+ {'topic': 'Three-phase inverter conversion',
+  'stem': 'An EV traction battery supplies DC power. During motoring, which device controls the '
+          'frequency and magnitude of three-phase current supplied to the AC traction motor?',
+  'options': ['Battery pack contactors',
+              'Onboard AC charger',
+              'Low-voltage DC/DC converter',
+              'Traction inverter'],
+  'answer': 'D',
+  'explanation': 'The traction inverter switches DC into controlled three-phase AC to regulate '
+                 'motor operation. Contactors connect and disconnect circuits; the AC charger and '
+                 'low-voltage converter supply other conversion functions.'},
+ {'topic': 'AC charge pilot current limit',
+  'stem': 'An EV connected to an AC charging station receives a control pilot indicating 16 A is '
+          'available. The onboard charger can accept 32 A and other limits are inactive. What is '
+          'the maximum AC current the vehicle should draw?',
+  'options': ['8 A', '12 A', '16 A', '32 A'],
+  'answer': 'C',
+  'explanation': 'The vehicle must respect the advertised 16 A supply limit, even though its '
+                 'charger can accept 32 A. The lower ratings are not required by the stated '
+                 'limits, and 32 A exceeds the advertised availability.'},
+ {'topic': 'Electric transmission lubrication pump',
+  'stem': 'A hybrid transmission has an auxiliary electric oil pump specified to maintain '
+          'hydraulic pressure while the engine is stopped. Which function can this pump provide '
+          'during an automatic engine stop?',
+  'options': ['Maintain torque converter lockup at all speeds',
+              'Maintain transmission lubrication or hydraulic pressure',
+              "Increase the transmission's final-drive ratio",
+              'Supply transmission oil pressure to the engine lubrication circuit'],
+  'answer': 'B',
+  'explanation': 'The specified auxiliary pump maintains transmission lubrication or pressure '
+                 'without engine rotation. It does not guarantee converter lockup, change '
+                 'final-drive gearing, or supply the separate engine lubrication circuit.'},
+ {'topic': 'Battery capacity estimation',
+  'stem': 'A battery capacity test discharges an EV battery from full charge to the specified '
+          'lower cutoff. A verified energy meter records 48 kWh; new usable capacity under the '
+          'same conditions was 60 kWh. What percentage of new usable capacity remains?',
+  'options': ['60%', '75%', '80%', '125%'],
+  'answer': 'C',
+  'explanation': '48 divided by 60 equals 0.80, or 80%. 60% and 75% underestimate the ratio; 125% '
+                 'reverses the division. This is usable energy capacity under the stated test '
+                 'conditions, not an overall health assessment.'},
+ {'topic': 'DC fast charging architecture',
+  'stem': 'An EV uses an onboard AC charger and a separate DC fast-charge path. AC charging fails '
+          'but DC fast charging works normally. Which component converts external AC to '
+          'battery-compatible DC during AC charging?',
+  'options': ['Traction motor inverter',
+              'Low-voltage DC/DC converter',
+              'Battery isolation monitor',
+              'Onboard AC charger'],
+  'answer': 'D',
+  'explanation': 'The onboard AC charger converts incoming AC to DC. DC fast charging supplies DC '
+                 'through the separate charging path without that conversion. The traction '
+                 'inverter, low-voltage converter, and isolation monitor perform other functions.'},
+ {'topic': 'EV heat pump reversing valve',
+  'stem': 'An EV has a reversible heat-pump system that cools and heats the cabin without a '
+          'separate resistance heater. Which component changes the refrigerant flow path between '
+          'heating and cooling modes?',
+  'options': ['Reversing valve',
+              'Cabin temperature sensor',
+              'Compressor speed sensor',
+              'Refrigerant pressure transducer'],
+  'answer': 'A',
+  'explanation': 'The reversing valve changes refrigerant routing so the heat exchangers exchange '
+                 'roles. The other devices provide measurements rather than redirecting '
+                 'refrigerant flow.'},
+ {'topic': 'Passive cell balancing',
+  'stem': 'A battery management system uses passive balancing resistors. Near the end of charging, '
+          'one series cell reaches a higher state of charge than its neighbors. What does '
+          "activating that cell's balancing resistor accomplish?",
+  'options': ['Transfers charge directly into the lowest cell',
+              "Raises that cell's charging current",
+              'Diverts some current through a bypass path',
+              'Increases total pack capacity immediately'],
+  'answer': 'C',
+  'explanation': 'A passive balancing resistor shunts current around the selected cell and '
+                 'dissipates energy as heat, allowing lower cells to catch up. It does not '
+                 'directly transfer energy to another cell, increase selected-cell charging '
+                 'current, or instantly increase capacity.'},
+ {'topic': 'Battery energy calculation',
+  'stem': 'A hypothetical EV battery supplies a constant 400 V and 25 A during a 30-minute test. '
+          'Ignoring losses and voltage variation, how much electrical energy is delivered?',
+  'options': ['0.5 kWh', '10 kWh', '20 kWh', '5 kWh'],
+  'answer': 'D',
+  'explanation': 'Power is 400 × 25 = 10,000 W or 10 kW. Over 0.5 hour, energy is 5 kWh. 10 kWh '
+                 'would require an hour at this power, 20 kWh two hours, and 0.5 kWh only three '
+                 'minutes.'},
+ {'topic': 'Motor rotor position feedback',
+  'stem': 'An EV uses a permanent-magnet synchronous traction motor with a resolver. Technician A '
+          'says resolver feedback helps the inverter synchronize stator current with rotor '
+          'position. Technician B says the resolver measures traction battery state of charge. Who '
+          'is correct?',
+  'options': ['A only', 'B only', 'Both A and B', 'Neither A nor B'],
+  'answer': 'A',
+  'explanation': 'Rotor angle feedback permits appropriate timing of stator currents relative to '
+                 'the permanent-magnet rotor. The resolver does not measure battery state of '
+                 'charge; therefore B and both are incorrect, as is neither.'},
+ {'topic': 'Traction motor torque power relationship',
+  'stem': 'An EV traction motor produces 100 N·m at 3,000 rpm. At 6,000 rpm, it produces 50 N·m. '
+          'Ignoring losses, how does the mechanical power at the second operating point compare '
+          'with the first?',
+  'options': ['Half as much', 'Approximately equal', 'Twice as much', 'Four times as much'],
+  'answer': 'B',
+  'explanation': 'Mechanical power is torque multiplied by angular speed. Halving torque while '
+                 'doubling speed leaves their product unchanged. The other ratios do not follow '
+                 'from the stated measurements.'},
+ {'topic': 'Contactor auxiliary feedback',
+  'stem': 'An EV contactor has a mechanically linked auxiliary switch that reports its contact '
+          'position. A scan tool shows an OPEN command but the verified feedback remains CLOSED. '
+          'What does this discrepancy support?',
+  'options': ['The precharge resistor may be open',
+              'The battery current sensor may be biased',
+              'The contactor coil may have an open circuit',
+              'The contactor mechanism may be stuck closed'],
+  'answer': 'D',
+  'explanation': 'With verified mechanically linked position feedback, a closed indication despite '
+                 'an open command supports a contactor that failed to open or its control failing '
+                 'to release it. It does not establish a precharge resistor, current sensor, or '
+                 'open coil fault.'},
+ {'topic': 'Hybrid power-split operation',
+  'stem': 'A power-split hybrid uses a planetary gearset linking the engine, generator and drive '
+          'output. Why can engine speed vary while vehicle speed remains constant?',
+  'options': ['The generator can change speed through the gearset',
+              'The final-drive ratio changes continuously by itself',
+              'The drive wheels disconnect from the axle shafts',
+              "The battery voltage directly changes the engine's gear ratio"],
+  'answer': 'A',
+  'explanation': 'The linked planetary members have related speeds; controlling generator speed '
+                 'permits engine speed to vary at a fixed output speed. The fixed final drive, '
+                 'axle shafts, and battery voltage do not directly change the planetary tooth '
+                 'ratios.'},
+ {'topic': 'Charge connector temperature derating',
+  'stem': 'During DC fast charging, a verified connector temperature sensor rises above its '
+          'specified threshold. The battery temperature is normal and the station is otherwise '
+          'operating correctly. Why would the vehicle request less charging current?',
+  'options': ["To increase the connector's terminal voltage",
+              "To reduce the station's output voltage to zero",
+              'To reduce resistive heating at the connector',
+              'To balance individual cells at the same rate'],
+  'answer': 'C',
+  'explanation': 'Resistive heating at the connector is proportional to current squared times '
+                 'resistance. Current reduction reduces heating without necessarily changing pack '
+                 'voltage, shutting charging off completely, or equalizing cell charge.'},
+ {'topic': 'Isolation monitor interpretation',
+  'stem': 'An EV uses a floating traction battery circuit. Its isolation monitor reports '
+          'resistance from the high-voltage circuit to chassis below specification. What does this '
+          'result indicate?',
+  'options': ['An unintended short between both HV rails',
+              'An unintended conductive path may exist to chassis',
+              'Excessive series resistance in a traction cable',
+              'A mismatch between commanded and actual pack current'],
+  'answer': 'B',
+  'explanation': 'Reduced isolation resistance suggests an unwanted conductive path to chassis. It '
+                 'does not establish an HV rail-to-rail short, cable series resistance, or current '
+                 'control discrepancy.'}]
 RESERVE["L3"].extend(L3_ADDITIONAL_RESERVE)
+
+# Additional original reserve questions covering distinct diagnostic skills.
+ADDITIONAL_RESERVES = {'A6': [{'topic': 'Hall sensor signal duty cycle',
+         'stem': 'A powered Hall position sensor uses an open-drain output with a verified pull-up '
+                 'to 5 V. Its signal reaches 0 V and 5 V at the specified frequency, but the low '
+                 'pulse is twice the specified duration. What parameter is abnormal?',
+         'options': ['Signal amplitude',
+                     'Pull-up supply voltage',
+                     'Low-state duty cycle',
+                     'Repetition frequency'],
+         'answer': 'C',
+         'explanation': 'Pulse duration relative to the period is duty cycle. With frequency and '
+                        'amplitude normal, the measured change is the low-state duty cycle, not '
+                        'supply or frequency.'},
+        {'topic': 'Voltage divider sensor resistance',
+         'stem': 'A 5 V reference feeds a 2 kΩ pull-up inside a controller. A temperature sensor '
+                 'connects the signal node to ground. With the connector unplugged, voltage is 5 '
+                 'V; connected, it is 1 V. What is the sensor resistance, assuming ideal wiring?',
+         'options': ['500 Ω', '2 kΩ', '8 kΩ', '1 kΩ'],
+         'answer': 'A',
+         'explanation': 'The pull-up drops 4 V, so current is 2 mA. The sensor drops 1 V at that '
+                        'current, giving 500 Ω. The other resistances do not produce this divider '
+                        'ratio.'},
+        {'topic': 'DC motor current and load',
+         'stem': 'A hypothetical permanent-magnet DC motor runs at fixed supply voltage. During a '
+                 'controlled test its speed falls when mechanical load is increased, while '
+                 'measured current rises. Which physical effect accounts for the current increase?',
+         'options': ['Reduced back EMF as speed falls',
+                     'An increase in supply voltage',
+                     'A decrease in armature inductance to zero',
+                     'Reduced mechanical torque demand'],
+         'answer': 'A',
+         'explanation': 'At lower speed the motor develops less opposing back EMF, increasing '
+                        'armature current at fixed voltage and producing more torque. Neither '
+                        'supply voltage nor inductance must change, and the load increased.'},
+        {'topic': 'Alternator AC ripple',
+         'stem': 'A conventional alternator supplies the specified average charging voltage. A '
+                 'verified oscilloscope trace at the alternator output has a repeating missing '
+                 'pulse and AC ripple above specification. Which subsystem is most directly '
+                 'implicated?',
+         'options': ['Voltage sensing at the starter',
+                     'Alternator rectifier or stator phase circuit',
+                     'Battery temperature sensor',
+                     'Ignition switch accessory contact'],
+         'answer': 'B',
+         'explanation': 'A missing repeating output pulse can indicate a rectifier diode or stator '
+                        'phase problem; excessive ripple warrants checking that subsystem. Average '
+                        'output voltage alone does not establish rectifier health. The other '
+                        'choices do not explain the waveform.'},
+        {'topic': 'Shared reference recovery',
+         'stem': 'Three sensors share a regulated 5 V reference. The rail reads 0.6 V. Unplugging '
+                 'sensor B restores 5 V to the other sensors; plugging B back in repeats the '
+                 'failure. What is supported by these observations?',
+         'options': ['All three sensors lost their grounds',
+                     "The controller's reference output is permanently open",
+                     'Sensor A has an open signal wire',
+                     'Sensor B or its connected load is pulling the reference low'],
+         'answer': 'D',
+         'explanation': 'Disconnecting B removes the load that pulls down the shared rail. The '
+                        'observation localizes the problem to B or something disconnected with it, '
+                        'not all grounds or an open reference output.'},
+        {'topic': 'Inductive flyback suppression',
+         'stem': 'A low-side driver controls a relay coil with a specified flyback diode. The '
+                 'circuit operates normally when energized but shows an excessive positive '
+                 'control-terminal voltage spike when switched off. Which fault best explains the '
+                 'spike?',
+         'options': ['A shorted coil suppression diode',
+                     'An open flyback diode',
+                     'A stuck-closed relay contact',
+                     'A higher-than-normal battery open-circuit voltage'],
+         'answer': 'B',
+         'explanation': 'An open diode removes the intended path for inductive current when the '
+                        'driver turns off. A shorted diode would disrupt energizing; contacts and '
+                        'resting battery voltage do not explain loss of suppression.'}],
+ 'A8': [{'topic': 'Coolant temperature cold soak',
+         'stem': 'After an overnight soak, the verified ambient and intake-air temperature PIDs '
+                 'are 12°C. Before starting, the coolant temperature PID reports 87°C. No block '
+                 'heater is installed. Which next test is most useful?',
+         'options': ['Compare ECT sensor circuit values with the specified temperature chart',
+                     'Check the thermostat opening temperature while driving',
+                     'Measure fuel pump pressure under load',
+                     'Check the ignition timing at operating temperature'],
+         'answer': 'A',
+         'explanation': 'An unheated cold-soaked coolant sensor should approximate ambient '
+                        'temperature. Compare its electrical circuit and sensor response with '
+                        'specification; a driving thermostat test does not resolve the initial '
+                        'incorrect reading.'},
+        {'topic': 'Ignition spark duration',
+         'stem': 'On a hypothetical secondary ignition waveform, firing voltage is normal but '
+                 'spark duration is substantially shorter than the specified range on one '
+                 'cylinder. Which conclusion is justified by that waveform alone?',
+         'options': ['Coil primary supply is certainly open',
+                     'The cylinder has a confirmed intake valve leak',
+                     'The spark is sustained for less time than intended',
+                     'The injector is certainly restricted'],
+         'answer': 'C',
+         'explanation': 'The trace establishes shortened spark duration. Many ignition or mixture '
+                        'conditions can cause it; the waveform alone does not prove a supply, '
+                        'valve, or injector fault.'},
+        {'topic': 'Purge valve sealing',
+         'stem': 'A normally closed purge valve is isolated under the OEM test procedure. With no '
+                 'electrical command, applied vacuum passes through the valve. What fault is '
+                 'supported?',
+         'options': ['Insufficient fuel pump pressure',
+                     'A purge valve that fails to seal',
+                     'A vent valve stuck closed',
+                     'Excessive canister capacity'],
+         'answer': 'B',
+         'explanation': 'Under the stated isolated, uncommanded test the normally closed valve '
+                        'should seal. Vacuum passing through it supports leakage; the other '
+                        'components are outside the isolated test.'},
+        {'topic': 'MAP rationality key on',
+         'stem': 'With ignition on and engine off, a verified local barometer reads 96 kPa '
+                 'absolute. The MAP PID reads 72 kPa on an engine whose manifold is open to '
+                 'atmosphere. Which reading is inconsistent with the stated conditions?',
+         'options': ['The barometer reading',
+                     'The MAP reading',
+                     'The intake air temperature reading',
+                     'The crankshaft speed reading'],
+         'answer': 'B',
+         'explanation': 'With the engine off and manifold equalized to ambient pressure, MAP '
+                        'should agree with atmospheric pressure within tolerance. The temperature '
+                        'and speed are not stated to be abnormal.'},
+        {'topic': 'Oxygen sensor heater diagnosis',
+         'stem': 'A hypothetical heated oxygen sensor has a separate heater circuit with specified '
+                 '8 Ω resistance cold. The sensor is unplugged and its heater pins measure open '
+                 'circuit. Which conclusion follows?',
+         'options': ['The sensor signal circuit is shorted',
+                     'The heater power supply is missing',
+                     'The heater element or its internal connection is open',
+                     'The sensor must be reporting a rich mixture'],
+         'answer': 'C',
+         'explanation': 'The measurement is across the isolated heater pins, so an open path is '
+                        'inside the sensor assembly or its integral connection. It does not '
+                        'establish external power or mixture status.'},
+        {'topic': 'Fuel pressure regulator reference',
+         'stem': 'A specified manifold-referenced fuel pressure regulator maintains a constant '
+                 'pressure differential across the injectors. Rail pressure rises when manifold '
+                 'vacuum is removed during a prescribed test. What does the observed rise '
+                 'demonstrate?',
+         'options': ['Injector flow is calibrated correctly',
+                     'Fuel pump maximum volume is adequate',
+                     'The regulator diaphragm has a verified leak',
+                     'The regulator responds to its pressure reference'],
+         'answer': 'D',
+         'explanation': 'The regulator increases rail pressure as manifold absolute pressure rises '
+                        'to maintain injector differential pressure. That response alone does not '
+                        'prove injector flow, maximum pump capacity, or a leak.'}],
+ 'L1': [{'topic': 'Wideband lambda interpretation',
+         'stem': 'An engine with a calibrated wideband sensor is operating in a defined open-loop '
+                 'rich-power mode. The requested lambda is 0.85 and measured lambda is 0.85. Which '
+                 'conclusion is supported?',
+         'options': ['The sensor should instead indicate lambda 1.00',
+                     'The catalyst has failed its efficiency monitor',
+                     'The measured mixture matches the commanded rich mixture',
+                     'The engine has a confirmed injector leak'],
+         'answer': 'C',
+         'explanation': 'Lambda below one represents a richer-than-stoichiometric mixture, and the '
+                        'measured value matches the target. This does not establish catalyst '
+                        'efficiency or a leaking injector.'},
+        {'topic': 'Crankcase pressure direction',
+         'stem': "A gasoline engine's specified crankcase ventilation system maintains slight "
+                 'vacuum at hot idle. A verified manometer instead reads positive crankcase '
+                 'pressure. Which test would best distinguish inadequate ventilation from '
+                 'excessive blow-by?',
+         'options': ['Measure oxygen sensor heater current',
+                     'Measure charging voltage during cranking',
+                     'Measure injector resistance cold',
+                     'Verify ventilation flow according to the service procedure and assess '
+                     'cylinder leakage'],
+         'answer': 'D',
+         'explanation': 'Positive crankcase pressure can result from insufficient evacuation or '
+                        'excessive gas entering the crankcase. Ventilation flow and cylinder '
+                        'leakage discriminate these possibilities; the other checks do not.'},
+        {'topic': 'Cam phase command tracking',
+         'stem': 'A variable cam timing system specifies actual angle should follow a commanded '
+                 '20-degree change within two seconds. During a valid active test, actual angle '
+                 'does not move. Which statement is supported?',
+         'options': ['The timing chain is conclusively stretched',
+                     'The camshaft sensor is conclusively shorted',
+                     'The system is not achieving the commanded cam phase',
+                     'The oil control valve must be electrically open'],
+         'answer': 'C',
+         'explanation': 'The mismatch verifies a control-performance problem, not its cause. '
+                        'Mechanical timing, oil supply, actuator control and feedback remain '
+                        'possible; the evidence cannot identify a specific failed part.'},
+        {'topic': 'Crankshaft speed contribution',
+         'stem': 'During a specified cylinder contribution test, disabling each healthy cylinder '
+                 'causes a 110 rpm drop. Disabling cylinder 4 causes only a 15 rpm drop. What is '
+                 'the justified conclusion?',
+         'options': ['Cylinder 4 has a confirmed burned valve',
+                     'Cylinder 4 has a confirmed open injector',
+                     'Cylinder 4 has a confirmed failed ignition coil',
+                     'Cylinder 4 contributes less torque under these test conditions'],
+         'answer': 'D',
+         'explanation': 'The smaller speed change indicates that cylinder 4 was contributing less '
+                        'torque. It does not identify whether the cause is mechanical, fuel or '
+                        'ignition.'},
+        {'topic': 'Exhaust restriction pressure gradient',
+         'stem': 'Under a specified loaded test, exhaust pressure measured immediately before a '
+                 'converter is 9 psi and immediately after it is 1 psi. The allowed pressure drop '
+                 'across it is 2 psi. What does this indicate?',
+         'options': ['Excessive restriction across the converter',
+                     'Excessive restriction downstream of both measurement points',
+                     'Normal converter flow',
+                     'A confirmed exhaust oxygen sensor fault'],
+         'answer': 'A',
+         'explanation': 'The measured drop is 8 psi across that component, above the stated '
+                        'maximum. A downstream restriction would not alone explain the large '
+                        'differential at these points; oxygen sensor operation is not '
+                        'established.'},
+        {'topic': 'Misfire counter operating window',
+         'stem': 'A hypothetical misfire monitor uses crankshaft speed variation and is disabled '
+                 'during deceleration fuel cut. Misfire counts remain zero during fuel cut '
+                 'although a cylinder has an ignition fault. Why is zero count not proof of '
+                 'repair?',
+         'options': ['The monitor measures only fuel pressure',
+                     'The monitor is not evaluating misfires in that operating state',
+                     'A zero count verifies ignition under load',
+                     'The counter resets mechanically when the pedal is released'],
+         'answer': 'B',
+         'explanation': 'A disabled monitor cannot detect the fault during the stated condition. '
+                        'Test within its enabling conditions; zero counts outside them are not '
+                        'evidence of good ignition.'}],
+ 'L4': [{'topic': 'Ultrasonic sensor mechanical coupling',
+         'stem': 'A parking sensor reports a persistent close object after bumper assembly. The '
+                 'specified acoustic isolator ring between sensor and cover is missing. Which '
+                 'action should precede module replacement?',
+         'options': ['Increase the speaker warning volume',
+                     'Move the rear radar bracket',
+                     'Change vehicle ride height',
+                     'Restore the specified sensor isolator and retest'],
+         'answer': 'D',
+         'explanation': 'The specified ring limits mechanical coupling to the cover. Restoring the '
+                        'correct mount and retesting addresses the identified assembly defect; the '
+                        'other changes do not.'},
+        {'topic': 'Steering angle plausibility',
+         'stem': 'A hypothetical lane-centering system requires a learned steering angle of 0 ±2° '
+                 'with the front wheels mechanically straight. The alignment is verified and the '
+                 'wheels are straight, but the scan tool reads +18°. What should be investigated?',
+         'options': ['Radar fascia coating',
+                     'Camera windshield transmission',
+                     'Steering angle signal plausibility and the specified zero-point procedure',
+                     'Ultrasonic sensor frequency'],
+         'answer': 'C',
+         'explanation': 'The reported angle violates the stated prerequisite despite correct '
+                        'mechanical centering. Verify the steering angle input and specified '
+                        'learning procedure; the other checks do not explain this data mismatch.'},
+        {'topic': 'Radar fascia material attenuation',
+         'stem': 'After bumper refinishing, one rear radar has reduced target detection. Its '
+                 'mounting position, power, communication and self-test meet specifications. The '
+                 'manufacturer limits coating thickness over that radar. What should be checked '
+                 'before repeating alignment?',
+         'options': ['Wheel bearing preload',
+                     'The refinish thickness in the radar transmission zone',
+                     'Steering angle zero point',
+                     "The vehicle's battery capacity"],
+         'answer': 'B',
+         'explanation': 'Coating thickness in the signal path can attenuate radar transmission. '
+                        'Verify the specific material limit before blaming aim or electronics. The '
+                        'other checks do not evaluate this change.'},
+        {'topic': 'Driver monitoring camera occlusion',
+         'stem': "A driver-monitoring system uses an infrared camera and reports that the driver's "
+                 'eyes are not visible. The image is blocked by an accessory attached over the '
+                 'camera, and communication is normal. What should be addressed before '
+                 'recalibration?',
+         'options': ['Battery state of charge',
+                     'Rear axle alignment',
+                     'Remove the obstruction and verify camera visibility',
+                     'Adjust front radar target distance'],
+         'answer': 'C',
+         'explanation': 'An obstruction prevents the camera from observing the required feature. '
+                        'Remove it and verify visibility before recalibration. The other checks do '
+                        "not restore the camera's direct view."},
+        {'topic': 'Surround view camera stitching',
+         'stem': 'A hypothetical 360-degree camera system shows all four individual camera images '
+                 'clearly. In the composite, lines crossing from one image into the next are '
+                 'misaligned after mirror replacement. Which procedure directly addresses the '
+                 'composite geometry?',
+         'options': ['Radar yaw correction',
+                     'Surround-view image alignment using the specified calibration mats',
+                     'Ultrasonic tone calibration',
+                     'Steering assist torque sensor zeroing'],
+         'answer': 'B',
+         'explanation': 'Surround-view alignment relates each camera image to a common coordinate '
+                        'frame. The specified mats provide references for stitching; radar, '
+                        'acoustic and steering torque procedures do not.'},
+        {'topic': 'Radar target reflector specification',
+         'stem': 'A static radar calibration procedure specifies a particular corner reflector '
+                 'with a defined effective reflective area. A flat board of the same outer '
+                 'dimensions is substituted. Why may the calibration fail?',
+         'options': ['The flat board does not necessarily return radar energy as specified',
+                     "The flat board changes the vehicle's wheelbase",
+                     'The reflector changes vehicle heading feedback',
+                     'The board prevents the scan tool from reading DTCs'],
+         'answer': 'A',
+         'explanation': 'A corner reflector returns radar energy toward its source over the '
+                        'intended geometry. Equal physical dimensions do not make a flat board '
+                        'equivalent. The other effects do not follow from the substitution.'},
+        {'topic': 'Night vision thermal contrast',
+         'stem': 'A hypothetical infrared night-vision camera detects pedestrians using emitted '
+                 'thermal radiation. The image shows a person against a background at nearly the '
+                 'same apparent temperature. What can reduce detection confidence despite a '
+                 'functional camera?',
+         'options': ['Low thermal contrast',
+                     'Excessive vehicle thrust angle',
+                     'A higher radar carrier frequency',
+                     'The ultrasonic sensor pulse duration'],
+         'answer': 'A',
+         'explanation': 'Thermal imagery depends on differences in radiance. Similar apparent '
+                        'temperatures reduce contrast and therefore distinguishability; the other '
+                        'listed measures do not create thermal contrast.'},
+        {'topic': 'Dynamic lane marking acquisition',
+         'stem': 'A camera dynamic calibration reports that lane markings cannot be recognized. '
+                 'The hypothetical procedure requires dry roads with clear markings, but the '
+                 'current road markings are heavily worn. What should the technician do?',
+         'options': ['Install a new camera immediately',
+                     'Change static target height',
+                     'Verify calibration on a route meeting the stated visibility requirements',
+                     'Reset the wheel speed sensor learned values'],
+         'answer': 'C',
+         'explanation': 'The procedure requires visible markings. Choose a compliant route and '
+                        'retry before diagnosing hardware; static target height and wheel speed '
+                        'reset do not address the environmental prerequisite.'},
+        {'topic': 'Lane departure enable logic',
+         'stem': 'A hypothetical lane-departure warning is designed to suppress alerts on the side '
+                 'where a turn signal is active. During a controlled test, the warning works with '
+                 'the signal off but not with the signal on. What does this indicate?',
+         'options': ['A confirmed failed warning buzzer',
+                     'Normal operation under the stated suppression logic',
+                     'A confirmed steering torque sensor fault',
+                     'A confirmed radar aiming fault'],
+         'answer': 'B',
+         'explanation': 'The observed behavior matches the specified logic, which avoids warning '
+                        'during an indicated lane change. The working warning with the signal off '
+                        'contradicts a failed buzzer; the other faults are not demonstrated.'},
+        {'topic': 'ADAS network data validity',
+         'stem': 'A hypothetical collision-avoidance controller receives wheel speed over the '
+                 'vehicle network. The ABS reports invalid speed data, and the collision-avoidance '
+                 'controller reports an invalid-data DTC from ABS rather than loss of '
+                 'communication. Which system should be investigated first?',
+         'options': ['Front camera calibration',
+                     'Radar aiming bracket',
+                     'Headlamp range control',
+                     'The ABS speed-data source'],
+         'answer': 'D',
+         'explanation': 'The message is reaching the receiving controller but is flagged invalid. '
+                        'Investigate the source of the speed data rather than aiming sensors or '
+                        'assuming a network open.'}]}
+for _category, _items in ADDITIONAL_RESERVES.items():
+    RESERVE[_category].extend(_items)
+
+
+def eligible_reserve_counts(history):
+    """Count currently eligible fallbacks using the same deterministic novelty guard."""
+    return {category[0]: sum(not novelty_conflict(item, history)
+                             for item in RESERVE.get(category[0], []))
+            for category in CATEGORIES}
+
 
 def reserve_question(category, history):
     for item in RESERVE.get(category[0], []):
@@ -476,6 +821,11 @@ def main():
                 summary.append("Today's question already posted; duplicate suppressed.")
                 return
             if record is None:
+                counts = eligible_reserve_counts(history)
+                print("Eligible reserve counts:", json.dumps(counts, sort_keys=True))
+                for code, count in counts.items():
+                    if count <= 1:
+                        print(f"Reserve capacity warning: {code} has {count} eligible items")
                 category=CATEGORIES[len(history)%len(CATEGORIES)]
                 q,review_method=daily_question(category,history)
                 record={"date":today,"number":len(history)+1,"category":category,"question":q,"split_poll":True,"review_method":review_method}
