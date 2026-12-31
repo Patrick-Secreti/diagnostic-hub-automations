@@ -156,3 +156,19 @@ class ASETests(unittest.TestCase):
         reserve = ase.reserve_question(ase.CATEGORIES[1], [{"question":old}])
         self.assertNotEqual(reserve["topic"], old["topic"])
         self.assertFalse(ase.novelty_conflict(reserve, [{"question":old}]))
+
+    def test_l3_expanded_reserve_short_and_novel_after_originals_used(self):
+        category = ase.CATEGORIES[3]
+        added = ase.L3_ADDITIONAL_RESERVE
+        self.assertGreaterEqual(len(added), 16)
+        history = [{"question": q} for q in ase.RESERVE["L3"] if q not in added]
+        for expected in added:
+            q = ase.reserve_question(category, history)
+            self.assertEqual(q, expected)
+            self.assertLessEqual(len(q["stem"].split()), 50)
+            self.assertFalse(ase.novelty_conflict(q, history))
+            self.assertEqual(ase.validate(q), q)
+            history.append({"question": q})
+        with self.assertRaisesRegex(ValueError, "No unused reserve"):
+            ase.reserve_question(category, history)
+
