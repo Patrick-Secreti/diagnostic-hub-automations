@@ -205,6 +205,203 @@ RESERVE = json.loads("{\"A6\":[{\"topic\":\"Loaded circuit resistance\",\"stem\"
 for _category, _item in json.loads("{\"A6\":{\"topic\":\"Series resistance and open circuit\",\"stem\":\"Two 6 Ω resistors are connected in series across an ideal 12 V supply. One resistor opens. What current flows through the remaining resistor?\",\"options\":[\"0 A\",\"1 A\",\"2 A\",\"4 A\"],\"answer\":\"A\",\"explanation\":\"An open in a series path stops current through both components. The other values require a complete conductive path; the intact resistor alone cannot complete the circuit.\"},\"A8\":{\"topic\":\"Crankshaft position sensor waveform\",\"stem\":\"A hypothetical engine uses a two-wire variable-reluctance crankshaft sensor. During cranking, its sinusoidal signal frequency doubles while the number of reluctor teeth remains unchanged. What changed?\",\"options\":[\"The reluctor air gap doubled\",\"The crankshaft speed doubled\",\"The sensor winding resistance doubled\",\"The ignition coil current doubled\"],\"answer\":\"B\",\"explanation\":\"Each tooth produces a repeating signal as it passes the sensor. With tooth count fixed, frequency is proportional to crankshaft speed. Air gap and winding resistance may affect amplitude, and coil current does not set this frequency.\"},\"L1\":{\"topic\":\"EGR flow verification\",\"stem\":\"On a hypothetical gasoline engine at constant throttle and speed, a verified MAP sensor shows no manifold pressure change when a commanded EGR valve opens. The valve-position sensor confirms travel. Which test best distinguishes a blocked EGR flow path from a correctly flowing system?\",\"options\":[\"Measure the oxygen sensor heater resistance\",\"Measure ignition coil primary resistance\",\"Measure actual EGR differential pressure or flow using the specified procedure\",\"Measure fuel tank pressure with the purge valve closed\"],\"answer\":\"C\",\"explanation\":\"A flow-sensitive measurement tests whether exhaust gas actually reaches the intake; valve travel alone does not prove flow. The ignition, oxygen sensor heater and fuel tank checks do not directly evaluate EGR flow.\"},\"L3\":{\"topic\":\"Regenerative braking limitation\",\"stem\":\"A hypothetical EV limits regenerative braking when the traction battery reaches its upper state-of-charge limit. The friction brakes operate normally. Why does the controller reduce regeneration?\",\"options\":[\"To eliminate all inverter switching losses\",\"To increase the battery's internal resistance\",\"To prevent the brake pedal from moving\",\"To avoid charging the battery beyond its permitted limit\"],\"answer\":\"D\",\"explanation\":\"Regeneration returns energy to the battery, so the controller limits it when the battery cannot safely accept more charge. The other options do not explain this charge-acceptance constraint.\"},\"L4\":{\"topic\":\"Ultrasonic sensor acoustic interference\",\"stem\":\"A hypothetical ultrasonic parking sensor reports an obstacle on a dry, empty test surface. A nearby ultrasonic source is switched off and the false detection stops repeatedly. Which explanation is best supported?\",\"options\":[\"Acoustic interference at the sensor receiver\",\"A permanently open sensor supply circuit\",\"Incorrect vehicle thrust angle\",\"A mechanical fault in the steering rack\"],\"answer\":\"A\",\"explanation\":\"The repeatable response to the nearby sound source supports acoustic interference with the transmitted or reflected ranging signals. The other conditions would not be expected to follow switching the external sound source on and off.\"}}").items():
     RESERVE[_category].append(_item)
 
+# Additional original L3 reserve items; keep stems within the short-question limit.
+L3_ADDITIONAL_RESERVE = [
+    {
+        "topic": "High-voltage interlock monitoring",
+        "stem": "An EV reports an open high-voltage interlock loop before READY is requested. In this design, the low-voltage loop monitors the seating of HV connectors and service covers. Why does the controller inhibit contactor closure?",
+        "options": [
+            "A monitored connector or cover may not be secured",
+            "The DC-link voltage may be rising too slowly",
+            "A main contactor may have excessive contact resistance",
+            "The battery current sensor may be offset"
+        ],
+        "answer": "A",
+        "explanation": "An open interlock indicates loss of continuity in the connector/cover monitoring loop, which may reflect an unsecured component or a loop circuit fault. It does not establish a precharge, contact resistance, or current sensor fault."
+    },
+    {
+        "topic": "Isolation monitor interpretation",
+        "stem": "An EV uses a floating traction battery circuit. Its isolation monitor reports resistance from the high-voltage circuit to chassis below specification. What does this result indicate?",
+        "options": [
+            "An unintended short between both HV rails",
+            "An unintended conductive path may exist to chassis",
+            "Excessive series resistance in a traction cable",
+            "A mismatch between commanded and actual pack current"
+        ],
+        "answer": "B",
+        "explanation": "Reduced isolation resistance suggests an unwanted conductive path to chassis. It does not establish an HV rail-to-rail short, cable series resistance, or current control discrepancy."
+    },
+    {
+        "topic": "AC charge pilot current limit",
+        "stem": "An EV connected to an AC charging station receives a control pilot indicating 16 A is available. The onboard charger can accept 32 A and other limits are inactive. What is the maximum AC current the vehicle should draw?",
+        "options": [
+            "8 A",
+            "12 A",
+            "16 A",
+            "32 A"
+        ],
+        "answer": "C",
+        "explanation": "The vehicle must respect the advertised 16 A supply limit, even though its charger can accept 32 A. The lower ratings are not required by the stated limits, and 32 A exceeds the advertised availability."
+    },
+    {
+        "topic": "DC fast charging architecture",
+        "stem": "An EV uses an onboard AC charger and a separate DC fast-charge path. AC charging fails but DC fast charging works normally. Which component converts external AC to battery-compatible DC during AC charging?",
+        "options": [
+            "Traction motor inverter",
+            "Low-voltage DC/DC converter",
+            "Battery isolation monitor",
+            "Onboard AC charger"
+        ],
+        "answer": "D",
+        "explanation": "The onboard AC charger converts incoming AC to DC. DC fast charging supplies DC through the separate charging path without that conversion. The traction inverter, low-voltage converter, and isolation monitor perform other functions."
+    },
+    {
+        "topic": "Motor rotor position feedback",
+        "stem": "An EV uses a permanent-magnet synchronous traction motor with a resolver. Technician A says resolver feedback helps the inverter synchronize stator current with rotor position. Technician B says the resolver measures traction battery state of charge. Who is correct?",
+        "options": [
+            "A only",
+            "B only",
+            "Both A and B",
+            "Neither A nor B"
+        ],
+        "answer": "A",
+        "explanation": "Rotor angle feedback permits appropriate timing of stator currents relative to the permanent-magnet rotor. The resolver does not measure battery state of charge; therefore B and both are incorrect, as is neither."
+    },
+    {
+        "topic": "Low-voltage energy conversion",
+        "stem": "In READY, an EV's traction battery is supplying power but its 12 V system remains at 11.8 V with electrical loads operating. The design requires 13.8–14.5 V in READY. Which subsystem should be investigated for insufficient low-voltage charging?",
+        "options": [
+            "Onboard AC charger conversion stage",
+            "High-voltage to low-voltage DC/DC converter",
+            "Traction inverter motor output stage",
+            "Battery cell balancing circuit"
+        ],
+        "answer": "B",
+        "explanation": "The DC/DC converter supplies the regulated low-voltage bus from the traction battery in READY. The AC charger converts external AC, the traction inverter controls the motor, and cell balancing manages relative cell charge."
+    },
+    {
+        "topic": "Passive cell balancing",
+        "stem": "A battery management system uses passive balancing resistors. Near the end of charging, one series cell reaches a higher state of charge than its neighbors. What does activating that cell's balancing resistor accomplish?",
+        "options": [
+            "Transfers charge directly into the lowest cell",
+            "Raises that cell's charging current",
+            "Diverts some current through a bypass path",
+            "Increases total pack capacity immediately"
+        ],
+        "answer": "C",
+        "explanation": "A passive balancing resistor shunts current around the selected cell and dissipates energy as heat, allowing lower cells to catch up. It does not directly transfer energy to another cell, increase selected-cell charging current, or instantly increase capacity."
+    },
+    {
+        "topic": "Battery energy calculation",
+        "stem": "A hypothetical EV battery supplies a constant 400 V and 25 A during a 30-minute test. Ignoring losses and voltage variation, how much electrical energy is delivered?",
+        "options": [
+            "0.5 kWh",
+            "10 kWh",
+            "20 kWh",
+            "5 kWh"
+        ],
+        "answer": "D",
+        "explanation": "Power is 400 × 25 = 10,000 W or 10 kW. Over 0.5 hour, energy is 5 kWh. 10 kWh would require an hour at this power, 20 kWh two hours, and 0.5 kWh only three minutes."
+    },
+    {
+        "topic": "Hybrid power-split operation",
+        "stem": "A power-split hybrid uses a planetary gearset linking the engine, generator and drive output. Why can engine speed vary while vehicle speed remains constant?",
+        "options": [
+            "The generator can change speed through the gearset",
+            "The final-drive ratio changes continuously by itself",
+            "The drive wheels disconnect from the axle shafts",
+            "The battery voltage directly changes the engine's gear ratio"
+        ],
+        "answer": "A",
+        "explanation": "The linked planetary members have related speeds; controlling generator speed permits engine speed to vary at a fixed output speed. The fixed final drive, axle shafts, and battery voltage do not directly change the planetary tooth ratios."
+    },
+    {
+        "topic": "Electric transmission lubrication pump",
+        "stem": "A hybrid transmission has an auxiliary electric oil pump specified to maintain hydraulic pressure while the engine is stopped. Which function can this pump provide during an automatic engine stop?",
+        "options": [
+            "Maintain torque converter lockup at all speeds",
+            "Maintain transmission lubrication or hydraulic pressure",
+            "Increase the transmission's final-drive ratio",
+            "Supply transmission oil pressure to the engine lubrication circuit"
+        ],
+        "answer": "B",
+        "explanation": "The specified auxiliary pump maintains transmission lubrication or pressure without engine rotation. It does not guarantee converter lockup, change final-drive gearing, or supply the separate engine lubrication circuit."
+    },
+    {
+        "topic": "Charge connector temperature derating",
+        "stem": "During DC fast charging, a verified connector temperature sensor rises above its specified threshold. The battery temperature is normal and the station is otherwise operating correctly. Why would the vehicle request less charging current?",
+        "options": [
+            "To increase the connector's terminal voltage",
+            "To reduce the station's output voltage to zero",
+            "To reduce resistive heating at the connector",
+            "To balance individual cells at the same rate"
+        ],
+        "answer": "C",
+        "explanation": "Resistive heating at the connector is proportional to current squared times resistance. Current reduction reduces heating without necessarily changing pack voltage, shutting charging off completely, or equalizing cell charge."
+    },
+    {
+        "topic": "Three-phase inverter conversion",
+        "stem": "An EV traction battery supplies DC power. During motoring, which device controls the frequency and magnitude of three-phase current supplied to the AC traction motor?",
+        "options": [
+            "Battery pack contactors",
+            "Onboard AC charger",
+            "Low-voltage DC/DC converter",
+            "Traction inverter"
+        ],
+        "answer": "D",
+        "explanation": "The traction inverter switches DC into controlled three-phase AC to regulate motor operation. Contactors connect and disconnect circuits; the AC charger and low-voltage converter supply other conversion functions."
+    },
+    {
+        "topic": "EV heat pump reversing valve",
+        "stem": "An EV has a reversible heat-pump system that cools and heats the cabin without a separate resistance heater. Which component changes the refrigerant flow path between heating and cooling modes?",
+        "options": [
+            "Reversing valve",
+            "Cabin temperature sensor",
+            "Compressor speed sensor",
+            "Refrigerant pressure transducer"
+        ],
+        "answer": "A",
+        "explanation": "The reversing valve changes refrigerant routing so the heat exchangers exchange roles. The other devices provide measurements rather than redirecting refrigerant flow."
+    },
+    {
+        "topic": "Traction motor torque power relationship",
+        "stem": "An EV traction motor produces 100 N·m at 3,000 rpm. At 6,000 rpm, it produces 50 N·m. Ignoring losses, how does the mechanical power at the second operating point compare with the first?",
+        "options": [
+            "Half as much",
+            "Approximately equal",
+            "Twice as much",
+            "Four times as much"
+        ],
+        "answer": "B",
+        "explanation": "Mechanical power is torque multiplied by angular speed. Halving torque while doubling speed leaves their product unchanged. The other ratios do not follow from the stated measurements."
+    },
+    {
+        "topic": "Battery capacity estimation",
+        "stem": "A battery capacity test discharges an EV battery from full charge to the specified lower cutoff. A verified energy meter records 48 kWh; new usable capacity under the same conditions was 60 kWh. What percentage of new usable capacity remains?",
+        "options": [
+            "60%",
+            "75%",
+            "80%",
+            "125%"
+        ],
+        "answer": "C",
+        "explanation": "48 divided by 60 equals 0.80, or 80%. 60% and 75% underestimate the ratio; 125% reverses the division. This is usable energy capacity under the stated test conditions, not an overall health assessment."
+    },
+    {
+        "topic": "Contactor auxiliary feedback",
+        "stem": "An EV contactor has a mechanically linked auxiliary switch that reports its contact position. A scan tool shows an OPEN command but the verified feedback remains CLOSED. What does this discrepancy support?",
+        "options": [
+            "The precharge resistor may be open",
+            "The battery current sensor may be biased",
+            "The contactor coil may have an open circuit",
+            "The contactor mechanism may be stuck closed"
+        ],
+        "answer": "D",
+        "explanation": "With verified mechanically linked position feedback, a closed indication despite an open command supports a contactor that failed to open or its control failing to release it. It does not establish a precharge resistor, current sensor, or open coil fault."
+    }
+]
+RESERVE["L3"].extend(L3_ADDITIONAL_RESERVE)
+
 def reserve_question(category, history):
     for item in RESERVE.get(category[0], []):
         if not novelty_conflict(item, history):
