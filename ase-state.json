@@ -570,6 +570,30 @@
       "question_id": "1587810163195252809",
       "poll_id": "1587810166726725734",
       "answer_id": "1587998971115348002"
+    },
+    {
+      "date": "2027-01-01",
+      "number": 24,
+      "category": [
+        "L3",
+        "Light Duty Hybrid/Electric Vehicle Specialist"
+      ],
+      "question": {
+        "topic": "Low-voltage energy conversion",
+        "stem": "In READY, an EV's traction battery is supplying power but its 12 V system remains at 11.8 V with electrical loads operating. The design requires 13.8–14.5 V in READY. Which subsystem should be investigated for insufficient low-voltage charging?",
+        "options": [
+          "Onboard AC charger conversion stage",
+          "High-voltage to low-voltage DC/DC converter",
+          "Traction inverter motor output stage",
+          "Battery cell balancing circuit"
+        ],
+        "answer": "B",
+        "explanation": "The DC/DC converter supplies the regulated low-voltage bus from the traction battery in READY. The AC charger converts external AC, the traction inverter controls the motor, and cell balancing manages relative cell charge."
+      },
+      "split_poll": true,
+      "review_method": "Original reserve question",
+      "question_id": "1588534884882718856",
+      "poll_id": "1588534886615097375"
     }
   ]
 }
