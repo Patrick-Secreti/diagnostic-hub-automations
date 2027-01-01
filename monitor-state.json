@@ -1712,9 +1712,10 @@
   "sources": {
     "https://audi-us.erwin-store.com/": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:10+00:00",
+      "last_retrieved": "2027-01-01T10:31:57+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -1722,7 +1723,7 @@
     },
     "https://audi-us.erwin-store.com/erwin/showCheckRequirements.do": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:05+00:00",
+      "last_retrieved": "2027-01-01T10:31:55+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -1730,7 +1731,7 @@
     },
     "https://audi-us.erwin-store.com/erwin/showNewsletter.do": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:05+00:00",
+      "last_retrieved": "2027-01-01T10:31:55+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Audi",
@@ -1738,7 +1739,7 @@
     },
     "https://bmwtechinfo.bmwgroup.com/": {
       "errors": [
-        "no qualifying notice; service health unverified"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T10:16:08+00:00",
       "last_status": null,
@@ -1748,7 +1749,7 @@
     },
     "https://diag.net/api/v1/messages?o=atom&to=23": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:11+00:00",
+      "last_retrieved": "2027-01-01T10:31:57+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Cross-OEM",
@@ -1756,7 +1757,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/incidents.json": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:02+00:00",
+      "last_retrieved": "2027-01-01T10:31:53+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1764,7 +1765,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/incidents/unresolved.json": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:10+00:00",
+      "last_retrieved": "2027-01-01T10:31:57+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1772,7 +1773,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/scheduled-maintenances.json": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:03+00:00",
+      "last_retrieved": "2027-01-01T10:31:54+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1780,7 +1781,7 @@
     },
     "https://fcawitech.statuspage.io/api/v2/scheduled-maintenances/upcoming.json": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:03+00:00",
+      "last_retrieved": "2027-01-01T10:31:53+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1788,45 +1789,39 @@
     },
     "https://fcawitech.statuspage.io/api/v2/summary.json": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:02+00:00",
+      "last_retrieved": "2027-01-01T10:31:52+00:00",
       "last_status": "Operational",
-      "last_verified": "2027-01-01T10:16:02+00:00",
+      "last_verified": "2027-01-01T10:31:52+00:00",
       "oem": "Chrysler / Stellantis",
       "type": "statuspage"
     },
     "https://forum.forscan.org/app.php/feed": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:10+00:00",
+      "last_retrieved": "2027-01-01T10:31:58+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Ford",
       "type": "community"
     },
     "https://forums.ross-tech.com/index.php?forums/-/index.rss": {
-      "errors": [
-        "ValueError"
-      ],
-      "last_retrieved": "2027-01-01T10:16:09+00:00",
+      "errors": [],
+      "last_retrieved": "2027-01-01T10:31:56+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen / Audi",
       "type": "community"
     },
     "https://gm-techlink.com/": {
-      "errors": [
-        "insufficient public HTML content (73 visible characters)"
-      ],
-      "last_retrieved": "2027-01-01T10:16:02+00:00",
+      "errors": [],
+      "last_retrieved": "2027-01-01T10:31:53+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "GM",
       "type": "html"
     },
     "https://gm-techlink.com/?feed=rss2": {
-      "errors": [
-        "invalid public RSS feed"
-      ],
-      "last_retrieved": "2027-01-01T10:16:08+00:00",
+      "errors": [],
+      "last_retrieved": "2027-01-01T10:31:56+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "GM",
@@ -1834,7 +1829,7 @@
     },
     "https://kb.fcawitech.com/": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:02+00:00",
+      "last_retrieved": "2027-01-01T10:31:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1842,7 +1837,7 @@
     },
     "https://kb.fcawitech.com/category/witech-2-0-public-articles-aftermarket/release-notes/345/": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:10+00:00",
+      "last_retrieved": "2027-01-01T10:31:57+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1850,7 +1845,7 @@
     },
     "https://kb.fcawitech.com/news.php": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:02+00:00",
+      "last_retrieved": "2027-01-01T10:31:53+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -1858,9 +1853,10 @@
     },
     "https://kiatechinfo.snapon.com/": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:04+00:00",
+      "last_retrieved": "2027-01-01T10:31:54+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Kia",
@@ -1886,7 +1882,7 @@
     },
     "https://pcss-tsi.porsche.com/landing/static/US/start": {
       "errors": [
-        "no qualifying notice; service health unverified"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T10:16:14+00:00",
       "last_status": null,
@@ -1896,9 +1892,10 @@
     },
     "https://support.gitauto.com/hc/en-us/categories/360004845154-Authorized-Service-Center": {
       "errors": [
-        "HTTP 403"
+        "public browser rendering failed: Error",
+        "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:00:54+00:00",
+      "last_retrieved": "2027-01-01T10:31:57+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Hyundai / Kia / Genesis",
@@ -1906,7 +1903,7 @@
     },
     "https://techinfo.honda.com/": {
       "errors": [
-        "browser HTTP 503"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T05:45:53+00:00",
       "last_status": null,
@@ -1926,7 +1923,7 @@
     },
     "https://techinfo.honda.com/rjanisis/logon.aspx": {
       "errors": [
-        "browser HTTP 503"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T05:45:47+00:00",
       "last_status": null,
@@ -1936,7 +1933,7 @@
     },
     "https://techinfo.honda.com/rjanisis/pubs/Web/RJAAI001_LOGON_CONTENT.htm": {
       "errors": [
-        "browser HTTP 503"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T05:45:56+00:00",
       "last_status": null,
@@ -1946,7 +1943,7 @@
     },
     "https://techinfo.honda.com/rjanisis/pubs/web/RJAAI001_J2534.htm": {
       "errors": [
-        "browser HTTP 503"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T05:45:47+00:00",
       "last_status": null,
@@ -1956,7 +1953,7 @@
     },
     "https://techinfo.honda.com/rjanisis/pubs/web/resource_Tools_KnownIssues.htm": {
       "errors": [
-        "browser HTTP 503"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T05:45:56+00:00",
       "last_status": null,
@@ -1966,9 +1963,10 @@
     },
     "https://techinfo.subaru.com/stis/": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:05+00:00",
+      "last_retrieved": "2027-01-01T10:31:54+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Subaru",
@@ -1986,17 +1984,18 @@
     },
     "https://topix.landrover.jlrext.com/topix/systemstatus/index": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:07+00:00",
+      "last_retrieved": "2027-01-01T10:31:56+00:00",
       "last_status": "Reported Issue",
-      "last_verified": "2027-01-01T10:16:07+00:00",
+      "last_verified": "2027-01-01T10:31:56+00:00",
       "oem": "JLR",
       "type": "topix"
     },
     "https://vw-us.erwin-store.com/": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:09+00:00",
+      "last_retrieved": "2027-01-01T10:31:57+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -2004,7 +2003,7 @@
     },
     "https://vw-us.erwin-store.com/erwin/showCheckRequirements.do": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:05+00:00",
+      "last_retrieved": "2027-01-01T10:31:55+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -2012,7 +2011,7 @@
     },
     "https://vw-us.erwin-store.com/erwin/showNewsletter.do": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:04+00:00",
+      "last_retrieved": "2027-01-01T10:31:55+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volkswagen",
@@ -2020,7 +2019,7 @@
     },
     "https://www.acdelcotds.com/": {
       "errors": [
-        "HTTP 403"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2026-11-30T15:38:22+00:00",
       "last_status": null,
@@ -2030,9 +2029,10 @@
     },
     "https://www.hyundaitechinfo.com/": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:03+00:00",
+      "last_retrieved": "2027-01-01T10:31:53+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Hyundai",
@@ -2040,9 +2040,10 @@
     },
     "https://www.mazdaserviceinfo.com/": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:06+00:00",
+      "last_retrieved": "2027-01-01T10:31:55+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2050,7 +2051,7 @@
     },
     "https://www.mazdaserviceinfo.com/ids-software": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:06+00:00",
+      "last_retrieved": "2027-01-01T10:31:55+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2058,9 +2059,10 @@
     },
     "https://www.mazdaserviceinfo.com/mdars-software": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:07+00:00",
+      "last_retrieved": "2027-01-01T10:31:56+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2068,7 +2070,7 @@
     },
     "https://www.mazdaserviceinfo.com/pcm-reflashing": {
       "errors": [],
-      "last_retrieved": "2027-01-01T10:16:08+00:00",
+      "last_retrieved": "2027-01-01T10:31:56+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Mazda",
@@ -2076,7 +2078,7 @@
     },
     "https://www.motorcraftservice.com/": {
       "errors": [
-        "no qualifying notice; service health unverified"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T10:16:06+00:00",
       "last_status": null,
@@ -2086,7 +2088,7 @@
     },
     "https://www.motorcraftservice.com/Diagnostic/HelmSupport?categoryId=244&channelId=31&country=USA&language=EN-US": {
       "errors": [
-        "no qualifying notice; service health unverified"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T10:16:10+00:00",
       "last_status": null,
@@ -2096,7 +2098,7 @@
     },
     "https://www.motorcraftservice.com/FreeResources/Software": {
       "errors": [
-        "browser HTTP 404"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": null,
       "last_status": null,
@@ -2106,7 +2108,7 @@
     },
     "https://www.nissan-techinfo.com/": {
       "errors": [
-        "no qualifying notice in public portal HTML"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T10:16:06+00:00",
       "last_status": null,
@@ -2124,7 +2126,7 @@
     },
     "https://www.startekinfo.com/": {
       "errors": [
-        "no qualifying notice; service health unverified"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T10:16:07+00:00",
       "last_status": null,
@@ -2133,8 +2135,10 @@
       "type": "html"
     },
     "https://www.techauthority.com/": {
-      "errors": [],
-      "last_retrieved": "2027-01-01T10:16:04+00:00",
+      "errors": [
+        "insufficient public HTML content (0 visible characters)"
+      ],
+      "last_retrieved": "2027-01-01T10:31:52+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Chrysler / Stellantis",
@@ -2142,9 +2146,10 @@
     },
     "https://www.volvotechinfo.com/": {
       "errors": [
+        "public browser rendering failed: Error",
         "no qualifying notice; service health unverified"
       ],
-      "last_retrieved": "2027-01-01T10:16:09+00:00",
+      "last_retrieved": "2027-01-01T10:31:56+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volvo",
@@ -2152,9 +2157,9 @@
     },
     "https://www.volvotechinfo.com/vida": {
       "errors": [
-        "no qualifying notice in public portal HTML"
+        "public browser rendering failed: Error"
       ],
-      "last_retrieved": "2027-01-01T10:16:07+00:00",
+      "last_retrieved": "2027-01-01T10:31:55+00:00",
       "last_status": null,
       "last_verified": null,
       "oem": "Volvo",
@@ -2162,7 +2167,7 @@
     },
     "https://xentry.mercedes-benz.com/": {
       "errors": [
-        "no qualifying notice; service health unverified"
+        "public browser rendering failed: Error"
       ],
       "last_retrieved": "2027-01-01T10:16:18+00:00",
       "last_status": null,
