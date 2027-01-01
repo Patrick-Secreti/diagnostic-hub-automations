@@ -105,7 +105,8 @@
         "takeaway": "A high-input sensor DTC does not prove the sensor failed. On thermistor circuits, always compare the PCM-side pull-up, the sensor-side signal, and the ground/reference paths under load. Flex testing and a temporary bypass can quickly separate an internal sensor fault from an open conductor hidden inside the harness."
       },
       "case_id": "1587153340284805332",
-      "hint_id": "1587878015822602332"
+      "hint_id": "1587878015822602332",
+      "resolution_id": "1588693357440536674"
     }
   ]
 }
